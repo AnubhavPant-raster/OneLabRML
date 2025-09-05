@@ -1,0 +1,190 @@
+<div riFxLayout="column" riFxFlexFill cdkTrapFocus>
+    <div class="pms-special-container">
+        <mat-card>
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+                <!-- <button mat-mini-fab class="fab-button white-bg">
+                    <span class="icon icon-cloud-down"></span>
+                </button> -->
+            </div>
+            <mat-card-header class="ptb-10">
+                <h1 class="mat-headline">{{(device && device.id ? 'update' : 'create') }} {{'Device' }}
+                </h1>
+            </mat-card-header>
+            <mat-card-content>
+                <form class="form-row" #departmentNgForm="ngForm" [formGroup]="deviceForm" cdkTrapFocus
+                    (ngSubmit)="onSubmit()" cdkTrapFocusAutoCapture>
+                    <div riFxLayout="row wrap">
+                        <div class="form-column" riFxFlex="20">
+                            <mat-form-field>
+                                <mat-label>Name</mat-label>
+                                <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                    [errorStateMatcher]="matcher" cdkFocusInitial>
+                                <mat-error *ngIf="deviceName.hasError('required')">{{'deviceName' | translate}}
+                                    {{'forRequired' | translate}}</mat-error>
+                                <mat-error *ngIf="deviceName.hasError('noWhiteSpaceAtBeginning')">{{'noWhiteSpace' |
+                                    translate}}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="form-column" riFxFlex="15">
+                            <mat-form-field>
+                                <mat-label>Device Type</mat-label>
+                                <mat-select class="custom-select" name="deviceType" formControlName="deviceType"
+                                    [errorStateMatcher]="matcher" lisFocusDirective [inputRef]="true" required>
+                                    <mat-option *ngFor="let item of deviceTypeEnumList" [value]="item.key">
+                                        {{item.value}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="deviceType.hasError('required')">{{'deviceType' | translate}}
+                                    {{'forRequired' | translate}}</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column" riFxFlex="20">
+                            <mat-form-field>
+                                <mat-label>IP Address</mat-label>
+                                <input class="custom-input" matInput formControlName="ipAddress" required
+                                    lisFocusDirective [errorStateMatcher]="matcher">
+                                <mat-error *ngIf="ipAddress.hasError('required')">{{'ipAddress' | translate}}
+                                    {{'forRequired' | translate}}</mat-error>
+                                <mat-error *ngIf="ipAddress.hasError('mask')">{{'invalidIP' | translate}}</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column" riFxFlex="15">
+                            <mat-form-field>
+                                <mat-label>Port</mat-label>
+                                <input class="custom-input" matInput formControlName="port" required lisFocusDirective
+                                    [errorStateMatcher]="matcher">
+                                <mat-error *ngIf="port.hasError('required')">{{'port' | translate}} {{'forRequired' |
+                                    translate}}</mat-error>
+                                <mat-error *ngIf="port.hasError('mask')">{{'inValid' | translate}} {{'port' |
+                                    translate}}</mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-column" riFxFlex="15">
+                            <mat-form-field>
+                                <mat-label>Mac Address</mat-label>
+                                <input class="custom-input" matInput formControlName="macAddress">
+
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column" class="pb-10" riFxFlex riFxLayoutAlign="start center"
+                            riFxLayoutGap="20px">
+                            <button type="button" *ngIf="device?.id" mat-raised-button
+                                (click)="clearForms()">CANCEL</button>
+                            <button type="submit" mat-raised-button class="primary-btn" [class.spinner]="formOnSubmit"
+                                [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{device &&
+                                device.id?'Update' : 'Add'}}</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div riFxLayout="column" riFxFlex class="pms-content-container">
+        <mat-card riFxLayout="column" riFxFlex>
+            <div class="table-filter">
+                <div riFxLayout="row" riFxLayoutGap="15px">
+                    <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                    </div>
+                </div>
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="30">
+                        <mat-label>Search</mat-label>
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                            [placeholder]="'Name'" #inputRef>
+                    </mat-form-field>
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar #scrollRef class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as departments">
+                        <mat-table [dataSource]="departments" class="mat-table secondary-table">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                    <!-- {{element.id}} -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="name">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Name
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="deviceType">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">Device
+                                    Type</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="start center">
+                                    {{this.deviceTypeEnumList[element.deviceType].value}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="ipAddress">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">Ip
+                                    Address</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="start center">
+                                    {{element.ipAddress}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="port">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">Port</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="start center">
+                                    {{element.port}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="mac">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">Mac
+                                    Address</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="start center">
+                                    {{element.macAddress}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.active' [disabled]="!!device.id"
+                                        [hideIcon]="true"
+                                        (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                    <button mat-icon-button type="button" class=" small-icon-button"
+                                        (click)="edit(element)" [disabled]="!!device.id">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                </mat-cell>
+                            </ng-container>
+
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="device"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || device.id === row.id}">
+                            </mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="departments.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+
+                </ng-scrollbar>
+            </div>
+
+        </mat-card>
+    </div>
+</div>

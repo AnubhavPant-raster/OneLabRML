@@ -1,0 +1,52 @@
+<form class="license-container">
+    <mat-card>
+
+        <div riFxLayout="row" riFxLayoutAlign="space-between center" riFxFlex>
+            <!-- <span class="icon icon-chevron-left" (click)="this.dialogRef.close()"></span> -->
+            <h2 class="mat-headline ptb-10">Update License</h2>
+
+            <button class="small-icon-button mb-5" mat-icon-button (click)="this.dialogRef.close()" color="primary"
+                type="button" aria-label="Clear">
+                <mat-icon>close</mat-icon>
+            </button>
+
+        </div>
+
+
+        <div class=" mt-10" riFxLayout="column" riFxLayoutGap="20px">
+            <div riFxLayout="row">
+                <div id="preview-block" riFxFlex riFxLayoutAlign="center center">
+                    <div id="upload-block">
+                        <div riFxLayout="row" class="close-button" riFxLayoutAlign="end end">
+                            <button class="small-icon-button" mat-icon-button color="primary" type="button"
+                                matTooltip="Clear File" *ngIf="licenseFile" style="z-index: 5;"
+                                (click)="clearImageField()" aria-label="Clear">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        </div>
+                        <input id="file" type="file" class="form-control" multiple="" lisFocusDirective
+                            [inputRef]="true" accept=".dat" (change)="onFileChange($event)">
+
+                        <div *ngIf="licenseFile" class="image-icon">
+                            <mat-icon>insert_drive_file</mat-icon>
+                        </div>
+
+                        <span *ngIf="!licenseFile" class="icon icon-cloud-up image-icon"></span>
+
+                        <div class="upload-text" *ngIf="!this.licenseFile">Upload MRK File </div>
+                        <div class="upload-text overflow-ellipsis">{{this.licenseFile?.name}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div riFxLayoutAlign="center center" riFxLayoutGap="20px">
+                <button mat-raised-button type="button" matTooltip="Generate MLK" (click)="downloadMlkFile()">
+                    <span class="icon icon-download white-bg"></span>
+                </button>
+
+                <button type="submit" mat-raised-button matTooltip="Upload MRK" class="primary-btn" lisFocusDirective
+                    (click)="updateLicense()" [inputRef]="true"><span class="icon icon-upload white-bg"></span></button>
+            </div>
+        </div>
+    </mat-card>
+</form>

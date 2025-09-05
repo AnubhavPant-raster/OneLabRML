@@ -1,0 +1,29 @@
+@import "../../../../../assets/styles/scss/variables";
+
+.add-company {
+    height: 100%;
+    .mat-dialog-actions {
+        margin-bottom: 0px;
+        padding-bottom: 0px;
+    }
+    .icon {
+        color: $primary-clr;
+    }
+    .company-status {
+        font-size: 12px;
+        font-weight: $font-weight-semibold;
+        color: $dark-grey-clr-20-lighter;
+        line-height: 21px;
+    }
+    .preauth-upload {
+        .icon.icon-cloud-up {
+          font-size: 24px;
+        }
+        .icon.icon-cloud-up, .icon.icon-clear {
+          vertical-align: middle;
+        }
+        .file-input {
+          display: none;
+        }
+    }
+}

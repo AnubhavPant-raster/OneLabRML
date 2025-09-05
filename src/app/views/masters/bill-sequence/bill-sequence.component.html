@@ -1,0 +1,122 @@
+<div riFxLayout="column" riFxFlex class="pms-content-container">
+    <mat-card riFxLayout="column" riFxFlex>
+        <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+            <button mat-mini-fab class="fab-button white-bg" matTooltip="Add Company" type="button"
+                (click)="addOrEditBlock(true,null)">
+                <span class="icon icon-plus"></span>
+            </button>
+            <button type="button" matTooltip="filterApplied" mat-mini-fab class="fab-button white-bg"
+                riFxShow.gt-md="false" riFxShow.lt-lg="true">
+                <span class="icon icon-filter"></span>
+            </button>
+        </div>
+
+        <div riFxLayout="column" riFxFlex class="pms-content-container">
+
+            <div class="table-filter">
+                <div riFxLayout="row" riFxLayoutGap="15px">
+                    <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                    </div>
+                </div>
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="30">
+                        <mat-label>Search</mat-label>
+                        <input class="custom-input" (keyup)="searchPage($event)" matInput #inputRef>
+                    </mat-form-field>
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar mode="indeterminate" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as companies">
+                        <mat-table [dataSource]="companies" class="mat-table secondary-table">
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                </mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="billType">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"><span
+                                        class="overflow-ellipsis" hisIsEllipsisActive> Bill Type
+                                        Prefix </span>
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis"
+                                        hisIsEllipsisActive> {{element.billTypePrefix ?? '---'}} </span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="billPrefix">
+                                <mat-header-cell *matHeaderCellDef> <span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        Bill Prefix </span> </mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.billPrefix ?? '---' }} </span> </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="locationName">
+                                <mat-header-cell *matHeaderCellDef> <span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>Location Name </span></mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.locationId?.name ?? '---'}} </span></mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="locationPrefix">
+                                <mat-header-cell *matHeaderCellDef><span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>Location Prefix </span></mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.locationPrefix ?? '---'}} </span></mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="yearPrefix">
+                                <mat-header-cell *matHeaderCellDef><span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>Year Prefix </span></mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.yearPrefix ?? '---'}} </span> </mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="width">
+                                <mat-header-cell *matHeaderCellDef><span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>Width </span></mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.width ?? '---'}} </span> </mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="currentValue">
+                                <mat-header-cell *matHeaderCellDef><span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>Current Value </span></mat-header-cell>
+                                <mat-cell *matCellDef="let element"><span class="overflow-ellipsis" hisIsEllipsisActive>
+                                        {{element.currentValue ?? '---'}} </span> </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                                    <button mat-icon-button type="button" class=" small-icon-button"
+                                        (click)="addOrEditBlock(false,element)">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                    <!-- <button mat-icon-button type="button" class="small-icon-button"
+                                        (click)="delete(element)">
+                                        <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                    </button> -->
+                                </mat-cell>
+                            </ng-container>
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="billSequence"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || billSequence === row}">
+                            </mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="companies.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+                </ng-scrollbar>
+            </div>
+        </div>
+    </mat-card>
+</div>

@@ -1,0 +1,32 @@
+<form class="dialog-container" [formGroup]="pathologyResultForm" (ngSubmit)="onSubmit()" cdkTrapFocus
+    cdkTrapFocusAutoCapture riFxLayout="column" riFxFlexFill>
+    <div mat-dialog-title>
+        <div riFxLayoutAlign="space-between center">
+            <h1 class="mat-headline">{{ this.sampleItem.testName }} </h1>
+            <div>
+                <span class="mat-body-2 white-color">{{labPatient.patientName}}</span>
+                <span class="status-flag  active-flag">{{this.sampleItem.sampleNumber}}</span>
+            </div>
+        </div>
+
+    </div>
+    <mat-dialog-content class="dialog-content" riFxFlex>
+        <div class="form-row mt-15">
+            <angular-editor formControlName="observationResult" [placeholder]="'Start writing your report here...'"
+                [config]="editorConfig"></angular-editor>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialog-action" rixFlex="20">
+        <div class="full-width" riFxLayout="row" riFxLayoutAlign="end center">
+            <button class="custom-icon-button mb-20" mat-raised-button (click)="this.dialogRef.close()" type="button">
+                <mat-icon class="dark-grey-20L" fontSet="icon" fontIcon="icon-clear">
+                </mat-icon>
+            </button>
+            <button class="custom-icon-button mb-20" mat-raised-button color="primary" type="submit"
+                [class.spinner]="formOnSubmit" [disabled]="formOnSubmit">
+                <mat-icon fontSet="icon" fontIcon="icon-tick">
+                </mat-icon>
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>

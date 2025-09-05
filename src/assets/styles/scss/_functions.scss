@@ -1,0 +1,10 @@
+@function color-contrast($color) {
+  @if $color ==null {
+    @return null;
+  }
+
+  @else {
+    $dark-color: darken($color, 8);
+    @return $dark-color;
+  }
+}

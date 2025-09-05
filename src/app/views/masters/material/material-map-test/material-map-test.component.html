@@ -1,0 +1,155 @@
+<form #materialFormRef="ngForm" riFxFlex='column' [formGroup]="mapForm" autocomplete="off"
+    class="material-container add-material" cdkTrapFocus>
+    <div mat-dialog-title>
+        <h1 class="mat-headline">Material Test Map</h1>
+    </div>
+    <mat-dialog-content class="dialog-content">
+        <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+            <div class="form-column" riFxFlex="25">
+                <mat-form-field>
+                    <input class="custom-input" name="name" matInput [disabled]="true" [value]="this.material.name">
+                    <mat-label>{{'Material Name' | translate}}</mat-label>
+                </mat-form-field>
+            </div>
+            <div class="form-column">
+                <mat-checkbox>Grouped</mat-checkbox>
+            </div>
+        </div>
+        <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+            <div class="form-column" riFxFlex>
+                <mat-form-field>
+                    <mat-label>Lab Test</mat-label>
+                    <input class="custom-input" matInput formControlName="test" lisFocusDirective
+                        [matAutocomplete]="testAuto">
+                    <mat-autocomplete autoActiveFirstOption #testAuto="matAutocomplete" [displayWith]="displayTestFn"
+                        appLabSelectOptionScroll (optionsScroll)="onScroll('test')">
+                        <ng-container *ngIf="filteredTest$ | async as filteredTest">
+                            <ng-container *ngIf="filteredTest else noMatOptionFound">
+                                <div class="mat-mdc-option mat-option-fixed">
+                                    <div class="full-width" riFxFlex riFxLayoutGap="5px">
+                                        <span riFxFlex="25" class="dark-grey-20L">SampleType</span>
+                                        <span class="border-right"></span>
+                                        <span riFxFlex class="dark-grey-20L">Test Name</span>
+                                        <span class="border-right"></span>
+                                        <span riFxFlex class="dark-grey-20L">Code</span>
+                                    </div>
+                                </div>
+                                <mat-option class="border-bottom" *ngFor="let test of filteredTest" [value]="test">
+                                    <div>
+                                        <div riFxFlex riFxLayoutGap="5px">
+                                            <span riFxFlex="25" class="overflow-ellipsis"
+                                                hisIsEllipsisActive>{{test.sampleType ? test.sampleType.name :
+                                                '---'}}</span>
+                                            <span class="border-right"></span>
+                                            <span riFxFlex class="overflow-ellipsis" hisIsEllipsisActive>{{test?.name}}
+                                            </span>
+                                            <span class="border-right"></span>
+                                            <span riFxFlex class="overflow-ellipsis" hisIsEllipsisActive>{{test?.code}}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </mat-option>
+                            </ng-container>
+                            <ng-template #noMatOptionFound>
+                                <mat-option disabled *ngIf="filteredTest.length===0">No Items Found
+                                </mat-option>
+                            </ng-template>
+                        </ng-container>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+            <div class="form-column">
+                <button class="custom-icon-button mb-20" mat-raised-button color="primary" (click)="addTest()">
+                    <mat-icon fontSet="icon" fontIcon="icon-plus">
+                    </mat-icon>
+                </button>
+            </div>
+            <div class="form-column" riFxFlex>
+                <mat-form-field>
+                    <mat-label>Material</mat-label>
+                    <input class="custom-input" matInput formControlName="material" lisFocusDirective
+                        [matAutocomplete]="materialAuto">
+                    <mat-autocomplete autoActiveFirstOption #materialAuto="matAutocomplete"
+                        [displayWith]="displayMaterialFn" appLabSelectOptionScroll
+                        (optionsScroll)="onScroll('material')">
+                        <ng-container *ngIf="filteredMaterial$ | async as filteredMaterial">
+                            <mat-option *ngFor="let material of filteredMaterial" [value]="material">
+                                <span>{{material?.name}} </span>
+                            </mat-option>
+                        </ng-container>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+            <div class="form-column">
+                <button class="custom-icon-button mb-20" mat-raised-button color="primary" (click)="addMaterial()">
+                    <mat-icon fontSet="icon" fontIcon="icon-plus">
+                    </mat-icon>
+                </button>
+            </div>
+        </div>
+        <ng-scrollbar class="ng-scrollbar min-table border-table" riFxLayout="column">
+            <mat-table class="mat-table pms-table" [dataSource]="dataSource" cdkDropList [cdkDropListData]="dataSource"
+                #table (cdkDropListDropped)="dropTable($event)" [cdkDropListAutoScrollStep]="4">
+                <ng-container matColumnDef="position">
+                    <mat-header-cell *matHeaderCellDef> # </mat-header-cell>
+                    <mat-cell *matCellDef="let element; let i = index;"> {{i + 1}} </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="department">
+                    <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span
+                            class="overflow-ellipsis">{{element.department.name}}</span> </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="sampleType">
+                    <mat-header-cell *matHeaderCellDef> Sample Type </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span
+                            class="overflow-ellipsis">{{element.sampleType.name}}</span> </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="testName">
+                    <mat-header-cell *matHeaderCellDef> Test Name </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">{{element.test.name}}</span>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="isMaterial">
+                    <mat-header-cell *matHeaderCellDef>Sub Material Name </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="status-flag active-flag" *ngIf="element.subMaterial != null">
+                            {{ element.subMaterial?.name }}
+                        </span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="delete">
+                    <mat-header-cell *matHeaderCellDef> Action</mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <button mat-icon-button type="button" class=" small-icon-button" (click)="deleteRow(element)">
+                            <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                        </button>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns; let materialIndex = index;"
+                    cdkDragBoundary=".pms-table" cdkDrag [cdkDragData]="row"
+                    [class.active-record]="selectedMaterialIndex === materialIndex"></mat-row>
+            </mat-table>
+            <ng-container *ngIf="dataSource?.length === 0">
+                <lis-no-items-found class="no-data-available"></lis-no-items-found>
+            </ng-container>
+        </ng-scrollbar>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-action">
+        <div class="full-width mt-20" riFxLayout="row" riFxLayoutAlign="end center">
+            <button mat-raised-button (click)="dialogRef.close()">
+                Cancel
+            </button>
+            <button mat-raised-button color="primary" (click)="save()">
+                Save
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>

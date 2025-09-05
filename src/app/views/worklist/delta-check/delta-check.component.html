@@ -1,0 +1,17 @@
+<div class="pms-content-container delta-check-container full-height" riFxLayout="column">
+    <div riFxLayout="row " class="ml-5" riFxLayoutAlign="space-between center">
+        <h1 class="mat-headline" riFxFlex>{{this.labPatient.patientName}}
+            <span class="status-flag mt-5 inactive-outline">{{this.labPatient.patientReferenceNumber}}</span>
+        </h1>
+        <button mat-icon-button color="primary" type="button" (click)="dialogRef.close(false)"
+            aria-label="Clear">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-scrollbar #scrollRef class="ng-scrollbar" track="all" riFxFlex>
+        <div class="pms-table-horizontal sticky-table" riFxLayout="column" riFxFlex>
+            <div #dynamicContent [innerHtml]="htmlContent" class="full-height full-width" riFxFlex> </div>
+        </div>
+    </ng-scrollbar>
+
+</div>

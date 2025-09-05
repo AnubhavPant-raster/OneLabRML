@@ -1,0 +1,103 @@
+/*
+ * **************************************************************************
+ *    CONFIDENTIAL AND PROPRIETARY
+ *
+ *    The source code and other information contained herein is the confidential and the exclusive property of
+ *    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+ *    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+ *    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+ *    expressly permitted under such license agreement.
+ *
+ *    Copyright Raster Images Pvt. Ltd.
+ *
+ *    ALL RIGHTS RESERVED
+ *  **************************************************************************
+*/
+@import "../../../../../assets/styles/scss/variables";
+
+.gallery-container {
+  // height: 750px;
+
+  .icon.icon-cloud-down {
+    font-size: 30px;
+  }
+
+  .icon.icon-close {
+    font-size: 24px;
+  }
+
+  .mat-mdc-dialog-content {
+    max-height: none !important;
+    margin: 0px;
+    overflow: hidden;
+
+    #document-view {
+      position: relative;
+    }
+
+    .chart-view {
+      position: relative;
+      width: 700px;
+      height: 470px !important;
+      overflow: hidden;
+    }
+
+    .pdf-content {
+      width: 100% !important;
+      height: 100% !important;
+
+    }
+  }
+}
+
+
+@media print {
+  /* Hide unnecessary UI elements */
+  #toolbar,
+  #sidenav-container,
+  #sidenav {
+    display: none !important;
+  }
+
+  /* Make content full width */
+  #content {
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Clean and professional print design */
+  body {
+    background: white;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 12pt;
+  }
+
+  /* Remove unnecessary shadows */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Page break for structured printing */
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Ensure tables print well */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* Adjust images for print */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}

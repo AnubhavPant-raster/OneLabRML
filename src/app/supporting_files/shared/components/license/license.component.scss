@@ -1,0 +1,60 @@
+@import "../../../../../assets/styles/scss/variables";
+
+.license-container {
+  #upload-block {
+    outline: 1px dashed $dark-grey-clr-20-lighter;
+    border-radius: 8px;
+    padding: 4px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    width: 300px;
+    height: 120px;
+  }
+
+  #file {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .file-content {
+    max-width: 100%;
+    max-height: 150px;
+    margin-top: 20px;
+  }
+
+  .upload-text {
+    color: #555;
+    font-size: 12px;
+    margin-top: 80px;
+    letter-spacing: 0.5px;
+  }
+
+  .file-name {
+    color: #555;
+    font-size: 12px;
+    margin-top: 105px;
+    letter-spacing: 0.5px;
+  }
+
+  .image-icon {
+    font-size: 40px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .close-button {
+    position: absolute;
+    z-index: 5;
+    float: right;
+    left: 90%;
+  }
+}

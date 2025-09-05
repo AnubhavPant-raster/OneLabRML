@@ -1,0 +1,113 @@
+<div class=" pms-content-container" riFxLayout="column" riFxFlexFill>
+    <mat-card riFxLayout="column" [ngClass]="{ 'delta-check-card': dialogRef }" riFxFlex>
+        <div *ngIf="this.data">
+            <div riFxLayout="row " class="ml-5" riFxLayoutAlign="space-between center">
+                <h1 class="mat-headline" riFxFlex>{{this.labPatient.patientName}}
+                    <span class="status-flag mt-5 inactive-outline">{{this.labPatient.patientReferenceNumber}}</span>
+                </h1>
+                <button mat-icon-button color="primary" type="button" (click)="dialogRef.close(false)"
+                    aria-label="Clear">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="!this.data" riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+            <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+                <button mat-mini-fab class="fab-button white-bg"
+                    matTooltip="{{ hideFilters ? ('Show' | translate) : ('Hide' | translate) }} {{'filter' | translate}}"
+                    (click)="hideFilters = !hideFilters" aria-label="filter">
+                    <span class="icon icon-filter"></span>
+                </button>
+            </div>
+        </div>
+
+        <div riFxLayout="column" class="full-height" cdkTrapFocus cdkTrapFocusAutoCapture>
+            <form [formGroup]="filterUtil.historyFilterFormGroup" riFxLayout="row" riFxLayoutGap="20px"
+                riFxLayoutAlign="start center" riFxFlex>
+                <div class="form-column " riFxFlex="20">
+                    <mat-form-field>
+                        <mat-label>Date Range</mat-label>
+                        <mat-select class="custom-select" required name="dateRange"
+                            (selectionChange)="filterUtil.onChangeOfRangeOption($event.value)"
+                            formControlName="dateRange" cdkFocusInitial>
+                            <mat-option *ngFor="let dateRange of filterUtil.dateRangeforChart" [value]="dateRange">
+                                {{dateRange}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="filterUtil.dateRange.hasError('required')">{{'dateRange'| translate}}
+                            {{'forRequired' |
+                            translate}}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="form-column" riFxFlex="20">
+                    <mat-form-field>
+                        <mat-label>Date Range</mat-label>
+                        <mat-date-range-input [rangePicker]="picker" formGroupName="matDateRange" required
+                            [max]="filterUtil.maxToDateRange"
+                            (keydown.enter)="!filterUtil.matDateFrom.valid ? picker.open() : ''">
+                            <input matStartDate placeholder="Start date" formControlName="matDateFrom">
+                            <input matEndDate placeholder="End date" formControlName="matDateTo">
+                        </mat-date-range-input>
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-date-range-picker #picker></mat-date-range-picker>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-column" rifxFlex="20">
+                    <button class="custom-icon-button mb-10" type="button" mat-raised-button
+                        (click)="submitSelection()">
+                        <mat-icon class="txt-dark-20L" fontSet="icon" fontIcon="icon-search">
+                        </mat-icon>
+                    </button>
+                </div>
+                <div class="form-column" rifxFlex="20" *ngIf="this.data">
+                    <button mat-raised-button class="custom-icon-button mb-10"
+                        matTooltip="{{ hideFilters ? ('Show' | translate) : ('Hide' | translate) }} {{'filter' | translate}}"
+                        (click)="hideFilters = !hideFilters" aria-label="filter">
+                        <span class="icon icon-filter"></span>
+                    </button>
+                </div>
+
+            </form>
+            <div riFxLayout="row" *ngIf="!this.data" riFxLayoutAlign="start center" riFxLayoutGap="20px">
+                <div class="form-column mt-10 pr-20">
+                    <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">UHID</span>
+                    <span class="special-value "
+                        riFxLayoutAlign="start center">{{this.labPatient.patientReferenceNumber}}</span>
+                </div>
+                <div class="form-column mt-10">
+                    <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">Patient Name</span>
+                    <span class="special-value " riFxLayoutAlign="start center">{{this.labPatient.patientName}}</span>
+                </div>
+            </div>
+            <ng-scrollbar visibility="hover" class="mt-15">
+                <div riFxLayout="column" class="form-row pl-10 expand-filter " [class.active]="!hideFilters">
+                    <div class="mt-10" riFxLayout="column" *ngFor="let department of departmentWiseTestList">
+                        <div riFxLayout="row" riFxLayoutGap="20px">
+                            <div class="mat-headline text-clr" riFxFlex="15" riFxLayoutAlign="start start">{{
+                                department.departmentName
+                                }}</div>
+                            <mat-chip-listbox #chipListbox multiple aria-label="Select lab tests">
+                                <mat-chip-option *ngFor="let labTest of department.testList"
+                                    [selected]="labTest.selected" (click)="toggleSelection(labTest)" [value]="labTest">
+                                    {{ labTest.labTestName }}
+                                </mat-chip-option>
+                            </mat-chip-listbox>
+                        </div>
+                    </div>
+                    <div>
+
+                    </div>
+                </div>
+
+                <div riFxLayout="row wrap mt-15" riFxFill riFxLayoutAlign="space-between center">
+                    <div *ngFor="let option of chartOption" echarts id="chart" riFxFlex="100" [options]="option"
+                        class="demo-chart mt-30">
+                    </div>
+                </div>
+            </ng-scrollbar>
+        </div>
+
+    </mat-card>
+</div>

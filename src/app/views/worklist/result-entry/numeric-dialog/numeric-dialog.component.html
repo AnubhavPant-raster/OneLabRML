@@ -1,0 +1,42 @@
+<form class="dialog-container" [formGroup]="numericResultForm" (ngSubmit)="onSubmit()" cdkTrapFocus
+  cdkTrapFocusAutoCapture>
+  <div mat-dialog-title>
+    <h1 class="mat-headline">{{this.result.testName}}</h1>
+  </div>
+  <mat-dialog-content class="dialog-content">
+    <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="criticalRange" formControlName="referenceRange" matInput>
+          <mat-label>{{'Critical Range' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="resultValue" matInput formControlName="result"
+            [attr.type]="result.resultType === 0 || result.resultType === 1 ? 'number' : 'text'" cdkFocusInitial>
+          <mat-label>{{'Result Value' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex>
+        <mat-form-field appearance="outline">
+          <textarea matInput class="custom-input" rows="2" formControlName="comment"></textarea>
+          <mat-label>{{'Comment' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-action">
+    <div class="full-width" riFxLayout="row" riFxLayoutAlign="end center">
+      <button class="custom-icon-button mb-20" mat-raised-button (click)="this.dialogRef.close()" type="button">
+        <mat-icon class="dark-grey-20L" fontSet="icon" fontIcon="icon-clear">
+        </mat-icon>
+      </button>
+      <button class="custom-icon-button mb-20" mat-raised-button color="primary" type="submit"
+        [class.spinner]="formOnSubmit">
+        <mat-icon fontSet="icon" fontIcon="icon-tick">
+        </mat-icon>
+      </button>
+    </div>
+  </mat-dialog-actions>
+</form>

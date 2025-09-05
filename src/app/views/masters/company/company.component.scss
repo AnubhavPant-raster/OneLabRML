@@ -1,0 +1,75 @@
+
+@import "../../../../assets/styles/scss/variables";
+
+.company-container {
+  height: 100%;
+
+  .filter-container {
+    width: 270px;
+
+    mat-card {
+      padding: 24px 15px 15px 15px;
+
+      .filter-header {
+        padding-bottom: 15px;
+      }
+
+      .filter-content {
+        flex: 0 1 auto;
+        display: block;
+        overflow: auto;
+      }
+
+    }
+  }
+
+  .active-filter-icon {
+    color: $warning-clr !important;
+  }
+
+  .mat-column-active{
+    width: 10%;
+  }
+}
+
+@media only screen and (max-width: 1279px) {
+  .filter-container {
+    position: fixed;
+    width: 270px;
+    background-color: $white-clr;
+    top: 0;
+    padding: 0;
+    right: -270px;
+    bottom: 0;
+    z-index: 5;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+
+    &.active {
+      right: 0px;
+      box-shadow: 0 11px 15px -7px rgba(0, 0, 0, .2), 0 24px 38px 3px rgba(0, 0, 0, .14), 0 9px 46px 8px rgba(0, 0, 0, .12);
+    }
+
+    .filter-icon {
+      font-size: 21px;
+      margin-right: 5px;
+      color: $primary-clr;
+    }
+
+    .clear-filter {
+      font-size: 11px;
+      color: $primary-clr;
+    }
+
+    .filter-header {
+      padding-bottom: 15px;
+    }
+
+    .filter-content {
+      display: block;
+      overflow: auto;
+    }
+  }
+}

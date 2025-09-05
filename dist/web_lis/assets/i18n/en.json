@@ -1,0 +1,12 @@
+{
+  "create": "Create",
+  "receivedSamples": "Received Samples",
+  "resultUpdate": "Result Update",
+  "validatedResults": "Validated Results",
+  "approveResult": "Approve Result",
+  "reportConfirmation": "Report Confirmation",
+  "pendingSamples": "Pending Samples",
+  "outsourceReceiveSample": "Outsource Receive Sample",
+  "outsourceResultUpdate": "Outsource Result Update",
+  "dispatchedResults": "Dispatched Results"
+}

@@ -1,0 +1,177 @@
+<div *ngIf="isActive" (click)="isActive = !isActive" class="overlay-container"></div>
+<div class="doctor-container">
+    <form autocomplete="off" riFxLayout="column" (ngSubmit)="applyFilter();" class="filter-fixed-container"
+        [ngClass]="{'active': isActive}" #doctorFilters="ngForm">
+
+        <div riFxLayout="row" class="filter-header">
+            <div riFxLayout="row" riFxFlex>
+                <span class="filter-icon icon icon-filter" matTooltip="{{ !isFilterApplied ? ('Filter Applied') : '' }}"
+                    [class.active-filter-icon]="!isFilterApplied"></span>
+                <h5 class="mat-headline">filters</h5>
+            </div>
+            <a class="clear-filter" (click)="resetFilters()">clearAll</a>
+        </div>
+        <div riFxLayout="column" riFxFlex>
+            <div class="filter-content">
+                <div class="form-column">
+                    <mat-form-field>
+                        <mat-label>Sort By</mat-label>
+                        <mat-select #sortBy class="custom-select" name="sortBy">
+                            <mat-option value="code">Code</mat-option>
+                            <mat-option value="type">Type</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="form-column">
+                    <mat-form-field [class.read-only]="false">
+                        <mat-label>Sort Order</mat-label>
+                        <mat-select [disabled]="false" class="custom-select" name="sortOrder">
+                            <mat-option value="ascending">Ascending</mat-option>
+                            <mat-option value="decending">Descending</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div riFxLayout="column" class="form-column">
+                    <div class="mb-10">
+                        <span class="mat-caption">Status</span>
+                    </div>
+                    <div riFxLayout="row wrap" class="mb-10">
+                        <div riFxFlex="50">
+                            <mat-checkbox name="active">Active
+                            </mat-checkbox>
+                        </div>
+                        <div riFxFlex="50">
+                            <mat-checkbox name="inActive">Inactive
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-column">
+                    <mat-form-field>
+                        <mat-label>Speciality</mat-label>
+                        <mat-select class="custom-select" name="speciality">
+                            <mat-option value="code"> </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <!-- <div class="form-column">
+                    <mat-form-field>
+                        <mat-label>Type</mat-label>
+                        <mat-select class="custom-select" name="consultType">
+                        </mat-select>
+                    </mat-form-field>
+                </div> -->
+                <div class="form-column">
+                    <mat-form-field>
+                        <mat-label>Designation</mat-label>
+                        <mat-select class="custom-select" name="category">
+                            <mat-option value="docotor">doctor</mat-option>
+                            <mat-option value="dmo">dmo</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="form-column">
+            <button mat-raised-button class="full-width primary-btn" type="submit">
+                apply
+            </button>
+        </div>
+    </form>
+
+    <div class="pms-content-container full-height">
+        <mat-card riFxLayout="column" riFxFlex>
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+                <button mat-mini-fab class="fab-button white-bg" matTooltip="add" type="button"
+                    (click)="saveOrUpdateDoctorDialog(true,null)">
+                    <span class="icon icon-plus"></span>
+                </button>
+                <!-- <button mat-mini-fab class="fab-button white-bg"
+                    matTooltip="{{ !isFilterApplied ? ('filterApplied') : '' }}"
+                    [class.active-filter]="!isFilterApplied" type="button" (click)="toggleFilter();">
+                    <span class="icon icon-filter"></span>
+                </button> -->
+            </div>
+            <div class="table-filter mt-15">
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="20">
+                        <mat-label>search</mat-label>
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                            [placeholder]="'Name'" #inputRef>
+                        <mat-icon matSuffix fontSet="icon" fontIcon="icon-search"></mat-icon>
+                    </mat-form-field>
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table table-height" riFxLayout="column" riFxFlex #sort matSort
+                [matSortActive]="defaultSortColumn" matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as doctors">
+                        <mat-table [dataSource]="doctors" class="mat-table secondary-table">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                    <!-- {{element.id}} -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="doctor">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Doctor
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="code">
+                                <mat-header-cell *matHeaderCellDef> Dr. Code </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.code}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="speciality">
+                                <mat-header-cell *matHeaderCellDef> Speciality</mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.speciality}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="type">
+                                <mat-header-cell *matHeaderCellDef> Type </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.type}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="contact">
+                                <mat-header-cell *matHeaderCellDef> Contact No. </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.mobile1}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="end center">
+                                    <span class="status-flag" [class.active-flag]="element.active"
+                                        *ngIf="element?.active">{{'active' | translate}}</span>
+                                    <span class="status-flag" [class.inactive-flag]="!element.active"
+                                        *ngIf="!element?.active">Inactive</span>
+                                    <button type="button" class="table-icon icon-button">
+                                        <span class="icon icon-edit"
+                                            (click)="saveOrUpdateDoctorDialog(false,element)"></span>
+                                    </button>
+                                </mat-cell>
+                            </ng-container>
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;" lisRowHighlight></mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="doctors.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+                </ng-scrollbar>
+            </div>
+
+        </mat-card>
+    </div>
+</div>

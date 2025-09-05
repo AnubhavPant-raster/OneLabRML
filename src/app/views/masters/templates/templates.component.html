@@ -1,0 +1,136 @@
+<div riFxLayout="column" riFxFlexFill cdkTrapFocus>
+    <div class="pms-special-container">
+        <mat-card>
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu"></div>
+            <mat-card-header class="ptb-10">
+                <h1 class="mat-headline"> CREATE TEMPLATE</h1>
+            </mat-card-header>
+            <mat-card-content>
+
+                <form [formGroup]="templateForm" #templateNgForm="ngForm" (ngSubmit)="onSubmit()" cdkTrapFocus
+                    cdkTrapFocusAutoCapture>
+                    <div riFxLayout="row" riFxLayoutGap="20px" riFxFlex="100">
+                        <div riFxFlex="15">
+                            <mat-form-field>
+                                <mat-label>Result Type</mat-label>
+                                <mat-select class="custom-select" formControlName="type" required lisFocusDirective
+                                    cdkFocusInitial [errorStateMatcher]="matcher" [inputRef]="true">
+                                    <mat-option *ngFor="let resultTypes of restrictToTypesList"
+                                        [value]="resultTypes.key">{{resultTypes.value}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div riFxFlex="30">
+                            <mat-form-field>
+                                <mat-label>Name</mat-label>
+                                <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                    [errorStateMatcher]="matcher" [inputRef]="true">
+                            </mat-form-field>
+                        </div>
+                        <div riFxFlex="10">
+                            <mat-form-field>
+                                <mat-label>Order</mat-label>
+                                <input class="custom-input" type="number" matInput formControlName="orderNo">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-column mb-10" riFxFlex riFxLayoutAlign="start center" riFxLayoutGap="20px">
+                            <button type="button" *ngIf="templates?.id" mat-raised-button
+                                (click)="clearForms()">CANCEL</button>
+                            <button type="submit" mat-raised-button class="primary-btn" [class.spinner]="formOnSubmit"
+                                [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{templates &&
+                                templates.id?'Update' : 'Add'}}</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div riFxLayout="column" riFxFlex class="pms-content-container">
+        <mat-card riFxLayout="column" riFxFlex>
+            <div class="table-filter">
+                <div riFxLayout="row" riFxLayoutGap="15px">
+                    <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                    </div>
+                </div>
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="30">
+                        <mat-label>Search</mat-label>
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                            [placeholder]="'Name'" #inputRef>
+                    </mat-form-field>
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar #scrollRef class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as template">
+                        <mat-table [dataSource]="template" class="mat-table secondary-table">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                    <!-- {{element.id}} -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="type">
+                                <mat-header-cell *matHeaderCellDef> Type </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{getResulType(element.type)}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="name">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn" riFxFlex="50">
+                                    Name
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxFlex="50"><span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>
+                                        {{element.name}}</span> </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="orderNo">
+                                <mat-header-cell *matHeaderCellDef> Display Order </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.orderNo}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center"> Action
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.active' [hideIcon]="true"
+                                        (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                    <button type="button" (click)="edit(element)" class="table-icon icon-button">
+                                        <span class="icon icon-edit"></span>
+                                    </button>
+                                    <!-- <button type="button" class="table-icon icon-button">
+                                        <span class="icon icon-trash"></span>
+                                    </button> -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="templates"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || templates.id === row.id}">
+                            </mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="template.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+
+                </ng-scrollbar>
+
+            </div>
+        </mat-card>
+    </div>
+</div>

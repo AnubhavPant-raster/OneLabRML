@@ -1,0 +1,226 @@
+<form class="dialog-container full-height" riFxLayout="column" [formGroup]="microbiologyResultForm"
+  (ngSubmit)="onSubmit()" cdkTrapFocus cdkTrapFocusAutoCapture>
+  <!-- Title -->
+  <div mat-dialog-title>
+    <div riFxLayoutAlign="space-between center">
+      <h1 class="mat-headline">{{ this.sampleItem.testName }} </h1>
+      <div>
+        <span class="mat-body-2 white-color">{{labPatient.patientName}}</span>
+        <span class="status-flag  active-flag">{{this.sampleItem.sampleNumber}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <mat-dialog-content class="dialog-content">
+    <!-- <mat-progress-bar mode="indeterminate" *ngIf="loading"></mat-progress-bar> -->
+    <div class="spinner-container " riFxLayout="column" *ngIf="loading">
+      <lis-loading-spinner [loadingText]="'Loading...'"></lis-loading-spinner>
+    </div>
+    <mat-tab-group class="full-height">
+      <!-- Result Tab -->
+      <mat-tab label="Result">
+        <div class="tab-content full-height" riFxLayout="column">
+          <div class="form-row" riFxLayout="row wrap" riFxLayoutAlign="start center">
+            <!-- Specimen -->
+            <div class="form-column" riFxFlex="100">
+              <mat-form-field>
+                <mat-label>{{ 'Specimen' | translate }}</mat-label>
+                <input class="custom-input" name="specimen" formControlName="specimen" matInput required
+                  lisFocusDirective [errorStateMatcher]="matcher" [matAutocomplete]="specimen" />
+                <mat-autocomplete autoActiveFirstOption #specimen="matAutocomplete">
+                  <mat-option *ngFor="let option of filteredSpecimens | async" [value]="option.name">
+                    {{ option.name }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+
+            <!-- Select -->
+            <div class="form-column pt-10" riFxFlex="20">
+              <mat-form-field appearance="outline">
+                <mat-label>Select</mat-label>
+                <mat-select class="custom-select" name="select" formControlName="title" required lisFocusDirective
+                  [errorStateMatcher]="matcher">
+                  <mat-option value="Gram Stain">Gram Stain</mat-option>
+                  <mat-option value="Microscopic">Microscopic</mat-option>
+                  <mat-option value="Report">Report</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- Other Inputs -->
+            <div class="form-column pt-10" riFxFlex>
+              <mat-form-field appearance="outline">
+                <input class="custom-input" name="enter" formControlName="gramStain" matInput lisFocusDirective
+                  [errorStateMatcher]="matcher" [matAutocomplete]="gramStain" />
+                <mat-autocomplete autoActiveFirstOption #gramStain="matAutocomplete">
+                  <mat-option *ngFor="let option of filteredGramStains | async" [value]="option.name">
+                    {{ option.name }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+
+            <!-- Culture -->
+            <div class="form-column" riFxFlex="100">
+              <mat-form-field>
+                <mat-label>{{ 'Culture' | translate }}</mat-label>
+                <textarea matInput class="custom-input" formControlName="culture" rows="3" lisFocusDirective
+                  [errorStateMatcher]="matcher" [matAutocomplete]="culture"></textarea>
+                <mat-autocomplete autoActiveFirstOption #culture="matAutocomplete">
+                  <mat-option *ngFor="let option of filteredCulture | async" [value]="option.name">
+                    {{ option.name }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+
+            <!-- Comment -->
+            <div riFxLayout="row" class="mt-50" riFxLayoutAlign="start start" riFxFlex="100">
+              <h1 class="mat-headline">Comment: </h1>
+              <div class="ml-10" riFxFlex>
+                <mat-form-field appearance="outline">
+                  <textarea matInput class="custom-input default-input" formControlName="comment" rows="5"
+                    lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher"
+                    [matAutocomplete]="comment"></textarea>
+                  <mat-autocomplete autoActiveFirstOption #comment="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredComment | async" [value]="option.name">
+                      {{ option.name }}
+                    </mat-option>
+                  </mat-autocomplete>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Culture Report Tab -->
+      <mat-tab label="Culture Report">
+        <div class="tab-content full-height" riFxLayout="column">
+          <div class="tables-container full-height" riFxLayout="row" riFxLayoutGap="20px">
+            <div class="table-section full-height" riFxFlex="40" riFxLayout="column">
+              <div riFxLayout="row" riFxLayoutGap="20px">
+                <mat-form-field>
+                  <mat-label>{{ 'Organism Grown' | translate }}</mat-label>
+                  <input matInput class="custom-input" [formControl]="this.organismControl"
+                    [matAutocomplete]="organismss" placeholder="Choose Organism" />
+                  <mat-autocomplete autoActiveFirstOption #organismss="matAutocomplete"
+                    (optionSelected)="onSelectionChange($event)">
+                    <mat-option *ngFor="let option of filteredOrganism | async" [value]="option.name">
+                      {{ option.name }}
+                    </mat-option>
+                  </mat-autocomplete>
+                </mat-form-field>
+
+                <!-- <button class="custom-icon-button mb-10" mat-raised-button color="primary" type="button"
+                  lisFocusDirective [inputRef]="true">
+                  <mat-icon fontSet="icon" fontIcon="icon-plus">
+                  </mat-icon>
+                </button> -->
+
+              </div>
+
+              <ng-scrollbar class="ng-scrollbar full-height" #scrollRef visibility="hover">
+                <mat-table *ngIf="organisms$ | async as organismList" [dataSource]="organismList"
+                  class="pms-table secondary-table microbiology-result-table ">
+                  <ng-container matColumnDef="organism">
+                    <mat-header-cell *matHeaderCellDef> Organism </mat-header-cell>
+                    <mat-cell *matCellDef="let row; let i = index">
+                      {{ row.get('organism').value }}
+                    </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="colonycount">
+                    <mat-header-cell *matHeaderCellDef> Colony Count </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-form-field appearance="outline">
+                        <input matInput class="custom-input" [formControl]="row.get('colonyCount')" />
+                      </mat-form-field>
+                    </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef></mat-header-cell>
+                    <mat-cell *matCellDef="let element ; let i=index">
+                      <button mat-icon-button type="button" class="small-icon-button" (click)="removeOrganism(element)">
+                        <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                      </button>
+                    </mat-cell>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns2 ; sticky:true"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns:displayedColumns2;let i=index"
+                    [class.active-record]="selectedOrganismIndex === i" (click)="selectOrganism(row , i)">
+                  </mat-row>
+                </mat-table>
+              </ng-scrollbar>
+            </div>
+
+            <!-- Antibiotics Table -->
+            <div class="table-section full-height " riFxFlex riFxLayout="column">
+              <div class="organism-header" riFxLayoutAlign="center center">
+                <h3 class="mat-body-2" *ngIf="selectedOrganism != ''">Antibiotics for <span
+                    class="mat-headline pl-10">{{ selectedOrganism }}</span>
+                </h3>
+              </div>
+
+              <mat-form-field>
+                <mat-label>Search</mat-label>
+                <input matInput (input)="applyFilter($event)" [formControl]="searchControl"
+                  placeholder="Search Antibiotics" />
+              </mat-form-field>
+
+              <ng-scrollbar class="ng-scrollbar full-height" #scrollRef visibility="hover">
+                <mat-table [dataSource]="filteredAntibiotics"
+                  class="pms-table secondary-table microbiology-result-table ">
+                  <ng-container matColumnDef="antibiotic">
+                    <mat-header-cell *matHeaderCellDef> Antibiotic </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      {{ row.get('drugName').value }}
+                    </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="isolate1">
+                    <mat-header-cell *matHeaderCellDef> Sensitivity </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-form-field appearance="outline">
+                        <mat-select class="custom-select" [formControl]="row.get('isolate')">
+                          <mat-option *ngFor="let option of interpretationOption" [value]="option.key">
+                            {{ option.value }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="mm">
+                    <mat-header-cell *matHeaderCellDef> MIC </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-form-field appearance="outline">
+                        <input matInput class="custom-input" [formControl]="row.get('result')" />
+                      </mat-form-field>
+                    </mat-cell>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns1 ; sticky:true"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+                </mat-table>
+              </ng-scrollbar>
+            </div>
+          </div>
+        </div>
+
+      </mat-tab>
+    </mat-tab-group>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-action full-width">
+    <div class="full-width mb-20 mt-20" riFxLayout="row" riFxLayoutAlign="end center">
+      <button mat-raised-button mat-dialog-close>Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [class.spinner]="formOnSubmit"
+        [disabled]="formOnSubmit">Save</button>
+    </div>
+  </mat-dialog-actions>
+</form>

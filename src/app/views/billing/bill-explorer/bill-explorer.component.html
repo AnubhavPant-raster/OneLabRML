@@ -1,0 +1,288 @@
+<div class="bill-explorer-container pms-content-container" riFxLayout="column" riFxFlexFill>
+  <mat-card riFxLayout="column" riFxFlex>
+    <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+      <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="add" aria-label="add">
+          <mat-icon fontSet="icon" fontIcon="icon-barcode">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="save" aria-label="save">
+          <mat-icon fontSet="icon" fontIcon="icon-new-tab">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="print" aria-label="print">
+          <mat-icon fontSet="icon" fontIcon="icon-print">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="print" aria-label="print">
+          <mat-icon fontSet="icon" fontIcon="icon-bill">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="edit" aria-label="edit">
+          <mat-icon fontSet="icon" fontIcon="icon-close">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="edit" aria-label="edit">
+          <mat-icon fontSet="icon" fontIcon="icon-excel">
+          </mat-icon>
+        </button>
+      </div>
+    </div>
+    <form class="form-row mt-15" riFxLayout="column" [formGroup]="filterUtil.historyFilterFormGroup"
+      #billFilterNgForm="ngForm" cdkTrapFocus cdkTrapFocusAutoCapture>
+
+      <div riFxLayout="row wrap" class="form-row  pl-15" riFxLayoutAlign="start center">
+        <div class="form-column" riFxFlex="15">
+          <mat-form-field>
+            <mat-label>Date Range</mat-label>
+            <mat-select class="custom-select" required name="dateRange" cdkFocusInitial
+              (selectionChange)="filterUtil.onChangeOfRangeOption($event.value)" formControlName="dateRange">
+              <mat-option *ngFor="let dateRange of filterUtil.dateRangeList" [value]="dateRange">
+                {{dateRange}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="filterUtil.dateRange.hasError('required')">{{'dateRange'| translate}} {{'forRequired' |
+              translate}}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="15">
+          <mat-form-field>
+            <mat-label>Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker" formGroupName="matDateRange">
+              <input matStartDate placeholder="Start date" formControlName="matDateFrom" class="custom-input">
+              <input matEndDate placeholder="End date" formControlName="matDateTo" class="custom-input">
+            </mat-date-range-input>
+            <!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="15">
+          <mat-form-field>
+            <mat-label>Status</mat-label>
+            <mat-select class="custom-select" name="Status" formControlName="billStatus">
+              <mat-option value="OPEN">Open</mat-option>
+              <mat-option value="PARTIAL">Partial</mat-option>
+              <mat-option value="CLOSED">Closed</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-column" riFxFlex="15">
+          <mat-form-field>
+            <mat-label>Location</mat-label>
+            <input type="text" matInput placeholder="Choose a location" class="custom-input" [matAutocomplete]="auto1"
+              formControlName="location">
+            <mat-autocomplete autoActiveFirstOption #auto1="matAutocomplete" appLabSelectOptionScroll
+              (optionsScroll)="onScroll('location')" [displayWith]="displayLocationFn">
+              <mat-option *ngFor="let location of filteredLocationList | async" [value]="location">
+                {{ location.name}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="form-column" riFxFlex="15">
+          <mat-form-field>
+            <mat-label>Ref. Company</mat-label>
+            <input type="text" matInput placeholder="Choose a Client" class="custom-input" [matAutocomplete]="auto"
+              formControlName="client">
+            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" appLabSelectOptionScroll
+              (optionsScroll)="onScroll('client')" [displayWith]="displayCompanyFn">
+              <mat-option *ngFor="let client of filteredClientList | async" [value]="client">
+                {{ client.name}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="form-column" riFxLayout="column" riFxFlex>
+          <span class="mat-caption">Include Cancelled Bill</span>
+          <mat-radio-group class="mb-20" formControlName="isCancelled">
+            <mat-radio-button [disableRipple]="true" name="Yes" value="true">
+              Yes
+            </mat-radio-button>
+            <mat-radio-button class="ml-15" [disableRipple]="true" name="No" value="false">
+              No
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="form-column">
+          <button class="custom-icon-button mb-20" mat-raised-button (click)="resetToDefaultFilters()">
+            <mat-icon fontSet="icon" fontIcon="icon-undo">
+            </mat-icon>
+          </button>
+        </div>
+      </div>
+      <div riFxLayout="row" class="table-filter" riFxLayoutAlign="space-between center">
+        <div riFxLayout="row" riFxFlex="30" riFxLayoutGap="10px">
+
+          <mat-form-field>
+            <mat-label>Search By</mat-label>
+            <mat-select class="custom-select" name="searchBy" formControlName="searchBy">
+              <mat-option *ngFor="let type of searchTypeList " [value]="type.key">{{type.value}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+
+          <mat-form-field>
+            <input class="custom-input" name="searchText" matInput placeholder="{{'Search' | translate}}" #inputRef
+              formControlName="searchValue">
+            <mat-label>{{'Search' | translate}}</mat-label>
+            <mat-icon matSuffix fontSet="icon" fontIcon="icon-search"></mat-icon>
+          </mat-form-field>
+
+        </div>
+        <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+          [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+        </mat-paginator>
+      </div>
+    </form>
+    <form riFxLayout="column" riFxFlex>
+      <!-- <h1 class="mat-headline pb-5 ">Bills ({{pageable.totalElements}})</h1> -->
+      <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+      <ng-scrollbar class="ng-scrollbar" riFxLayout="column" riFxFlex>
+        <div *ngIf="pagination.dataList$ | async as bills">
+          <mat-table class="secondary-table" [dataSource]="bills">
+
+            <ng-container matColumnDef="id">
+              <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> # </mat-header-cell>
+              <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5" riFxLayoutAlign="end center">
+                {{pageable.number * pageable.size + i+1}}
+                <!-- {{element.id}} -->
+              </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="billNo">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center"> <span class="overflow-ellipsis"
+                  hisIsEllipsisActive>Bill No.</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.number}}</span></mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="billDate">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>Bill Date</span></mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.billTime | dateFormatPipe}}
+                </span></mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="patientName">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>Patient Name</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.patientName}} </span>
+              </mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="location">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center"><span class="overflow-ellipsis"
+                  hisIsEllipsisActive>location</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="start center"> <span class="overflow-ellipsis"
+                  hisIsEllipsisActive>{{element.location.name ?? '---'}} </span></mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="billValue">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>Bill Value</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="end center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.billValue}}</span> </mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="paidValue">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>Paid Value</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="end center"> <span class="overflow-ellipsis"
+                  hisIsEllipsisActive>{{element.paidValue}}</span>
+              </mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="balance">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>Balance</span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="end center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.balanceValue}} </span>
+              </mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="discount">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center"> <span class="overflow-ellipsis"
+                  hisIsEllipsisActive>Discount</span></mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="end center">
+                {{element.discountValue ?? '---'}}</mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="user">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center"><span class="overflow-ellipsis"
+                  hisIsEllipsisActive>Cancel Reason</span></mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="start center">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.cancelReason ?? '---'}}</span>
+              </mat-cell>
+            </ng-container>
+
+
+            <ng-container matColumnDef="rpbNo">
+              <mat-header-cell *matHeaderCellDef> <span class="overflow-ellipsis" hisIsEllipsisActive>Sample
+                  Number</span></mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.rpbNumber}}</span>
+              </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="cancelled">
+              <mat-header-cell *matHeaderCellDef riFxLayoutAlign="center center">Action</mat-header-cell>
+              <mat-cell *matCellDef="let element" riFxLayoutAlign="center center">
+                <!-- <span class="status-flag" [class.active-flag]="!element.canceled" *ngIf="!element?.canceled">{{'active'|translate}}</span> -->
+
+                <button mat-icon-button type="button" class="small-icon-button" *ngIf="!element?.canceled"
+                  [matMenuTriggerFor]="menu"><mat-icon fontSet="icon" fontIcon="icon-ellipsis-vertical">
+                  </mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item *appRoleBased="['Bill Cancel']" type="button" [disabled]="element.canceled"
+                    (click)="cancelBill(element)"><span class="mat-body-2">Cancel Bill</span>
+                    <mat-icon fontSet="icon" class="icon icon-close"></mat-icon>
+                  </button>
+
+                  <button mat-menu-item type="button" [disabled]="element.canceled"
+                    (click)="createReceipt(element)"><span class="mat-body-2">Create Receipt</span>
+                    <mat-icon fontSet="icon" class="icon icon-bill"></mat-icon>
+                  </button>
+
+                  <button mat-menu-item type="button" [disabled]="element.canceled"
+                    (click)="printBarCode(element)"><span class="mat-body-2">Print Barcode</span>
+                    <mat-icon fontSet="icon" class="icon icon-barcode"></mat-icon>
+                  </button>
+                </mat-menu>
+
+                <span class="status-flag" [class.inactive-flag]="element.canceled"
+                  *ngIf="element?.canceled">canceled</span> </mat-cell>
+            </ng-container>
+
+
+            <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          </mat-table>
+          <ng-container *ngIf="bills.length === 0">
+            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+          </ng-container>
+        </div>
+      </ng-scrollbar>
+    </form>
+  </mat-card>
+</div>

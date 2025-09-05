@@ -1,0 +1,100 @@
+<!--
+  ~ /*******************************************************************************
+  ~    CONFIDENTIAL AND PROPRIETARY
+  ~
+  ~    The source code and other information contained herein is the confidential and the exclusive property of
+  ~    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+  ~    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+  ~    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+  ~    expressly permitted under such license agreement.
+  ~
+  ~    Copyright Raster Images Pvt. Ltd.
+  ~
+  ~    ALL RIGHTS RESERVED
+  ~  *******************************************************************************/
+  -->
+<!-- Begin html -->
+<div class="dashboard-contentt">
+    <div class="padding-b-10" riFxLayout="row" riFxLayoutAlign="space-between center">
+        <h3 class="mat-headline font-size-12">{{'Lab Sample Processing Overview' | translate | titlecase}}</h3>
+        <form riFxLayout="row wrap" [formGroup]="filterUtil.historyFilterFormGroup">
+            <ng-container>
+                <button class="filter-menu-btn" mat-button #menuTrigger="matMenuTrigger"
+                    [matMenuTriggerFor]="dateRangeMenu" type="button" riFxFlex>
+                    <div class="overflow-ellipsis" riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="5px">
+                        <ng-container *ngIf="filterUtil.selectedCustomDate; then selected; else unSelected">
+                        </ng-container>
+                        <ng-template #selected>
+                            <span class="mat-body-2 primary-clr overflow-ellipsis font-size-12"
+                                hisIsEllipsisActive>{{filterUtil.selectedCustomDate }}</span>
+                        </ng-template>
+                        <ng-template #unSelected>
+                            <span class="mat-body-2 dark-grey-20L overflow-ellipsis font-size-12"
+                                hisIsEllipsisActive>{{'dateRange'| translate | titlecase}}</span>
+                        </ng-template>
+                        <mat-icon class="dark-grey-20L" fontSet="icon" fontIcon="icon-caret-down"></mat-icon>
+                    </div>
+                </button>
+                <mat-menu class="custom-date-picker-mat-menu" #dateRangeMenu="matMenu" xPosition="before">
+                    <div riFxLayout="row">
+                        <div *ngIf="filterUtil.customDate" riFxLayout="column" (click)="$event.stopPropagation();">
+                            <mat-calendar [selected]="filterUtil.selectCustomRangeValue"
+                                [maxDate]="filterUtil.maxToDateRange"
+                                (selectedChange)="filterUtil.selectCustomDateRange($event)">
+                            </mat-calendar>
+                            <div riFxLayout="row" riFxLayoutAlign="end center">
+                                <button mat-icon-button color="primary"
+                                    (click)="filterUtil.applyCustomDate(menuTrigger, true)"
+                                    matTooltip="{{'cancel'| translate}}">
+                                    <mat-icon fontSet="icon" fontIcon="icon-close"></mat-icon>
+                                </button>
+                                <button mat-icon-button color="primary"
+                                    [disabled]="filterUtil.isCustomDateRangeSelected"
+                                    (click)="filterUtil.applyCustomDate(menuTrigger)"
+                                    matTooltip="{{'apply'| translate }}">
+                                    <mat-icon fontSet="icon" fontIcon="icon-tick"></mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="date-range-container margin-t-5"
+                            [ngClass]="{'custom-date-active': filterUtil.customDate}"
+                            (click)="$event.stopPropagation();">
+                            <div class="date-range-item cursor-ptr" mat-menu-item
+                                *ngFor="let dateRange of filterUtil.dateRangeList; let id = index"
+                                [ngClass]="{'active': filterUtil.selectedCustomDateTypeIndex === id}"
+                                (click)="filterUtil.selectCustomDateRangeType(dateRange, menuTrigger, id)">
+                                {{dateRange}}
+                            </div>
+                        </div>
+                    </div>
+                </mat-menu>
+            </ng-container>
+            <button class="small-icon-button txt-light-20D reset-button" matTooltip="{{'Reset' | translate}}"
+                mat-icon-button (click)="resetToDefaultFilters()" type="button">
+                <span class="icon icon-undo"></span>
+            </button>
+        </form>
+    </div>
+    <mat-progress-bar mode="indeterminate" *ngIf="loading"></mat-progress-bar>
+    <div class="padding-t-5" riFxLayout="row wrap" riFxLayoutAlign="space-between start">
+        <mat-card lisDashboardCardColour [collectionCard]="collection.name" [docType]="docType" riFxFlex="24"
+            riFxFlex.xs="100" [class.spinner]="transactionLoader"
+            [ngClass.gt-xs]="{'margin-b-10': [0,1,2,3].includes(i)}" class="transaction-collection-card"
+            *ngFor="let collection of transactionCollections; let i = index">
+            <div class="card-content" riFxLayout="column" riFxLayoutAlign="start start" riFxLayoutGap="15px">
+                <div class="full-width" riFxLayout="row" riFxLayoutAlign="space-between center">
+                    <span class="mat-subheading-1 ">{{collection.value ?? 0 | number:'1.0-2' }}</span>
+                    <div class="padding-10 card-icon" riFxLayout="row" riFxLayoutAlign="center center">
+                        <span [class]="collection.icon"></span>
+                    </div>
+                </div>
+                <div class="margin-t-10" riFxLayout="column" riFxFlex>
+                    <span class="mat-body-2">{{collection.name | translate}}</span>
+                    <span class="mat-display-1 dark-grey-20L" riFxFlex></span>
+                </div>
+            </div>
+        </mat-card>
+
+    </div>
+</div>
+<!-- End html -->

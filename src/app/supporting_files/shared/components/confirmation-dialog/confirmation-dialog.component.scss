@@ -1,0 +1,65 @@
+/*
+ * **************************************************************************
+ *    CONFIDENTIAL AND PROPRIETARY
+ *
+ *    The source code and other information contained herein is the confidential and the exclusive property of
+ *    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+ *    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+ *    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+ *    expressly permitted under such license agreement.
+ *
+ *    Copyright Raster Images Pvt. Ltd.
+ *
+ *    ALL RIGHTS RESERVED
+ *  **************************************************************************
+ */
+@import "../../../../../assets/styles/scss/variables";
+
+
+.delete-popup {
+     padding: 10px;
+    .mat-mdc-dialog-title {
+        margin-bottom: 10px;
+
+        .dialog-confirm-header {
+            .mdc-icon {
+                color: $warning-clr !important;
+                font-size: 56px !important;
+                margin-bottom: 5px;
+            }
+
+            .mat-display-2 {
+                padding: 5px !important;
+            }
+        }
+    }
+
+    .icon {
+        color: $warning-clr !important;
+        font-size: 56px !important;
+        margin-bottom: 5px;
+
+    }
+
+    .dialog-confirm-content {
+        .dialog-confirm-info {
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: $font-weight-semibold;
+            color: $dark-grey-clr-20-lighter;
+            text-align: center;
+
+            &.error-clr {
+                color: $error-clr;
+            }
+        }
+    }
+
+    .dialog-action {
+        //  margin: 0px;
+        padding: 10px;
+    }
+}
+
+
+// map-get($theme-primary-color-map, 500) !important

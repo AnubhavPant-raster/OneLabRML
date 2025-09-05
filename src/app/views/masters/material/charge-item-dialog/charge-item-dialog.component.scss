@@ -1,0 +1,16 @@
+.dialog-container {
+  .min-table {
+    min-height: 250px;
+    max-height: 250px;
+
+    .mat-column-edit {
+      max-width: 80px;
+      justify-content: end;
+    }
+  }
+}
+
+.div-disabled {
+  cursor: not-allowed;
+  // pointer-events: none;
+}

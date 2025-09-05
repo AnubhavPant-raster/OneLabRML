@@ -1,0 +1,77 @@
+<div class="piechart2-container ">
+    <mat-card class="margin-t-15">
+
+        <div class="padding-b-10" riFxLayout="row" riFxLayoutAlign="space-between center">
+            <h3 class="mat-headline font-size-12">{{'Test Report' | translate | titlecase}}</h3>
+            <form riFxLayout="row wrap" [formGroup]="filterUtil.historyFilterFormGroup">
+                <ng-container>
+                    <button class="filter-menu-btn" mat-button #menuTrigger="matMenuTrigger"
+                        [matMenuTriggerFor]="dateRangeMenu" type="button" riFxFlex>
+                        <div class="overflow-ellipsis" riFxLayout="row" riFxLayoutAlign="start center"
+                            riFxLayoutGap="5px">
+                            <ng-container *ngIf="filterUtil.selectedCustomDate; then selected; else unSelected">
+                            </ng-container>
+                            <ng-template #selected>
+                                <span class="mat-body-2 primary-clr overflow-ellipsis font-size-12"
+                                    hisIsEllipsisActive>{{filterUtil.selectedCustomDate }}</span>
+                            </ng-template>
+                            <ng-template #unSelected>
+                                <span class="mat-body-2 dark-grey-20L overflow-ellipsis font-size-12"
+                                    hisIsEllipsisActive>{{'dateRange'| translate | titlecase}}</span>
+                            </ng-template>
+                            <mat-icon class="dark-grey-20L" fontSet="icon" fontIcon="icon-caret-down"></mat-icon>
+                        </div>
+                    </button>
+                    <mat-menu class="custom-date-picker-mat-menu" #dateRangeMenu="matMenu" xPosition="before">
+                        <div riFxLayout="row">
+                            <div *ngIf="filterUtil.customDate" riFxLayout="column" (click)="$event.stopPropagation();">
+                                <mat-calendar [selected]="filterUtil.selectCustomRangeValue"
+                                    [maxDate]="filterUtil.maxToDateRange"
+                                    (selectedChange)="filterUtil.selectCustomDateRange($event)">
+                                </mat-calendar>
+                                <div riFxLayout="row" riFxLayoutAlign="end center">
+                                    <button mat-icon-button color="primary"
+                                        (click)="filterUtil.applyCustomDate(menuTrigger, true)"
+                                        matTooltip="{{'cancel'| translate}}">
+                                        <mat-icon fontSet="icon" fontIcon="icon-close"></mat-icon>
+                                    </button>
+                                    <button mat-icon-button color="primary"
+                                        [disabled]="filterUtil.isCustomDateRangeSelected"
+                                        (click)="filterUtil.applyCustomDate(menuTrigger)"
+                                        matTooltip="{{'apply'| translate }}">
+                                        <mat-icon fontSet="icon" fontIcon="icon-tick"></mat-icon>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="date-range-container margin-t-5"
+                                [ngClass]="{'custom-date-active': filterUtil.customDate}" riFxLayout="column"
+                                riFxLayoutAlign="start start" (click)="$event.stopPropagation();">
+                                <div class="date-range-item cursor-ptr" mat-menu-item
+                                    *ngFor="let dateRange of filterUtil.dateRangeList; let id = index"
+                                    [ngClass]="{'active': filterUtil.selectedCustomDateTypeIndex === id}"
+                                    (click)="filterUtil.selectCustomDateRangeType(dateRange, menuTrigger, id)">
+                                    {{dateRange}}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-menu>
+                </ng-container>
+                <button class="small-icon-button txt-light-20D reset-button" matTooltip="{{'Reset' | translate}}"
+                    mat-icon-button (click)="resetToDefaultFilters()" type="button">
+                    <span class="icon icon-undo"></span>
+                </button>
+            </form>
+        </div>
+
+        <div class="chart-container">
+            <div class="padding-tb-10" *ngIf="false; else noData">
+                <div echarts id="sale-return-volume" [options]="pieChartOption"></div>
+            </div>
+            <ng-template #noData>
+                <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
+                    <h2>{{'No Data Available' | translate}}</h2>
+                </div>
+            </ng-template>
+        </div>
+    </mat-card>
+</div>

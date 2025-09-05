@@ -1,0 +1,84 @@
+<div class="user-profile-main-view" riFxLayout="column" riFxLayoutGap="10px">
+  <div class="user-profile-view-header" riFxLayoutGap="20px" riFxLayout="column" riFxFlex>
+    <div riFxLayout="row" riFxLayoutAlign="center center" riFxLayoutAlign="space-between" riFxFlex>
+      <div riFxLayout="row" riFxLayoutGap="10px" riFxLayoutAlign="center center">
+        <span *ngIf="view !== 'Settings'" (click)="view = 'Settings'"
+          class="icon icon-previous cursor-ptr dark-grey-20L"></span>
+        <span class="icon-16">{{ view }}</span>
+      </div>
+      <button class="small-icon-button ml-10" mat-icon-button (click)="this.dialogRef.close()" color="primary"
+        type="button" riFxlayoutAlign="end center" aria-label="Clear">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div *ngIf="view === 'Settings'" riFxLayout="row" riFxLayoutGap="20px">
+      <ng-container *ngTemplateOutlet="userImage"></ng-container>
+      <div riFxLayout="column">
+        <span class="icon-16">{{ user.displayName }}</span>
+        <span class="span-hint">{{locationName}}</span>
+        <span class="span-hint">&#64;{{ user.username }}</span>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="view === 'Settings'" class="user-profile-view-edit-options edit-div-style slide-right"
+    riFxLayout="column">
+    <!-- <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="15px" (click)="view = 'Info'">
+      <span class="icon icon-info-circle-outline dark-grey-20L"></span>
+      <span>Edit Profile</span>
+    </div> -->
+    <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="15px" (click)="view = 'Theme Management'">
+      <span class="icon icon-dashboard dark-grey-20L"></span>
+      <span>Theme Management</span>
+    </div>
+    <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="15px" (click)="view = 'Privacy And Security'">
+      <span class="icon icon-lock-close-outline dark-grey-20L"></span>
+      <span>Privacy And Security</span>
+    </div>
+  </div>
+
+  <div *ngIf="view === 'Info'" class="user-profile-info slide-left" riFxLayout="column" riFxLayoutGap="20px">
+    <form riFxLayout="column" [formGroup]="userForm" cdkTrapFocus cdkTrapFocusAutoCapture>
+      <div riFxLayout="column" riFxLayoutAlign="center center" riFxLayoutGap="15px">
+        <ng-container *ngTemplateOutlet="userImage"></ng-container>
+        <input type="file" style="display: none" accept="image/x-png" #fileUpload />
+        <button (click)="fileUpload.click()">
+          {{ "Set Profile Photo" | translate }}
+        </button>
+      </div>
+
+      <div class="form-column">
+        <mat-form-field>
+          <input class="custom-input" type="text" name="username" formControlName="username"
+            [errorStateMatcher]="matcher" lisFocusDirective [inputRef]="true" matInput />
+          <mat-label>{{ "Username" | translate }}</mat-label>
+          <mat-error *ngIf="this.userForm.hasError('invalid')">Please check username</mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="view === 'Privacy And Security'" class="user-profile-privacy slide-left" riFxLayout="column"
+    riFxLayoutGap="20px">
+    <app-change-password [userDataTransferObject]="user"
+      (changePasswordEmitter)="view = 'Settings'"></app-change-password>
+  </div>
+
+  <div *ngIf="view === 'Theme Management'" class="slide-left" riFxLayout="column" riFxFlexFill>
+    <color-picker #colorPicker [cpToggle]="true" [cpDialogDisplay]="'inline'" [(colorPicker)]="hexaValue"
+      [cpOKButton]="true" cpOKButtonText="Update" [cpSaveClickOutside]="false" [cpPosition]="'auto'"
+      (colorPickerSelect)="colorPickerChange($event)" cpWidth="auto" cpPresetLabel="Default"
+      [cpPresetColors]="[themeService.baseThemeHexCode]" riFxFlex>
+    </color-picker>
+  </div>
+
+  <div *ngIf="view === 'Settings'" class="user-profile-view-log-out slide-right" riFxLayout="row"
+    riFxLayoutAlign="end center">
+    <button mat-button type="button" (click)="logout()">
+      <!-- <span class="icon icon-power dark-grey-20L margin-r-10"></span> -->
+      Log out
+    </button>
+  </div>
+</div>
+<ng-template #userImage>
+  <img src="assets/images/avatar.png" class="profile-image" alt="profile_user" />
+</ng-template>

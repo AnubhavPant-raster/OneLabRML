@@ -1,0 +1,53 @@
+<div class="app-container">
+    <!-- Main Container -->
+
+    <mat-sidenav-container class="app-layout-container mat-drawer-transition " [ngClass]="{
+        'sidebar-full': layoutConf.sidebarStyle === 'full',
+        'sidebar-compact': layoutConf.sidebarStyle === 'compact' && layoutConf.navigationPos === 'side',
+        'sidebar-opened': layoutConf.sidebarStyle !== 'closed' && layoutConf.navigationPos === 'side',
+        'sidebar-closed': layoutConf.sidebarStyle === 'closed',
+        'dashboard-layout' : moduleName === 'dashboard'
+      }">
+        <div class="header-bg" [ngClass]="{'header-bg-light' : moduleName === 'dashboard'}"></div>
+        <div class="layout-bg" [ngClass]="{'layout-bg-light' : moduleName === 'dashboard'}"></div>
+        <div class="app-layout" [ngClass]="{'app-layout-bg-light' : moduleName === 'dashboard'}">
+            <!-- SIDEBAR -->
+            <lis-sidenav-container class="app-sidenav"
+                *ngIf="layoutConf.navigationPos === 'side'"></lis-sidenav-container>
+            <!-- App content -->
+            <div riFxLayout="column" class="app-sidenav-content ">
+                <div riFxLayout="column" riFxFlexFill>
+                    <!-- Header for side navigation layout -->
+                    <div class="app-header" [ngClass]="{'app-header-light' : moduleName === 'dashboard'}"
+                        *ngIf="isRouteChangeValue()">
+                        <lis-header *ngIf="layoutConf.navigationPos === 'side'"></lis-header>
+                    </div>
+                    <div riFxLayout="column"
+                        [ngClass]="{'app-content-container': !isRouteChangeValue(),'margin-t-20' :moduleName === 'dashboard'}"
+                        riFxFlex>
+                        <!-- View outlet -->
+                        <div class="main-layout-parent" riFxLayout="column" *ngIf="showLoader | async">
+                            <div class="box" riFxLayoutAlign="center center" riFxFlex>
+                                <mat-spinner class="custom-mat-spinner" strokeWidth="3" color="primary"
+                                    diameter=100></mat-spinner>
+                                <div riFxLayoutAlign="center center">
+                                    <img src="assets/images/rasternew.svg" alt="PMS Logo" width="75px">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="full-height" [@routeAnimation]="o.isActivated ? o.activatedRoute : ''">
+                            <router-outlet #o="outlet" (activate)="reloadComponent()"></router-outlet>
+                        </div>
+                    </div>
+                    <!-- Footer for side navigation layout -->
+                    <!-- <div class="footer-header">
+                        <lis-footer></lis-footer>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <!-- View overlay for mobile navigation -->
+        <div [ngClass]="{'overlay-container': layoutConf.sidebarStyle !== 'closed' && layoutConf.isMobile}"
+            (click)="closeSidebar()"></div>
+    </mat-sidenav-container>
+</div>

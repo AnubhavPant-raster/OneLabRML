@@ -1,0 +1,167 @@
+<form #addDoctorsForm="ngForm" [formGroup]="methodologiesForm" autocomplete="off" (ngSubmit)="onSubmit()" cdkTrapFocus
+    cdkTrapFocusAutoCapture class="add-doctors">
+
+    <div mat-dialog-title>
+        <div riFxLayout="row">
+            <div riFxFlex riFxLayout="row" riFxLayoutAlign="start center">
+                <h1 class="mat-headline">{{(labTestMethodology && labTestMethodology.id ? 'update' : 'add') }}
+                    Methodology </h1>
+            </div>
+        </div>
+    </div>
+    <mat-dialog-content>
+        <div class="form-row" riFxLayout="column wrap">
+            <div riFxLayout="row" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex="30" class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Equipment</mat-label>
+                        <input type="text" matInput placeholder="Choose the Equipment" formControlName="equipment"
+                            class="custom-input" required lisFocusDirective [inputRef]="true"
+                            [errorStateMatcher]="matcher" [matAutocomplete]="autoEquipment" name="equipment">
+                        <mat-autocomplete autoActiveFirstOption #autoEquipment="matAutocomplete"
+                            appLabSelectOptionScroll (optionsScroll)="onScroll('labEquipment')"
+                            [displayWith]="displayEquipmentFn">
+                            <ng-container *ngIf="filteredEquipments$ | async as filteredEquipments">
+                                <mat-option *ngFor="let equipment of filteredEquipments " [value]="equipment">
+                                    {{ equipment.name}}
+                                </mat-option>
+                            </ng-container>
+                        </mat-autocomplete>
+                    </mat-form-field>
+                </div>
+                <div riFxFlex="30" class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Machine Test Code</mat-label>
+                        <input class="custom-input" matInput formControlName="machineTestCode" required
+                            lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher">
+                    </mat-form-field>
+                </div>
+                <div riFxFlex class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Methodology</mat-label>
+                        <input type="text" matInput placeholder="Choose the Methodology" formControlName="methodology"
+                            class="custom-input" required lisFocusDirective [inputRef]="true"
+                            [errorStateMatcher]="matcher" [matAutocomplete]="autoMethodology" required
+                            name="methodology">
+                        <mat-autocomplete autoActiveFirstOption #autoMethodology="matAutocomplete"
+                            appLabSelectOptionScroll (optionsScroll)="onScroll('labMethodology')"
+                            [displayWith]="displayMethodologyFn">
+                            <ng-container *ngIf="filteredMethodology$ | async as filteredMethodology">
+                                <mat-option *ngFor="let methodology of filteredMethodology " [value]="methodology">
+                                    {{ methodology.name}}
+                                </mat-option>
+                            </ng-container>
+                        </mat-autocomplete>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div riFxLayout="row" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex="30" riFxLayout="row" riFxLayoutGap="10" class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Result Prefix</mat-label>
+                        <input class="custom-input" matInput formControlName="prefix">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Result Suffix</mat-label>
+                        <input class="custom-input" matInput formControlName="suffix">
+                    </mat-form-field>
+
+
+                </div>
+                <div riFxFlex="30" riFxLayout="row" class="service-charge-form-column">
+
+                    <mat-form-field>
+                        <mat-label>Units</mat-label>
+                        <input class="custom-input" matInput formControlName="unitDescription">
+                    </mat-form-field>
+
+                </div>
+
+                <div riFxFlex class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Result Type</mat-label>
+                        <mat-select class="custom-select" formControlName="resultType" required lisFocusDirective
+                            [errorStateMatcher]="matcher" [inputRef]="true"
+                            (selectionChange)="onResultTypeChange($event)">
+                            <mat-option *ngFor="let resultTypes of resultTypesList"
+                                [value]="resultTypes.key">{{resultTypes.value}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div riFxLayout="row " riFxLayoutGap="10" riFxFlex="100">
+
+                <div riFxFlex="50" class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Possible Values</mat-label>
+                        <input class="custom-input" matInput formControlName="options">
+                        <mat-hint>Use ";" for each Values </mat-hint>
+                    </mat-form-field>
+                </div>
+                <div riFxFlex class="service-charge-form-column">
+                    <mat-form-field>
+                        <mat-label>Restrict To</mat-label>
+                        <mat-select class="custom-select" formControlName="restrictTo" lisFocusDirective
+                            [errorStateMatcher]="matcher" [inputRef]="true" required>
+                            <mat-option *ngFor="let restrictTo of restrictToTypesList"
+                                [value]="restrictTo.key">{{restrictTo.value}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="mt-10" riFxLayout="row " riFxLayoutAlign=" end end" riFxFlex="100">
+                <div riFxFlex="20" riFxLayoutAlign="start end" class="service-charge-form-column">
+                    <mat-checkbox name="staticReference" class="margin-333" (change)="staticCheckBoxChange($event)"
+                        formControlName="staticReference">
+                        Static</mat-checkbox>
+                </div>
+            </div>
+
+            <div riFxFlex class="ml-10" class="service-charge-form-column">
+                <mat-form-field>
+                    <mat-label>Texual Reference Range</mat-label>
+                    <input class="custom-input" matInput formControlName="referenceDescription" required
+                        [errorStateMatcher]="matcher" lisFocusDirective [inputRef]="true">
+                    <mat-hint>Use Separator "-" Ex:100-200</mat-hint>
+                </mat-form-field>
+            </div>
+
+            <div riFxLayout="column mt-20" riFxLayoutAlign=" start center" riFxFlex="100">
+
+                <div riFxFlex="20" riFxLayoutAlign="start end" class="service-charge-form-column">
+                    <mat-checkbox name="isMultipleCheck" class="margin-333" (change)="dynamicCheckBoxChange($event)"
+                        formControlName="dynamicReference">
+                        Dynamic</mat-checkbox>
+                </div>
+                <p class="pl-10">Numeric Ref.Range on Gender and/or Age to be defined in a separate Ref.Range table</p>
+            </div>
+
+
+        </div>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions>
+        <div riFxLayout="row" riFxFlexFill riFxLayoutAlign="start center">
+            <div riFxFlex>
+
+                <div riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                    <button mat-raised-button class="secondary-btn" (click)="dialogRef.close(false);"
+                        type="button">Cancel</button>
+                    <button mat-raised-button class="primary-btn" type="submit" [class.spinner]="formOnSubmit"
+                        [disabled]="formOnSubmit">{{ !!labTestMethodology.id ? 'update'
+                        : 'create' }}</button>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-actions>
+
+
+
+</form>

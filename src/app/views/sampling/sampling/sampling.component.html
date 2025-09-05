@@ -1,0 +1,143 @@
+<div class=" sampling-container pms-content-container" riFxLayout="column" riFxFlexFill>
+    <mat-card riFxLayout="column" riFxFlex>
+        <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+            <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="add" aria-label="add">
+                    <mat-icon fontSet="icon" fontIcon="icon-plus">
+                    </mat-icon>
+                </button>
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="save" (click)="save()"
+                    matTooltip="Save" aria-label="save">
+                    <mat-icon fontSet="icon" fontIcon="icon-save">
+                    </mat-icon>
+                </button>
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="print" aria-label="print"
+                    matTooltip="Print">
+                    <mat-icon fontSet="icon" fontIcon="icon-print">
+                    </mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div riFxLayout="row" class="result-entry-patient-details mb-20" riFxLayoutAlign="start start"
+            riFxLayoutGap="30px">
+
+            <div>
+                <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">Bill Number</span>
+                <span class=" dark-text-with-font-weight" riFxLayoutAlign="start center"><span>{{ bill.number}}
+                    </span></span>
+            </div>
+
+            <div>
+                <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">UHID</span>
+                <span class=" dark-text-with-font-weight" riFxLayoutAlign="start center">{{bill.uhid}}</span>
+            </div>
+
+            <div riFxFlex>
+                <div riFxLayout="column" riFxLayoutAlign="start start">
+                    <span class="mat-body-2 text-clr">Patient Info</span>
+                    <span class="dark-text-with-font-weight">{{bill.patientName}} | {{bill.age}}
+                        {{bill.ageType}} |
+                        {{bill.sex}}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div riFxLayout="row" class="mb-10" riFxLayoutAlign="start start" riFxLayoutGap="30px">
+            <div class="image-grid">
+                <div *ngFor="let container of containerImages" class="image-card">
+                    <img [src]="container.image" alt="Container Image" class="container-img" />
+                    <div class="container-name overflow-ellipsis" hisIsEllipsisActive>{{ container.name }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div riFxLayout="row" riFxFlex riFxLayoutGap="20px">
+            <div riFxLayout="column" riFxFlex="20">
+                <h3 class="mat-headline">Bill Items</h3>
+                <ng-scrollbar class="ng-scrollbar border-table mt-5" #scrollRef>
+                    <mat-table class="secondary-table " [dataSource]="billItemList">
+                        <ng-container matColumnDef="#">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="20" riFxLayoutAlign="end center"> #
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="20"
+                                riFxLayoutAlign="end center">
+                                {{i + 1}}
+                            </mat-cell>
+                        </ng-container>
+                        <ng-container matColumnDef="billedItems">
+                            <mat-header-cell *matHeaderCellDef> Billed Items </mat-header-cell>
+                            <mat-cell *matCellDef="let element"> {{element.materialName}}</mat-cell>
+                        </ng-container>
+                        <mat-header-row *matHeaderRowDef="materialColumn; sticky: true;"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: materialColumn;"></mat-row>
+                    </mat-table>
+                </ng-scrollbar>
+            </div>
+
+            <div riFxLayout="column" riFxFlex>
+                <h3 class="mat-headline">Tests</h3>
+                <ng-scrollbar class="ng-scrollbar border-table mt-5">
+                    <mat-table class="secondary-table " [dataSource]="testList">
+                        <ng-container matColumnDef="#">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="8" riFxLayoutAlign="start center">
+                                <mat-checkbox [checked]="isAllSelected()" [indeterminate]="isIndeterminate()"
+                                    (change)="toggleSelectAll($event)">
+                                </mat-checkbox>#
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="8"
+                                riFxLayoutAlign="start center">
+                                <mat-checkbox [(ngModel)]="element.selected">
+                                </mat-checkbox>
+                                {{i + 1}}
+                            </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="department">
+                            <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
+                            <mat-cell *matCellDef="let element"> {{element.department.name}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="code">
+                            <mat-header-cell *matHeaderCellDef> Code </mat-header-cell>
+                            <mat-cell *matCellDef="let element"> {{element.code}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="sampleType">
+                            <mat-header-cell *matHeaderCellDef> Sample Type </mat-header-cell>
+                            <mat-cell *matCellDef="let element"> {{element.sampleType.name}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="test">
+                            <mat-header-cell *matHeaderCellDef> Test </mat-header-cell>
+                            <mat-cell *matCellDef="let element"> {{element.test.name}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="stat">
+                            <mat-header-cell *matHeaderCellDef> Stat </mat-header-cell>
+                            <mat-cell *matCellDef="let element">
+                                <mat-checkbox [(ngModel)]="element.stat">
+                                </mat-checkbox> </mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="testColumn; sticky: true;"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: testColumn;"></mat-row>
+                    </mat-table>
+                </ng-scrollbar>
+            </div>
+        </div>
+
+        <div class="mt-10" riFxLayout="row" riFxLayoutAlign="start start">
+            <h1 class="mat-body-2">Remarks: </h1>
+            <div class="ml-10 " riFxFlex>
+                <textarea class="default-input full-width" rows="2" [defaultValue]="''"></textarea>
+            </div>
+        </div>
+    </mat-card>
+</div>
+
+
+<div class="spinner-container " riFxLayout="column" *ngIf="loading">
+    <lis-loading-spinner [loadingText]="'Loading...'"></lis-loading-spinner>
+</div>

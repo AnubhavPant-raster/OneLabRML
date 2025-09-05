@@ -1,0 +1,138 @@
+<div [riFxShow]="!outlet.isActivated" class="charges-container" riFxFlexFill>
+    <div class="pms-content-container full-height">
+        <mat-card class="full-height" riFxLayout="column" riFxLayoutGap="10px">
+
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+                <button mat-mini-fab class="fab-button white-bg" matTooltip="Create Test" type="button"
+                    (click)="openaddtest()">
+                    <span class="icon icon-plus"></span>
+                </button>
+                <button mat-mini-fab class="fab-button white-bg" matTooltip="Export To Excel" aria-label="export excel">
+                    <span class="icon icon-excel"></span>
+                </button>
+            </div>
+            <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center" cdkTrapFocus>
+                <div riFxLayout="row" riFxLayoutGap="20px" riFxFlex="50">
+                    <mat-form-field riFxFlex="40">
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput #inputRef
+                            cdkFocusInitial>
+                        <mat-label>Name</mat-label>
+
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Department</mat-label>
+                        <input type="text" matInput placeholder="Choose a department" [formControl]="departmentControl"
+                            class="custom-input" [matAutocomplete]="auto">
+                        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" appLabSelectOptionScroll
+                            (optionsScroll)="onScroll('labContainerType')" [displayWith]="displayDepartmentFn">
+                            <mat-option *ngFor="let department of filteredDepartmentList | async" [value]="department">
+                                {{ department.name}}
+                            </mat-option>
+                        </mat-autocomplete>
+                    </mat-form-field>
+
+                </div>
+                <mat-paginator [length]="pageable.totalElements" #paginator [pageSize]="pageable.size"
+                    [pageSizeOptions]="pagination.pageSizeOptions">
+                </mat-paginator>
+            </div>
+
+            <mat-progress-bar mode="indeterminate" *ngIf="loading | async"></mat-progress-bar>
+            <div class="pms-table" riFxFlex #sort matSort [matSortActive]="defaultSortColumn" matSortDisableClear
+                matSortDirection="asc">
+                <ng-scrollbar #scrollRef riFxFlex class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="(pagination.dataList$ | async) as tests " riFxLayout="column" riFxFlex>
+                        <mat-table [dataSource]="tests" class="mat-table secondary-table">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                    <!-- {{element.id}} -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="name">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Name
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.name}}</span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="code">
+                                <mat-header-cell *matHeaderCellDef> Code
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.code}} </span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="department">
+                                <mat-header-cell *matHeaderCellDef>
+                                    Department </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>{{element.department?.name}}</span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="sampleType">
+                                <mat-header-cell *matHeaderCellDef>
+                                    Sampletype </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis"
+                                        hisIsEllipsisActive>{{element.sampleType?.name}}</span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="displayOrder">
+                                <mat-header-cell *matHeaderCellDef>
+                                    DisplayOrder </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis" hisIsEllipsisActive>{{element?.displayOrder}}
+                                    </span>
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.active' [disabled]="!!labTest.id"
+                                        [hideIcon]="true"
+                                        (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                    <button mat-icon-button type="button" class=" small-icon-button"
+                                        (click)="edit(element)" [disabled]="!!labTest.id">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                    <!-- <button mat-icon-button type="button" class="small-icon-button"
+                                        (click)="delete(element)" [disabled]="!!labTest.id">
+                                        <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                    </button> -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="labTest"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || labTest.id === row.id}">
+                            </mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="tests.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+
+                </ng-scrollbar>
+            </div>
+
+        </mat-card>
+    </div>
+</div>
+<router-outlet #outlet="outlet" (deactivate)="resetPage()"></router-outlet>

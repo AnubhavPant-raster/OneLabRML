@@ -1,0 +1,13 @@
+<div class="dynamic-island primary-dynamic-shadow" *ngIf="showIsland">
+    <div class="simple-view"  [ngStyle]="{'width':expand?'auto':'50px'}" (mouseover)="this.filterUtil.setTimeOut()">
+        <span class="filter" *ngIf="expand == false">Filters...</span>
+        <div class="expanded-view" [ngClass]="{'show': expand}">
+            <div class="content" *ngIf="!data">
+                {{params}}
+            </div>
+            <div class="content" *ngIf="data">
+                <span >{{data}} <a [href]="link"><span class="icon icon-new-tab pl-10"></span></a></span>
+            </div>
+        </div>
+    </div>
+</div>

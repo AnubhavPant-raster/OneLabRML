@@ -1,0 +1,40 @@
+<div class="delete-popup" riFxLayout="column" riFxFlexFill>
+    <div class="mt-20">
+        <div class="dialog-confirm-header" riFxLayout="column" riFxLayoutAlign="center center">
+            <span class="icon icon-warning"></span>
+            <span class="mat-display-2">Are You Sure?</span>
+        </div>
+    </div>
+    <div class="dialog-confirm-content" riFxLayout="column wrap" riFxLayoutAlign="center center">
+        <mat-dialog-content class="dialog-confirm-info">{{ data.message }}</mat-dialog-content>
+    </div>
+    <mat-dialog-actions class="dialog-action" align="center">
+        <button mat-raised-button class="secondary-btn" [mat-dialog-close]="false">No</button>
+        <button mat-raised-button class="primary-btn" [mat-dialog-close]="true" cdkFocusInitial>Yes</button>
+    </mat-dialog-actions>
+</div>
+<!-- <div class="delete-popup" riFxLayout="column" riFxFlexFill>
+    <div mat-dialog-title>
+        <div class="dialog-confirm-header" riFxLayout="column" riFxLayoutAlign="center center">
+            <span class="icon icon-warning"></span>
+            <span class="mat-display-2">Are You Sure?</span>
+        </div>
+    </div>
+    <mat-dialog-content>
+        <div class="dialog-confirm-content" riFxLayout="column wrap" riFxLayoutAlign="center center">
+            <span class="dialog-confirm-info">{{ data.message }}</span>
+            <br>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialog-action" align="center" style="padding: 0px; !important">
+        <div riFxLayout="row" class="form-column" riFxLayoutAlign="center center" riFxFlexFill cdkTrapFocus>
+            <button mat-raised-button class="secondary-btn" mat-dialog-close
+                (click)="dialogRef.close(false)">{{'no'| translate}}</button>
+            <button mat-raised-button class="primary-btn" type="button" color="primary" (click)="dialogRef.close(true)"
+                cdkFocusInitial>
+                {{'Yes' | translate | uppercase}}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div> -->
+<!-- end delete component html -->

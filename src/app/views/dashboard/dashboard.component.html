@@ -1,0 +1,28 @@
+<ng-scrollbar>
+    <div class="dashboard-content pms-content-container" riFxLayout="column" riFxFlexFill>
+        <!-- Auto Refresh Controls -->
+        <div riFxLayout="row" riFxLayoutAlign="end center" class="margin-b-5" riFxLayoutGap="10px">
+            <i class="margin-r-10">{{ refreshedTime | dashboardRefreshedTime | async }}</i>
+            <!-- <input type="checkbox" id="dashboardRefresh" [(ngModel)]="dashboardRefresh"
+                (change)="onDashboardRefreshCheckboxChange()">
+            <label for="dashboardRefresh"><strong>{{ 'Auto Refresh' | translate }}</strong></label> -->
+            <!-- <mat-icon class="icon-dashboard-info"
+                matTooltip="{{ 'Check Auto Refresh To Refresh Every 3Mins' | translate }}" fontSet="icon"
+                fontIcon="icon-info"></mat-icon> -->
+        </div>
+
+        <div #collectionTemplate id="transaction-collection" *ngIf="collections">
+            <app-lab-collection class="margin-t-5"></app-lab-collection>
+        </div>
+
+        <div riFxLayout="row" riFxLayout.xs="row wrap" riFxLayoutGap.gt-xs="15px"
+            riFxLayoutAlign="space-between stretch">
+            <div riFxFlex="50" #departmentCountTemplate riFxFlex.xs="100" *ngIf="departmentCount">
+                <lis-piechart></lis-piechart>
+            </div>
+            <div riFxFlex="50" riFxFlex.xs="100">
+                <lis-piechart2></lis-piechart2>
+            </div>
+        </div>
+    </div>
+</ng-scrollbar>

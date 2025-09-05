@@ -1,0 +1,31 @@
+<!--
+  ~ /*******************************************************************************
+  ~    CONFIDENTIAL AND PROPRIETARY
+  ~
+  ~    The source code and other information contained herein is the confidential and the exclusive property of
+  ~    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+  ~    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+  ~    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+  ~    expressly permitted under such license agreement.
+  ~
+  ~    Copyright Raster Images Pvt. Ltd.
+  ~
+  ~    ALL RIGHTS RESERVED
+  ~  *******************************************************************************/
+  -->
+<div class="default-bg full-height" riFxLayout="column" riFxLayoutAlign="center center">
+    <div class="error-text" riFxLayout="column">
+        <h1 riFxLayout="row" riFxLayoutAlign="center center">{{'404Error'}}</h1>
+        <h3 riFxLayout="row" class="error-title error-clr" riFxLayoutAlign="center center">
+            {{(isUserHavePermission ? 'PermissionNotAllowed' : 'PageNotFound') }}
+        </h3>
+    </div>
+    <div class="error-actions" riFxLayoutGap="5px">
+        <button mat-raised-button color="primary" class="mb-1"
+            [routerLink]="[authService.isLoggedIn() ? '/dashboard/dashboard1' : '/login']">
+            {{(authService.isLoggedIn() ? 'backToDashboard' : 'login') }}
+        </button>
+        <button mat-raised-button color="warn">{{'reportProblem' }}</button>
+    </div>
+</div>
+<!-- End html -->

@@ -1,0 +1,20 @@
+<div class="gallery-container" riFxLayout="column" riFxFlex>
+
+    <div mat-dialog-title>
+        <div riFxFlex riFxLayout="row" riFxLayoutAlign="space-between end">
+            <h1 class="mat-headline"> Print Preview </h1>
+            <button mat-mini-fab type="button" color="primary" class="small-icon-button fab-button white-bg mt-15"
+                (click)="dialogRef.close(false)" aria-label="Clear">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div mat-dialog-content class="full-width full-height">
+        <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex class="full-width full-height "
+            rifxLayoutAlign="center center">
+            <div riFxFlex="90" class="full-width full-height">
+                <embed class="pdf-content" [src]="content" id="embed" type="application/pdf" />
+            </div>
+        </div>
+    </div>
+</div>

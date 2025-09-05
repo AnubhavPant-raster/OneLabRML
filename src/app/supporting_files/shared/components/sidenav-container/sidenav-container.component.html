@@ -1,0 +1,118 @@
+<div class="sidenav-container">
+  <div class="side-navigation" riFxLayout="column" riFxFlexFill>
+    <!-- App Logo -->
+    <div riFxLayout="column" class="sidenav-content">
+      <div class="sidenav-header" riFxLayout="row" riFxLayoutAlign="center center"
+        [ngClass]="layoutConf.sidebarStyle === 'compact' ? 'sidenav-header-compact' : ''">
+        <div class="app-logo">
+          <img alt="Upload Logo"
+            [src]="layoutConf.sidebarStyle === 'compact' ? '/assets/images/raster_logo_compact.png' : 'assets/images/rasternew.svg'"
+            [width]="layoutConf.sidebarStyle === 'compact' ? '40' : '210'" height="40">
+        </div>
+      </div>
+      <div class="sidenav-user" [ngClass]="{'sidenav-user-max': layoutConf.sidebarStyle !== 'compact',
+      'sidenav-user-mini': layoutConf.sidebarStyle === 'compact'}"
+        [riFxLayout]="layoutConf.sidebarStyle === 'compact' ? 'column' : 'row'">
+        <div [riFxLayout]="layoutConf.sidebarStyle === 'compact' ? 'row' : 'column'"
+          [riFxFlex]="layoutConf.sidebarStyle === 'compact' ? '' : '57px'">
+          <img src="assets/images/avatar.png" alt="profile_user" [ngClass]="{'user-logo-mini': layoutConf.sidebarStyle === 'compact',
+          'user-logo-max': layoutConf.sidebarStyle !== 'compact'}" matTooltip="{{userName | titlecase}}">
+        </div>
+        <div *ngIf="layoutConf.sidebarStyle === 'compact'; else mainUserTemplate"
+          [riFxLayout]="layoutConf.sidebarStyle === 'compact' ? 'row' : 'column'" riFxLayoutAlign="center center">
+          <h1 class="mat-headline font-weight overflow-ellipsis" hisIsEllipsisActive>
+          </h1>
+        </div>
+        <ng-template #mainUserTemplate>
+          <div class="ml-10" riFxLayout="column" riFxFlex="70">
+            <div class="user-name" riFxLayout="row" riFxFlex riFxLayoutAlign="start center">
+              <span class="text-size overflow-ellipsis" hisIsEllipsisActive>{{userName | uppercase}}</span>
+            </div>
+            <div class="location-name" riFxLayout="row" riFxFlex>
+              <span class="text-size overflow-ellipsis" hisIsEllipsisActive>{{locationName}}</span>
+              <mat-icon fontSet="icon" fontIcon="icon-location" color="primary" riFxLayoutAlign="center center"
+                aria-label="location address line1">
+              </mat-icon>
+              <mat-icon fontSet="icon" fontIcon="icon-device" color="primary" [matMenuTriggerFor]="deviceMenu"
+                matTooltip="{{(locationService.locationDevice$ | async)?.name ? ((locationService.locationDevice$ | async)?.name ) : ('deviceNotFound' | translate)}}"
+                (click)="getLocationDeviceList()" riFxLayoutAlign="center center" aria-label="device name">
+              </mat-icon>
+
+              <mat-menu #deviceMenu="matMenu">
+                <ng-template matMenuContent>
+                  <ng-container *ngFor="let locationDevice of locationDeviceList; let i = index;">
+                    <span class="custom-mat-menu printing-device overflow-ellipsis "
+                      [ngClass]="{'active': (deviceSelectedId ===( locationService.locationDevice$| async)?.id) && (deviceSelectedIndex === i)}"
+                      mat-menu-item hisIsEllipsisActive (click)="selectPrintingDevice(locationDevice, i)">
+                      <span class="overflow-ellipsis" hisIsEllipsisActive mat-menu-item>{{locationDevice?.name}}</span>
+                    </span>
+                  </ng-container>
+                </ng-template>
+              </mat-menu>
+
+            </div>
+            <div class="release-version" riFxLayout="row" riFxFlex riFxLayoutAlign="start center">
+              <span class="text-size overflow-ellipsis" hisIsEllipsisActive>VERSION 1.0</span>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+      <div class="plr-15 mt-10 search-menu" [class.hide]="layoutConf.sidebarStyle === 'compact'" riFxHide.xs>
+        <mat-form-field appearance="outline">
+          <input tabindex="-1" type="text" matInput class="custom-input"
+            placeholder="{{ 'search' | translate }} {{ 'menu' | translate | titlecase }}" [matAutocomplete]="auto"
+            [formControl]="subMenuCtrl" />
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySubMenu" autoActiveFirstOption
+            (optionSelected)="reloadCurrentUrl($event.option.value.url)">
+            <ng-container *ngIf="filteredMenuDtos$ | async as menuDtos">
+              <ng-container *ngIf="menuDtos.length; else noItems">
+                <mat-optgroup *ngFor="let group of menuDtos" [label]="group?.menu?.name">
+                  <mat-option *ngFor="let option of group?.subMenuList" [value]="option">
+                    <span fxFlex class="overflow-ellipsis" pharmaIsEllipsisActive>
+                      {{ option?.displayName ?? option?.name }}
+                    </span>
+                  </mat-option>
+                </mat-optgroup>
+              </ng-container>
+            </ng-container>
+            <ng-template #noItems>
+              <mat-option disabled>{{ 'No Data Available' | translate }}</mat-option>
+            </ng-template>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+      <mat-divider *ngIf="layoutConf.sidebarStyle !== 'compact'"></mat-divider>
+      <!-- Navigation -->
+
+      <div class="sidebar-menu-container">
+        <ng-scrollbar class="ng-scrollbar" visibility="hover">
+          <lis-sidenav class="sidenav-menu" [menuDtos]="menuDtos" riFxFlex>
+          </lis-sidenav>
+        </ng-scrollbar>
+      </div>
+
+      <div riFxLayout="row" class="sidenav-footer">
+        <div riFxFlex riFxLayout="row" class="sidenav-logout-container">
+          <div class="sidenav-footer-menu" (click)="toggleCollapse()" riFxLayoutAlign="center center"
+            aria-label="collapse sidebar"
+            matTooltip="{{(layoutConf.sidebarStyle === 'compact' ? 'ExpandSidebar' : 'CollapseSidebar') | translate}}">
+            <span class="toggle-collapsed icon icon-chevron-left"></span>
+          </div>
+          <!-- <div class="sidenav-footer-menu" riFxLayoutAlign="center center" *ngIf="layoutConf.sidebarStyle !== 'compact'">
+            <img src="assets/images/raster_compact_vector.png" width="20px" height="21px" alt="logo not found" riFxLayoutAlign="center center" matTooltip="Raster Images">
+          </div> -->
+          <div class="sidenav-footer-menu" riFxFlex></div>
+          <div riFxLayout="row" riFxLayoutAlign="end center" class="log-out"
+            *ngIf="layoutConf.sidebarStyle !== 'compact'">
+            <button mat-flat-button color="primary" (click)="logout()">
+              <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="10px">
+                <span class="log-out-txt">{{'log Out' | translate | uppercase}}</span>
+                <mat-icon fontSet="icon" fontIcon="icon-power" riFxLayoutAlign="center center"></mat-icon>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<!--
+  ~ /*******************************************************************************
+  ~    CONFIDENTIAL AND PROPRIETARY
+  ~
+  ~    The source code and other information contained herein is the confidential and the exclusive property of
+  ~    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+  ~    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+  ~    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+  ~    expressly permitted under such license agreement.
+  ~
+  ~    Copyright Raster Images Pvt. Ltd.
+  ~
+  ~    ALL RIGHTS RESERVED
+  ~  *******************************************************************************/
+  -->
+<!-- Begin html -->
+<div class="pharma-loader" riFxLayoutAlign="center center">
+  <mat-card>
+    <mat-card-title>
+      <mat-progress-bar mode="query"></mat-progress-bar>
+    </mat-card-title>
+    <mat-card-content>
+      <h1 class="mat-display-2 message-clr">{{message | translate}}</h1>
+    </mat-card-content>
+    <mat-card-actions align="end" *ngIf="exportCancelNeeded" riFxLayoutAlign="end center">
+      <button mat-raised-button class="error-btn" type="button" (click)="cancelExportExcel()" name="cancelExportExcel">
+        {{'Cancel Export' | translate}}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+<!-- End html -->

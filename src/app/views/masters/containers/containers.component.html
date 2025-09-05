@@ -1,0 +1,188 @@
+<div class="container-layout" riFxLayout="row" cdkTrapFocus>
+    <div class="appointment-management-filter" riFxLayout="column">
+        <mat-card riFxLayout="column" riFxLayoutGap="10px" riFxFlex>
+            <mat-card-header class="ptb-10">
+                <h1 class="mat-headline">{{(container && container.id ? 'update' : 'create') }} {{'container' }}</h1>
+            </mat-card-header>
+            <mat-card-content>
+                <form [formGroup]="containerForm" #containerNgForm="ngForm" (ngSubmit)="onSubmit()" cdkTrapFocus
+                    cdkTrapFocusAutoCapture>
+                    <div riFxLayout="column" riFxFlex="100">
+                        <div>
+                            <mat-form-field>
+                                <mat-label>Container Name</mat-label>
+                                <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                    lisHostListener [errorStateMatcher]="matcher" (valueEmit)="emittedValue()"
+                                    cdkFocusInitial>
+                                <mat-error *ngIf="containerName.hasError('required')">Container Name
+                                    Required</mat-error>
+                                <mat-error *ngIf="containerName.hasError('noWhiteSpaceAtBeginning')">No WhiteSpace at
+                                    the Beginning</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="100">
+                            <div riFxLayout="column" riFxFlex="60">
+                                <mat-form-field>
+                                    <mat-label>Capacity</mat-label>
+                                    <input class="custom-input" matInput formControlName="capacity" lisFocusDirective
+                                        type="number" [inputRef]="true" [errorStateMatcher]="matcher">
+                                    <mat-error *ngIf="containerCapacity.hasError('required')">Capacity
+                                        Required</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div riFxLayout="column" riFxFlex="40">
+                                <mat-form-field>
+                                    <mat-label>Unit</mat-label>
+                                    <mat-select formControlName="units" [errorStateMatcher]="matcher" lisFocusDirective
+                                        class="custom-select" [inputRef]="true">
+                                        <mat-option *ngFor="let capacity of capacityList" [value]="capacity">
+                                            {{capacity}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error *ngIf="containerCapacity.hasError('required')">Container Unit
+                                        Required</mat-error>
+                                </mat-form-field>
+                            </div>
+
+                        </div>
+                        <div riFxLayout="row">
+                            <mat-form-field>
+                                <mat-label>Draw Order</mat-label>
+                                <input class="custom-input" type="number" matInput formControlName="drawOrder"
+                                    [errorStateMatcher]="matcher" lisFocusDirective>
+                                <mat-error *ngIf="containerDrawOrder.hasError('required')">Draw Order
+                                    Required</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="mt-30" riFxLayout="column" riFxFlex>
+
+                            <div id="preview-block" riFxFlex>
+                                <div id="upload-block">
+                                    <div riFxLayout="row" riFxLayoutAlign="end end">
+                                        <button class="small-icon-button" mat-icon-button color="primary" type="button"
+                                            *ngIf="imageSrc!=''" style="z-index: 5;" (click)="clearImageField()"
+                                            aria-label="Clear">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </div>
+                                    <input id="file" type="file" class="form-control" multiple=""
+                                        (change)="onFileChange($event)" accept="image/jpeg , image/png"
+                                        lisFocusDirective [inputRef]="true">
+                                    <img [src]="imageSrc" class="file-content" *ngIf="imageSrc">
+                                    <div class="upload-text">Drop Images Here or Click Here!</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-20" riFxFlex riFxLayoutAlign="end center">
+
+                            <div riFxLayoutGap="10px" riFxLayout="row">
+                                <button type="button" *ngIf="container?.id" mat-raised-button
+                                    (click)="clearForms()">CANCEL</button>
+                                <button type="submit" mat-raised-button class="primary-btn"
+                                    [class.spinner]="formOnSubmit" [disabled]="formOnSubmit" lisFocusDirective
+                                    [inputRef]="true">{{container &&
+                                    container.id?'Update' : 'Add'}}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div class="responsive-tab-row " riFxFlex="1 1 calc(100% - 420px)">
+        <div class="responsive-tab-column pms-content-container ">
+
+            <mat-card riFxLayout="column" riFxFlex>
+                <div class="table-filter">
+                    <div riFxLayout="row" riFxLayoutGap="15px">
+                        <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                        </div>
+                    </div>
+                    <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                        <mat-form-field riFxFlex>
+                            <mat-label>Search</mat-label>
+                            <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                                [placeholder]="'Name'" #inputRef>
+                        </mat-form-field>
+                        <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                            [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+
+                <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                    matSortDisableClear matSortDirection="asc">
+                    <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+                    <ng-scrollbar #scrollRef class="ng-scrollbar" visibility="hover">
+                        <div *ngIf="pagination.dataList$ | async as containers">
+                            <mat-table [dataSource]="containers" class="mat-table secondary-table">
+
+                                <ng-container matColumnDef="id">
+                                    <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                        riFxLayoutAlign="end center">
+                                        {{pageable.number * pageable.size + i+1}}
+                                        <!-- {{element.id}} -->
+                                    </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="name">
+                                    <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Name
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="active">
+                                    <mat-header-cell *matHeaderCellDef
+                                        riFxLayoutAlign="end center">Action</mat-header-cell>
+                                    <mat-cell *matCellDef="let element" riFxLayoutGap="5px"
+                                        riFxLayoutAlign="end center">
+                                        <mat-slide-toggle [checked]='element.active' [disabled]="!!container.id"
+                                            [hideIcon]="true"
+                                            (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                        <button mat-icon-button type="button" class=" small-icon-button"
+                                            (click)="edit(element)" [disabled]="!!container.id">
+                                            <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                        </button>
+                                        <!-- <button mat-icon-button type="button" class="small-icon-button"
+                                            (click)="delete(element)" [disabled]="!!container.id">
+                                            <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                        </button> -->
+                                    </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                                <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                    [scrollBar]="scrollRef" [paginationTriggered]="containers"
+                                    [ngClass]="{'active-record': i === 0 && pagination.isHighlight || container.id === row.id}">
+                                </mat-row>
+                            </mat-table>
+
+                            <ng-container *ngIf="containers.length === 0">
+                                <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                            </ng-container>
+                        </div>
+
+                    </ng-scrollbar>
+                </div>
+
+
+                <!-- <div riFxFlex="row" *ngIf="dataSource.data.length ==0" riFxFlexAlign="center center ">
+                    <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
+                        <h2>No Containers Available</h2>
+                    </div>
+                </div> -->
+            </mat-card>
+        </div>
+
+    </div>
+</div>

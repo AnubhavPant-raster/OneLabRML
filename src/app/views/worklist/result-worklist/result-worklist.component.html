@@ -1,0 +1,210 @@
+<div class="result-lab-container pms-content-container" [riFxShow]="!outlet.isActivated" riFxLayout="column"
+  riFxFlexFill>
+  <mat-card riFxLayout="column" riFxFlex>
+    <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+      <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="print" aria-label="print">
+          <mat-icon fontSet="icon" fontIcon="icon-print">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="edit" aria-label="edit">
+          <mat-icon fontSet="icon" fontIcon="icon-excel">
+          </mat-icon>
+        </button>
+      </div>
+    </div>
+    <form class="mt-15" [formGroup]="filterUtil.historyFilterFormGroup" riFxLayout="column" cdkTrapFocus
+      cdkTrapFocusAutoCapture>
+      <div riFxLayout="row " class="form-row  pl-15" riFxLayoutAlign="start center">
+        <div class="form-column " riFxFlex="20">
+          <mat-form-field>
+            <mat-label>Date Range</mat-label>
+            <mat-select class="custom-select" required name="dateRange"
+              (selectionChange)="filterUtil.onChangeOfRangeOption($event.value)" formControlName="dateRange"
+              cdkFocusInitial>
+              <mat-option *ngFor="let dateRange of filterUtil.dateRangeList" [value]="dateRange">
+                {{dateRange}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="filterUtil.dateRange.hasError('required')">{{'dateRange'| translate}} {{'forRequired' |
+              translate}}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="20">
+          <mat-form-field>
+            <mat-label>Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker" formGroupName="matDateRange" required
+              [max]="filterUtil.maxToDateRange" (keydown.enter)="!filterUtil.matDateFrom.valid ? picker.open() : ''">
+              <input matStartDate placeholder="Start date" formControlName="matDateFrom" class="custom-input">
+              <input matEndDate placeholder="End date" formControlName="matDateTo" class="custom-input">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="20">
+          <mat-form-field>
+            <mat-label>Department</mat-label>
+            <input type="text" matInput placeholder="Choose a department" class="custom-input" [matAutocomplete]="auto"
+              formControlName="department">
+            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" appLabSelectOptionScroll
+              (optionsScroll)="onScroll('department')" [displayWith]="displayDepartmentFn">
+              <mat-option *ngFor="let department of filteredDepartmentList | async" [value]="department">
+                {{ department.name}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="20">
+          <mat-form-field>
+            <mat-label>Location</mat-label>
+            <input type="text" matInput placeholder="Choose a location" class="custom-input" [matAutocomplete]="auto1"
+              formControlName="location">
+            <mat-autocomplete autoActiveFirstOption #auto1="matAutocomplete" appLabSelectOptionScroll
+              (optionsScroll)="onScroll('location')" [displayWith]="displayLocationFn">
+              <mat-option *ngFor="let location of filteredLocationList | async" [value]="location">
+                {{ location.name}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="form-column">
+          <button class="custom-icon-button mb-20" mat-raised-button (click)="resetToDefaultFilters()">
+            <mat-icon class="txt-dark-20L" fontSet="icon" fontIcon="icon-undo">
+            </mat-icon>
+          </button>
+        </div>
+      </div>
+      <div riFxLayout="row" class="table-filter" riFxLayoutAlign="space-between center">
+        <div riFxLayout="row" riFxFlex="30" riFxLayoutGap="10px">
+
+          <mat-form-field>
+            <mat-label>Search By</mat-label>
+            <mat-select class="custom-select" name="searchBy" formControlName="searchBy">
+              <mat-option *ngFor="let type of searchTypeList " [value]="type.key">{{type.value}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+
+          <mat-form-field>
+            <input class="custom-input" name="searchText" matInput placeholder="{{'Search' | translate}}" #inputRef
+              formControlName="searchValue">
+            <mat-label>{{'Search' | translate}}</mat-label>
+            <mat-icon matSuffix fontSet="icon" fontIcon="icon-search"></mat-icon>
+          </mat-form-field>
+
+        </div>
+        <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+          [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+        </mat-paginator>
+      </div>
+    </form>
+    <!-- <h1 class="mat-headline pb-5" *ngIf="pageable.totalElements != 0">Records ( {{pageable.totalElements}} )</h1> -->
+    <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+    <ng-scrollbar class="ng-scrollbar" riFxLayout="column" riFxFlex>
+      <div *ngIf="pagination.dataList$ | async as pendingWorklist">
+        <mat-table class="worklist-table secondary-table" [dataSource]="pendingWorklist">
+          <ng-container matColumnDef="id">
+            <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="start center"> #
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5" riFxLayoutAlign="start center">
+              <div riFxLayout="column">
+                <div>
+                </div>
+                <div class="dark-grey-20L overflow-ellipsis" hisIsEllipsisActive>
+                  {{pageable.number * pageable.size + i+1}}
+                </div>
+              </div>
+              <!-- {{element.id}} -->
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="labNo">
+            <mat-header-cell *matHeaderCellDef><span class=" overflow-ellipsis" hisIsEllipsisActive> Patient Id / Lab
+                Number</span> </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <div riFxLayout="column" riFxLayoutGap="10px">
+                <div class=" overflow-ellipsis" hisIsEllipsisActive>
+                  {{element.patientReferenceNumber}}
+                </div>
+                <div class="dark-grey-20L overflow-ellipsis" hisIsEllipsisActive>
+                  <span> {{element.number}}</span>
+                </div>
+              </div>
+            </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="date">
+            <mat-header-cell *matHeaderCellDef> <span class=" overflow-ellipsis" hisIsEllipsisActive>Bill No / Date
+              </span> </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <div riFxLayout="column" riFxLayoutGap="10px">
+                <div>
+                  <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.billNumber}} </span>
+                </div>
+                <div class="dark-grey-20L overflow-ellipsis" hisIsEllipsisActive>
+                  <span> {{element.createdTime | dateFormatPipe}} </span>
+                </div>
+              </div>
+            </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="patientInfo">
+            <mat-header-cell *matHeaderCellDef>
+              <span class="overflow-ellipsis" hisIsEllipsisActive>Patient Info </span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <div riFxLayout="column" riFxLayoutGap="10px">
+                <div class=" mat-body-2 text-clr patient-name overflow-ellipsis" hisIsEllipsisActive>
+                  {{element.patientName}}
+                </div>
+                <div class="dark-grey-20L overflow-ellipsis" hisIsEllipsisActive>
+                  <span>DOB : {{element.dob | date: 'dd-MM-yyyy'}} | {{element.patientSex}}</span>
+                </div>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="room/ward">
+            <mat-header-cell *matHeaderCellDef><span class="overflow-ellipsis" hisIsEllipsisActive>Room/Ward</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element"><span class="overflow-ellipsis"
+                hisIsEllipsisActive>{{element.location??'---'}} | {{element.wardName}} </span> </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="visitNo">
+            <mat-header-cell *matHeaderCellDef>
+              <span class="overflow-ellipsis" hisIsEllipsisActive>Visit Number</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis"
+                hisIsEllipsisActive>{{element.visitNumber??'---'}} </span> </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="refBy">
+            <mat-header-cell *matHeaderCellDef>
+              <span class="overflow-ellipsis" hisIsEllipsisActive>Ref. By</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis"
+                hisIsEllipsisActive>{{element.referralDoctorName??'---'}}</span> </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="action">
+            <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">
+              <span class="overflow-ellipsis" hisIsEllipsisActive>Action</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element" riFxLayoutAlign="end center" class="action-cell">
+              <span class="overflow-ellipsis">
+                <button mat-icon-button type="button" class="small-icon-button">
+                  <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                </button>
+              </span>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openResultEntry(row)"></mat-row>
+        </mat-table>
+        <ng-container *ngIf="pendingWorklist.length === 0">
+          <lis-no-items-found class="no-data-available"></lis-no-items-found>
+        </ng-container>
+      </div>
+    </ng-scrollbar>
+  </mat-card>
+</div>
+<router-outlet #outlet="outlet" (deactivate)="resetPage()"></router-outlet>

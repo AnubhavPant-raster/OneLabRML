@@ -1,0 +1,45 @@
+@import "/src/assets/styles/scss/variables";
+.dialog-container {
+  // .organism-header {
+  //   min-height: 50px;
+  // }
+  .mat-mdc-tab {
+    max-width: 200px;
+  }
+  .mat-mdc-dialog-content {
+    max-height: 100% !important;
+  }
+  .mat-column-action {
+    max-width: 40px;
+  }
+  .mt-50 {
+    margin-top: 50px;
+  }
+
+  .microbiology-result-table {
+    .mat-mdc-form-field {
+      height: 30px;
+    }
+    .mdc-notched-outline {
+      height: 30px !important;
+    }
+    .mat-form-field-appearance-outline .mat-mdc-form-field-infix {
+      padding-top: 4px !important;
+    }
+  }
+  .mt-12 {
+    margin-top: 12px;
+  }
+  .table-section {
+    border: 1px solid $txt-light-grey-clr-20-darker;
+    padding: 10px;
+  }
+}
+
+.dialog-content {
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 10px;
+}

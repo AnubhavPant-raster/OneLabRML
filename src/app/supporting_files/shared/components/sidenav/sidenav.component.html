@@ -1,0 +1,73 @@
+<div class="sidenav-hold">
+  <ng-container>
+    <ng-container>
+      <ul class="sidenav-menu-list" appDropdown>
+        <ng-container *ngFor="let item of menuDtoList">
+          <li *ngIf="item?.subMenuList?.length === 0" routerLinkActive="open" appDropdownLink>
+            <a riFxLayout="row" riFxLayoutAlign="start center" (click)="reloadPage(item?.menu?.url)" matRipple
+              routerLink="/{{item?.menu?.url}}">
+              <button type="button" class="sidenav-icon-button icon-button">
+                <span class="icon {{item.menu?.icon}}"></span>
+              </button>
+              <span class="custom-menu" riFxFlex>{{item?.menu?.displayName | uppercase}}</span>
+            </a>
+          </li>
+        </ng-container>
+      </ul>
+    </ng-container>
+
+
+    <ul *ngIf="menuDtoList.length > 1" appDropdown class="sidenav-menu-list">
+      <li (click)="toggleCollapse()" *ngFor="let item of menuDtoList" appDropdownLink routerLinkActive="open">
+        <ng-container *ngIf="item?.subMenuList?.length > 0">
+          <a riFxLayout="row" riFxLayoutAlign="center center" appDropdownToggle matRipple>
+            <button type="button" class="sidenav-icon-button icon-button">
+              <span class="icon {{item.menu?.icon}}"></span>
+            </button>
+            <span class="custom-menu" riFxFlex>{{item?.menu?.displayName ?? item?.menu?.name | uppercase}}</span>
+            <span class="menu-caret arrow-icon icon icon-chevron-right"></span>
+          </a>
+          <ul class="sidebar-sub-menu" appDropdown (click)="getComponentAndModuleName()">
+            <li *ngFor="let subMenu of item?.subMenuList ;" appDropdownLink [routerLinkActive]="'open'"
+              riFxLayoutAlign="start center">
+              <a routerLink="/{{subMenu.url}}" (click)="reloadPage(subMenu.url, null, null, subMenu)" matRipple>
+                <div class="custom-sub-menu " riFxFlex>{{subMenu?.displayName ?? subMenu?.name | titlecase}}</div>
+              </a>
+            </li>
+          </ul>
+        </ng-container>
+      </li>
+    </ul>
+
+
+    <ul *ngIf="menuDtoList.length == 1" appDropdown class="sidenav-menu-list">
+      <li (click)="toggleCollapse()" *ngFor="let item of menuDtoList" appDropdownLink class="open"
+        routerLinkActive="open">
+        <a riFxLayout="row" riFxLayoutAlign="start center" matRipple>
+          <button type="button" class="sidenav-icon-button icon-button">
+            <span class="icon {{item.menu?.icon}}"></span>
+          </button>
+          <span class="custom-menu" riFxFlex>{{item?.menu?.displayName | uppercase}}</span>
+          <span class="menu-caret arrow-icon icon icon-chevron-right"></span>
+        </a>
+        <ul class="sidebar-sub-menu" appDropdown (click)="getComponentAndModuleName()">
+          <li *ngFor="let subMenu of item?.subMenuList" appDropdownLink routerLinkActive="open">
+            <a routerLink="/{{subMenu.url}}" (click)="reloadPage(subMenu.url)" matRipple>
+              <span class="custom-sub-menu">{{subMenu?.displayName | titlecase}}</span>
+              <span riFxFlex></span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </ng-container>
+
+
+  <ng-template #noItems>
+    <div riFxLayout="row" riFxLayoutAlign="space-around center" riFxFlexFill>
+      <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
+        <span>No Data Available</span>
+      </div>
+    </div>
+  </ng-template>
+</div>

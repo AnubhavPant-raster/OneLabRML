@@ -1,0 +1,110 @@
+<form class="dialog-container" [formGroup]="usersForm" autocomplete="off" (ngSubmit)="onSubmit()" cdkTrapFocus
+  cdkTrapFocusAutoCapture>
+  <div mat-dialog-title>
+    <h1 class="mat-headline">{{(users && users.id ? 'update' : 'create') }} User Role</h1>
+  </div>
+  <mat-dialog-content class="dialog-content">
+    <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="username" formControlName="username" [errorStateMatcher]="matcher" required
+            matInput cdkFocusInitial>
+          <mat-label>{{'Username' | translate}}</mat-label>
+          <mat-error *ngIf="userName.hasError('required')">User Name {{'forRequired' | translate}}</mat-error>
+          <mat-error
+            *ngIf="userName.hasError('noWhiteSpaceAtBeginning') || userName.hasError('noDotAtBeginning')">{{'invalidInput'
+            | translate}}</mat-error>
+          <mat-error *ngIf="userName.hasError('minlength')">
+            {{'useMinimum' | translate}} {{2}} {{'characters' | translate}}
+          </mat-error>
+          <mat-error *ngIf="userName.hasError('maxlength')">
+            {{'useMaximum' | translate}} {{50}} {{'characters' | translate}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="displayname" formControlName="displayName" [errorStateMatcher]="matcher"
+            required matInput>
+          <mat-label>{{'Display Name' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <ng-container *ngIf="!users?.id">
+        <div class="form-column" riFxFlex>
+          <mat-form-field>
+            <input class="custom-input" type="password" name="password" formControlName="password"
+              [errorStateMatcher]="matcher" matInput>
+            <mat-label>{{'Password' | translate}}</mat-label>
+            <mat-error *ngIf="password.hasError('required')">Password {{'forRequired' | translate}} </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex>
+          <mat-form-field>
+            <input class="custom-input" type="password" name="password" formControlName="rePassword"
+              [errorStateMatcher]="matcher" matInput>
+            <mat-label>{{'Retype Password' | translate}}</mat-label>
+            <mat-error *ngIf="repassword.hasError('confirmPasswordValidator')"> Password mismatch! try again
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </ng-container>
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <mat-label>User Group</mat-label>
+          <mat-select formControlName="usergroup" [compareWith]="objectComparator" required class="custom-select"
+            [errorStateMatcher]="matcher">
+            <mat-option *ngFor="let userGroup of userGroupList" [value]="userGroup">{{userGroup.name}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <mat-label>Department</mat-label>
+          <input type="text" matInput placeholder="Choose Client" formControlName="department" required
+            [errorStateMatcher]="matcher" class="custom-input" lisFocusDirective [inputRef]="true"
+            [matAutocomplete]="department" name="department">
+          <mat-autocomplete autoActiveFirstOption #department="matAutocomplete" [displayWith]="displayDepartmentFn"
+            appLabSelectOptionScroll (optionsScroll)="onScrollControl()">
+            <ng-container *ngIf="filteredDepartments$ | async as filteredDepartment">
+              <mat-option *ngFor="let clients of filteredDepartment " [value]="clients">
+                {{ clients.name}}
+              </mat-option>
+            </ng-container>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <div class="form-column" riFxFlex="100">
+        <div id="preview-block">
+          <div id="upload-block">
+            <div riFxLayout="row" riFxLayoutAlign="end end">
+              <button class="small-icon-button" mat-icon-button color="primary" type="button" *ngIf="imageSrc!=''"
+                style="z-index: 5;" (click)="clearImageField()" aria-label="Clear">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+            <input id="file" type="file" class="form-control" multiple="" (change)="onFileChange($event)"
+              accept="image/jpeg , image/png" lisFocusDirective [inputRef]="true">
+            <img [src]="imageSrc" class="file-content" *ngIf="imageSrc">
+            <div class="upload-text">Drop Signature Here or Click Here!</div>
+          </div>
+        </div>
+        <div class="mat-body-2 mt-10">Upload a signature image with a resolution of 150x100 pixels. Allowed formats:
+          JPG, PNG.</div>
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-action">
+    <div class="full-width mb-20 mt-20" riFxLayout="row" riFxLayoutAlign="end center">
+      <button mat-raised-button mat-dialog-close>
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit">
+        Save
+      </button>
+    </div>
+  </mat-dialog-actions>
+</form>

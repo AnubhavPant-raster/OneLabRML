@@ -1,0 +1,26 @@
+<form class="dialog-container" [formGroup]="userGroupForm" autocomplete="off" (ngSubmit)="onSubmit()" cdkTrapFocus
+  cdkTrapFocusAutoCapture="">
+  <div mat-dialog-title>
+    <h1 class="mat-headline">Add User Group</h1>
+  </div>
+  <mat-dialog-content class="dialog-content">
+    <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="groupName" matInput formControlName="name" cdkFocusInitial>
+          <mat-label>{{'Group Name' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-action">
+    <div class="full-width mb-20" riFxLayout="row" riFxLayoutAlign="end center">
+      <button mat-raised-button mat-dialog-close (click)="this.dialogRef.close(this.userGroup)">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary">
+        Save
+      </button>
+    </div>
+  </mat-dialog-actions>
+</form>

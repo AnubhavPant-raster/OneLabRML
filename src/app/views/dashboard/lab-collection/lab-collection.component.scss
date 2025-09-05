@@ -1,0 +1,128 @@
+/*
+ * **************************************************************************
+ *    CONFIDENTIAL AND PROPRIETARY
+ *
+ *    The source code and other information contained herein is the confidential and the exclusive property of
+ *    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+ *    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+ *    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+ *    expressly permitted under such license agreement.
+ *
+ *    Copyright Raster Images Pvt. Ltd.
+ *
+ *    ALL RIGHTS RESERVED
+ *  **************************************************************************
+ */
+
+@import "../../../../assets/styles/scss/variables";
+
+.dashboard-contentt {
+    mat-card {
+        padding: 0;
+    }
+
+    .filter-menu-btn {
+        padding: 0px 10px;
+
+        .mat-body-2 {
+            text-transform: capitalize;
+        }
+
+        mat-icon {
+            width: auto;
+            height: auto;
+        }
+    }
+
+    .transaction-collection-card {
+        border-radius: 10px !important;
+        transition: transform 0.3s ease-in-out !important;
+        box-shadow: 0 1px 2px rgb(56 65 74 / 15%) !important;
+
+        .card-content {
+            padding: 15px;
+
+            .card-icon {
+                width: 45px;
+                border-radius: 5px;
+            }
+
+            .mat-display-1 {
+                margin: 0;
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            .mat-subheading-1 {
+                margin: 0;
+                font-size: 28px;
+                font-weight: $font-weight-regular;
+            }
+
+            .mat-body-2 {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .icon {
+                font-size: 23px;
+                color: $white-clr;
+            }
+        }
+
+        &:hover {
+            transform: translateY(calc(-1.5rem / 5));
+            box-shadow: 0 5px 10px rgb(30 32 37 / 12%);
+        }
+    }
+
+    // .transaction-collection-card:hover {
+    //   opacity: 0.5;
+    //   cursor: pointer;
+    //   transform: scale(1.02);
+    //   box-shadow: 20px 20px 20px 20px black;
+    // }
+
+    .db-stock-container {
+        .mat-body-2 {
+            color: $white-clr;
+        }
+    }
+
+    .ng-scrollbar {
+        .ng-scroll-content {
+            min-height: 100%;
+        }
+    }
+
+    // .card-border-radius {}
+
+    // .card-border-radius:hover {
+    //   // opacity: 0.9;
+    //   cursor: pointer;
+    //   // transform: scale(1.05);
+    //   color: currentColor;
+    //   box-shadow: 10px 10px 10px 10px currentColor;
+    // }
+
+    // .simple-transtion {
+    //   animation: 3s linear 0s 1 alternate animate;
+    // }
+
+    // @keyframes animate {
+    //   from {
+    //     font-size: 50px;
+    //     font-weight: bold;
+    //   }
+
+    //   to {
+    //     font-size: 14px;
+    //   }
+    // }
+
+    .reset-button {
+        font-size: 15px;
+        margin-top: 7px;
+      }
+
+}

@@ -1,0 +1,38 @@
+<div class="delete-popup dialog-container" riFxLayout="column" riFxFlexFill>
+    <div>
+        <div class="dialog-confirm-header" riFxLayout="column" riFxLayoutAlign="center center">
+            <span class="icon icon-warning"></span>
+            <span class="mat-display-2">Are You Sure?</span>
+        </div>
+    </div>
+    <form [formGroup]="confirmationForm" cdkTrapFocus cdkTrapFocusAutoCapture>
+        <mat-dialog-content class="dialog-content">
+            <div class="dialog-confirm-content" riFxLayout="column wrap" riFxLayoutAlign="center center">
+                <span class="dialog-confirm-info">Do You Want To Cancel {{data?.title |
+                    titlecase}}?</span>
+                <h2 class="mat-display-2" riFxLayoutAlign="start center"
+                    [ngClass]="{'message-clr' : data?.contentName, 'txt-dark-20L' : !data?.contentName}">
+                    {{data?.contentName}}</h2>
+                <br>
+            </div>
+
+            <mat-form-field>
+                <mat-label>Cancel Reason</mat-label>
+                <input class="custom-input" name="searchText" matInput required formControlName="cancelReason"
+                    cdkFocusinitial>
+            </mat-form-field>
+        </mat-dialog-content>
+        <mat-dialog-actions class="dialog-action ">
+            <div riFxLayout="row" class="form-column" riFxLayoutAlign="center center" riFxFlexFill cdkTrapFocus>
+                <button mat-raised-button mat-dialog-close (click)="dialogRef.close(false)" type="submit"
+                    cdkFocusRegionStart>Back</button>
+                <button class="primary-btn" mat-raised-button type="button" [class.spinner]="isCancelSubmit"
+                    [disabled]="isCancelSubmit" color="primary" (click)="cancelRecord()" cdkFocusInitial
+                    cdkFocusRegionStart cdkFocusRegionEnd>
+                    Cancel Bill
+                </button>
+            </div>
+        </mat-dialog-actions>
+    </form>
+</div>
+<!-- end delete component html -->

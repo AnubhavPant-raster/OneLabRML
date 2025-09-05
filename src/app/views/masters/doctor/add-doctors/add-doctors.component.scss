@@ -1,0 +1,24 @@
+@import "../../../../../assets/styles/scss/variables";
+
+.doctor-sign-upload {
+  .icon.icon-cloud-up {
+    font-size: 24px;
+  }
+
+  .icon.icon-cloud-up,
+  .icon.icon-clear {
+    vertical-align: middle;
+  }
+
+  .file-input {
+    display: none;
+  }
+}
+
+.location-alignment {
+  padding-top: 17px !important;
+}
+.doctor-status {
+  color: $white-clr;
+}
+

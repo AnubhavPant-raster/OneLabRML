@@ -1,0 +1,505 @@
+<div class="worklist-container pms-content-container" riFxLayout="column" riFxFlexFill cdkTrapFocus>
+    <mat-card riFxLayout="column" riFxFlex>
+        <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+            <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+                <!-- <button mat-mini-fab class="fab-button white-bg" type="button" name="edit" aria-label="edit">
+                    <mat-icon fontSet="icon" fontIcon="icon-edit">
+                    </mat-icon>
+                </button>
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="add" aria-label="add">
+                    <mat-icon fontSet="icon" fontIcon="icon-plus">
+                    </mat-icon>
+                </button>
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="save" aria-label="save"
+                    (click)="onSubmit()">
+                    <mat-icon fontSet="icon" fontIcon="icon-save">
+                    </mat-icon>
+                </button> -->
+                <button mat-mini-fab class="fab-button white-bg" type="button" name="print" aria-label="print">
+                    <mat-icon fontSet="icon" fontIcon="icon-print">
+                    </mat-icon>
+                </button>
+            </div>
+        </div>
+        <form #patientInfoNgForm="ngForm" [formGroup]="patientDetailsFormGroup" autocomplete="off" cdkTrapFocus
+            cdkTrapFocusAutoCapture riFxLayout="column" riFxFlex>
+            <div class="worklist-header" riFxLayout="row wrap">
+                <div riFxLayout="row" riFxFlex>
+                    <div class="form-column" riFxFlex="15">
+                        <mat-form-field>
+                            <mat-label>Search By</mat-label>
+                            <mat-select class="custom-select" name="searchBy" [formControl]="searchTypeControl"
+                                cdkFocusInitial>
+                                <mat-option *ngFor="let type of searchTypeList"
+                                    [value]="type.key">{{type.value}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="form-column" riFxFlex="20">
+                        <mat-form-field>
+                            <mat-label>Client</mat-label>
+                            <input type="text" matInput placeholder="Choose Client" [formControl]="clientControl"
+                                [readonly]="isClientDisable" required class="custom-input" lisFocusDirective
+                                [inputRef]="true" [matAutocomplete]="client" name="clientName">
+                            <mat-autocomplete autoActiveFirstOption #client="matAutocomplete"
+                                [displayWith]="displayCompanyFn" appLabSelectOptionScroll
+                                (optionsScroll)="onScrollControl('client')">
+                                <ng-container *ngIf="filteredClients$ | async as filteredClients">
+                                    <mat-option *ngFor="let clients of filteredClients " [value]="clients">
+                                        {{ clients.name}}
+                                    </mat-option>
+                                </ng-container>
+                            </mat-autocomplete>
+                            <mat-error *ngIf="clientControl.hasError('required')">Client Required</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="form-column" rifxFlex="20">
+                        <mat-form-field>
+                            <input class="custom-input" name="searchText" matInput [formControl]="searchValueControl"
+                                required lisFocusDirective [inputRef]="true" [readonly]="isClientDisable"
+                                placeholder="{{'Search' | translate}}" #inputRef>
+                            <mat-label>{{'Search' | translate}}</mat-label>
+                            <!-- <mat-icon matSuffix fontSet="icon" fontIcon="icon-search"></mat-icon> -->
+                            <mat-error *ngIf="searchValueControl.hasError('required')">Sample Number
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="form-column" rifxFlex="20">
+                        <button class="custom-icon-button mt-5" type="button" mat-raised-button color="primary"
+                            [disabled]="isClientDisable" (click)="searchDetails()">
+                            <mat-icon class="txt-dark-20L" fontSet="icon" fontIcon="icon-search">
+                            </mat-icon>
+                        </button>
+                    </div>
+                    <div class="form-column" riFxFlex="15">
+                        <span class="mat-body-2 dark-grey-20L" riFxLayoutAlign="end center">UHID</span>
+                        <span class="special-value" riFxLayoutAlign="end center">{{bill.uhid ||
+                            '---'}}</span>
+                    </div>
+                    <div class="form-column " riFxFlex="15">
+                        <span class="mat-body-2 dark-grey-20L" riFxLayoutAlign="end center">Total
+                            Amount</span>
+                        <span class="special-value rounded-net-amt" riFxLayoutAlign="end center">{{totalItemValue
+                            | currency :
+                            'INR'}}</span>
+                    </div>
+                </div>
+
+                <div riFxFlex="15" riFxLayout="row" class="mt-10" riFxLayoutGap="10px" riFxLayoutAlign="end center">
+                    <button *ngIf="isClientDisable" type="button" mat-raised-button name="revoke"
+                        (click)="resetBillDetails();">
+                        {{'Discard' | translate}}
+                    </button>
+                    <button *ngIf="isClientDisable" type="submit" mat-raised-button (click)="onSubmit()"
+                        [class.spinner]="formOnSubmit" class="success-btn primary-btn">{{'Save'|
+                        translate}}</button>
+                </div>
+            </div>
+
+            <ng-scrollbar class="ng-scrollbar" riFxLayout="column" riFxFlex>
+                <div class="worklist-item" riFxLayout="row" riFxLayoutGap="10px">
+                    <div riFxLayout="column" riFxFlex="50">
+                        <h1 class="mat-headline">Patient Details</h1>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex="25">
+                                <mat-form-field>
+                                    <mat-label>Salutation</mat-label>
+                                    <mat-select class="custom-select" name="salutation" formControlName="salutation"
+                                        lisFocusDirective [inputRef]="true">
+                                        <mat-option *ngFor="let salutaion of salutationList"
+                                            [value]="salutaion">{{salutaion}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <input class="custom-input" name="name" matInput formControlName="patientName"
+                                        lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher">
+                                    <mat-label>{{'Name' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+
+                            <div class="form-column" riFxFlex="30">
+                                <mat-form-field>
+                                    <mat-label>DOB</mat-label>
+                                    <input class="custom-input" matInput [matDatepicker]="picker1"
+                                        [matDatepickerFilter]="dateFilter" formControlName="birthDate">
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker1></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="form-column" riFxFlex="20">
+                                <mat-form-field>
+                                    <input class="custom-input" name="age" matInput formControlName="age">
+                                    <mat-label>{{'Age' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="20">
+                                <mat-form-field>
+                                    <mat-label>Age Type</mat-label>
+                                    <mat-select formControlName="ageType" class="custom-select">
+                                        <mat-option *ngFor="let ageType of ageTypesList" class="custom-input"
+                                            [value]="ageType.value">{{ageType.value}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <!-- <div class="form-column" riFxFlex="9">
+                                <mat-checkbox class="pb-10"></mat-checkbox>
+                            </div> -->
+                            <div class="form-column" riFxFlex="30">
+                                <mat-form-field>
+                                    <mat-label>Sex</mat-label>
+                                    <mat-select class="custom-select" name="sex" formControlName="sex">
+                                        <mat-option value="MALE">MALE</mat-option>
+                                        <mat-option value="FEMALE">FEMALE</mat-option>
+                                        <mat-option value="OTHERS">OTHERS</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+
+                            <div class="form-column" riFxFlex="20">
+                                <mat-form-field>
+                                    <mat-label>Matital Status</mat-label>
+                                    <mat-select class="custom-select" name="Status" formControlName="maritalStatus">
+                                        <mat-option value="Single">Single</mat-option>
+                                        <mat-option value="Married">Married</mat-option>
+                                        <mat-option value="Divorced">Divorced</mat-option>
+                                        <mat-option value="Separated">Separated</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>{{'Exempted Doctor' | translate}}</mat-label>
+                                    <input type="text" matInput placeholder="Choose Exempted Doctor"
+                                        formControlName="exemptedDoctor" class="custom-input" [inputRef]="true"
+                                        lisFocusDirective (mouseup)="$event.preventDefault()"
+                                        [matAutocomplete]="exemptedDoc" name="exemptedDoctor">
+                                    <mat-autocomplete autoActiveFirstOption #exemptedDoc="matAutocomplete"
+                                        (optionsScroll)="onScroll('exemptedDoctor')" [displayWith]="displayDoctorFn"
+                                        appLabSelectOptionScroll>
+                                        <ng-container *ngIf="filteredExemptedDoctor$ | async as filteredDoctor">
+                                            <mat-option *ngFor="let doctor of filteredDoctor " [value]="doctor">
+                                                {{ doctor.name}}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-autocomplete>
+                                    <mat-error *ngIf="exemptedDoctor.hasError('required')">Exempted Doctor
+                                        Required</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>Other Doctor</mat-label>
+                                    <input matInput class="custom-input" name="otherDoctor"
+                                        formControlName="otherDoctor">
+                                </mat-form-field>
+
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>{{'Hospital Doctor' | translate}}</mat-label>
+                                    <input type="text" matInput placeholder="Choose doctor"
+                                        formControlName="hospitalDoctor" class="custom-input"
+                                        [errorStateMatcher]="matcher" (mouseup)="$event.preventDefault()"
+                                        [matAutocomplete]="hospitalDoc" name="hospitalDoctor">
+                                    <mat-autocomplete autoActiveFirstOption #hospitalDoc="matAutocomplete"
+                                        (optionsScroll)="onScroll('hospitalDoctor')" [displayWith]="displayDoctorFn"
+                                        appLabSelectOptionScroll>
+                                        <ng-container *ngIf="filteredHospitalDoctor$ | async as filteredDoctor">
+                                            <mat-option *ngFor="let doctor of filteredDoctor " [value]="doctor">
+                                                {{ doctor.name}}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>Phone</mat-label>
+                                    <input matInput class="custom-input" name="contactNumber" formControlName="phone">
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>Email</mat-label>
+                                    <input matInput class="custom-input" name="email" formControlName="email">
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>Patient Reference Number</mat-label>
+                                    <input matInput class="custom-input" name="email" [disabled]="true"
+                                        formControlName="patientReferenceNumber">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column" riFxFlex="49">
+                        <h1 class="mat-headline">Habitual Details</h1>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>Food Style</mat-label>
+                                    <mat-select class="custom-select" name="foodStyle" formControlName="foodStyle">
+                                        <mat-option value="Vegetarian">Vegetarian</mat-option>
+                                        <mat-option value="Non Vegetarian">Non-Vegetarian</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>LMP</mat-label>
+                                    <input class="custom-input" matInput [matDatepicker]="picker2"
+                                        formControlName="lmp">
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker2></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex="25">
+                                <mat-form-field>
+                                    <mat-label>Smoking</mat-label>
+                                    <mat-select class="custom-select" name="smoking" formControlName="smoking">
+                                        <mat-option value="Yes">Yes</mat-option>
+                                        <mat-option value="No">No</mat-option>
+                                        <mat-option value="Occasional">Occasional</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="25">
+                                <mat-form-field>
+                                    <mat-label>Alcohol</mat-label>
+                                    <mat-select class="custom-select" name="alcohol" formControlName="drinking">
+                                        <mat-option value="Yes">Yes</mat-option>
+                                        <mat-option value="No">No</mat-option>
+                                        <mat-option value="Occasional">Occasional</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="25">
+                                <mat-form-field>
+                                    <input class="custom-input" name="height" matInput formControlName="height">
+                                    <mat-label>{{'Height' | translate}}</mat-label>
+                                    <span matSuffix class="mat-caption">cm</span>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="25">
+                                <mat-form-field>
+                                    <input class="custom-input" name="weight" matInput formControlName="weight">
+                                    <mat-label>{{'Weight' | translate}}</mat-label>
+                                    <span matSuffix class="mat-caption">kg</span>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <input class="custom-input" name="diagnostics" matInput
+                                        formControlName="diagnostic">
+                                    <mat-label>{{'Diagnostics' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <input class="custom-input" name="history" matInput formControlName="pastHistory">
+                                    <mat-label>{{'Past History' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <input class="custom-input" name="Address" matInput formControlName="address">
+                                    <mat-label>{{'Address' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>{{'Location' | translate}}</mat-label>
+                                    <input type="text" matInput placeholder="Choose Location" formControlName="location"
+                                        class="custom-input" lisFocusDirective [inputRef]="true"
+                                        [errorStateMatcher]="matcher" (mouseup)="$event.preventDefault()"
+                                        [matAutocomplete]="location" name="location">
+                                    <mat-autocomplete autoActiveFirstOption #location="matAutocomplete"
+                                        (optionsScroll)="onScrollControl('location')" [displayWith]="displaylocationFn"
+                                        appLabSelectOptionScroll>
+                                        <ng-container *ngIf="filteredLocation$ | async as filteredLocation">
+                                            <mat-option *ngFor="let location of filteredLocation " [value]="location">
+                                                {{ location.name}}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="worklist-item" riFxLayout="row" riFxLayoutGap="10px" formGroupName="billItemFormGroup">
+                    <div riFxLayout="column" riFxFlex>
+                        <h1 class="mat-headline">Service Items</h1>
+                        <div class="form-row" riFxLayout="row" riFxLayoutAlign="start center">
+                            <div class="form-column" riFxFlex>
+                                <mat-form-field>
+                                    <mat-label>{{'item' | translate}}</mat-label>
+                                    <input type="text" matInput placeholder="Choose Client" formControlName="material"
+                                        class="custom-input" lisFocusDirective [inputRef]="true"
+                                        [errorStateMatcher]="matcher" (mouseup)="$event.preventDefault()"
+                                        [matAutocomplete]="material" name="">
+                                    <mat-autocomplete autoActiveFirstOption #material="matAutocomplete"
+                                        (optionSelected)="onOptionSelected($event)"
+                                        (optionsScroll)="onScrollControl('material')" [displayWith]="displayMaterialFn"
+                                        appLabSelectOptionScroll>
+                                        <ng-container *ngIf="filteredMaterials$ | async as filteredMaterials">
+                                            <mat-option *ngFor="let material of filteredMaterials " [value]="material">
+                                                {{ material.name}}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="13">
+                                <mat-form-field>
+                                    <input class="custom-input" name="price" matInput formControlName="basicPrice">
+                                    <mat-label>{{'Price' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="13">
+                                <mat-form-field>
+                                    <input class="custom-input" name="qty" matInput formControlName="qty">
+                                    <mat-label>{{'Qty' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column" riFxFlex="13">
+                                <mat-form-field>
+                                    <input class="custom-input" name="value" matInput formControlName="itemValue">
+                                    <mat-label>{{'Value' | translate}}</mat-label>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-column">
+                                <button class="custom-icon-button mb-20" mat-raised-button color="primary" type="button"
+                                    lisFocusDirective [inputRef]="true" [disabled]="!isClientDisable"
+                                    (click)="addBillItems()">
+                                    <mat-icon fontSet="icon" fontIcon="icon-plus">
+                                    </mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-scrollbar class="ng-scrollbar min-table" riFxLayout="column">
+                    <!-- *ngIf="dataSource1 | isPresent ; else noItems" -->
+                    <mat-table [dataSource]="dataSource1" riFxFlex>
+
+                        <ng-container matColumnDef="id">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="5"
+                                riFxLayoutAlign="end center"> {{i + 1}} </mat-cell>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="name">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="20"> Item </mat-header-cell>
+                            <mat-cell *matCellDef="let element" riFxFlex="20"> {{element.materialName}} </mat-cell>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="basicPrice">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="20"> Basic Price </mat-header-cell>
+                            <mat-cell *matCellDef="let element" riFxFlex="20"> {{element.basicPrice}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="qty">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="10"> Quantity </mat-header-cell>
+                            <mat-cell *matCellDef="let element" riFxFlex="10"> {{element.qty}} </mat-cell>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="value">
+                            <mat-header-cell *matHeaderCellDef riFxFlex="20" riFxLayoutAlign="end center"> Item Value
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" riFxFlex="20" riFxLayoutAlign="end center">
+                                {{element.itemValue}} </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="action">
+                            <mat-header-cell *matHeaderCellDef rifxFlex riFxLayoutAlign="end center"> Action
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" rifxFlex riFxLayoutAlign="end center">
+                                <button mat-icon-button type="button" class=" small-icon-button"
+                                    (click)="deleteRow(element)">
+                                    <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                </button></mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns1; sticky: true;"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+                    </mat-table>
+
+                    <ng-container *ngIf="dataSource1.length === 0">
+                        <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                    </ng-container>
+
+                </ng-scrollbar>
+                <div class="worklist-item form-row " riFxLayout="row" riFxFlexFill>
+                    <div class="form-column" riFxFlex="25">
+                        <mat-form-field>
+                            <mat-label>HIS Receipt Date</mat-label>
+                            <input class="custom-input" matInput [matDatepicker]="picker3"
+                                formControlName="hisReceiptDate">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker3"></mat-datepicker-toggle>
+                            <mat-datepicker #picker3></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    <div class="form-column" riFxFlex="25">
+                        <mat-form-field>
+                            <input class="custom-input" name="no" matInput formControlName="hisReceiptNumber">
+                            <mat-label>{{'HIS Receipt No.' | translate}}</mat-label>
+                        </mat-form-field>
+                    </div>
+                    <div class="form-column mt-10" riFxFlex="25" riFxLayoutAlign="end start">
+                        <div class="mat-headline">Paid Value (Rs)</div>
+                    </div>
+                    <div class="form-column" riFxFlex="20" riFxLayoutAlign="end center">
+                        <mat-form-field appearance="outline">
+                            <mat-label></mat-label>
+                            <input class="custom-input" name="paid" matInput formControlName="paidValue" required
+                                lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher">
+                        </mat-form-field>
+                    </div>
+                    <!-- <div class="form-column" riFxFlex="25" riFxLayoutAlign="center start"> -->
+                    <!-- <span class="mat-body-2 dark-grey-20D pr-20">{{'Total Amount' | translate}}</span>
+                        <span class="special-value">
+                            {{totalItemValue | currency : 'INR'}}
+                        </span> -->
+                    <!-- <mat-form-field>
+                            <input class="custom-input" name="total" matInput formControlName="billValue">
+                            <mat-label>{{'Total' | translate}}</mat-label>
+                            <span matSuffix class="mat-caption">Rs.</span>
+                        </mat-form-field> -->
+                    <!-- </div> -->
+                </div>
+            </ng-scrollbar>
+        </form>
+
+    </mat-card>
+</div>
+<div class="spinner-container " riFxLayout="column" *ngIf="showSpinner">
+    <lis-loading-spinner [loadingText]="'Loading...'"></lis-loading-spinner>
+</div>

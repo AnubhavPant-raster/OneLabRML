@@ -1,0 +1,48 @@
+<form [formGroup]="changeMethodologytForm" (ngSubmit)="updateMethodology()">
+
+    <div mat-dialog-title>
+        <h3 class="mat-headline">Change Methodology ({{this.sampleItemDto.testName}})</h3>
+    </div>
+    <mat-dialog-content class="dialog-content">
+        <div riFxLayout="column" riFxFlex>
+            <div class="form-column">
+                <mat-form-field>
+                    <mat-label>Choose Methodology</mat-label>
+                    <mat-select class="custom-select" name="methodology" id="methodology" cdkFocusInitial
+                        (selectionChange)="changeValues($event)" formControlName="methodology" required>
+                        <mat-option *ngFor="let testMethodology of testMethodologyList" [value]="testMethodology">
+                            {{testMethodology?.methodology?.name}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div riFxLayout="row" *ngIf="selectedValue">
+                <div class="form-column mt-10" riFxFlex="50">
+                    <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">Equipment</span>   
+                    <span class="special-value "
+                        riFxLayoutAlign="start center">{{this.selectedValue.equipment.name}}</span>
+                </div>
+
+                <div class="form-column mt-10" riFxFlex="50">
+                    <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">Scale</span>
+                    <span class="special-value "
+                        riFxLayoutAlign="start center">{{getResultType(this.selectedValue.resultType)}}</span>
+                </div>
+            </div>
+        </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialog-action">
+        <div class="full-width mt-10" riFxLayout="row" riFxLayoutAlign="end center">
+            <button class="custom-icon-button mb-20" mat-raised-button (click)="this.dialogRef.close()" type="button">
+                <mat-icon class="dark-grey-20L" fontSet="icon" fontIcon="icon-clear">
+                </mat-icon>
+            </button>
+            <button class="custom-icon-button mb-20" mat-raised-button color="primary" type="submit"
+                [class.spinner]="formOnSubmit">
+                <mat-icon fontSet="icon" fontIcon="icon-tick">
+                </mat-icon>
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>

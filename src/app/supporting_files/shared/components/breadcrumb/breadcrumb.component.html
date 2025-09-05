@@ -1,0 +1,23 @@
+<div riFxLayout="row" riFxLayoutGap="7px" riFxLayoutAlign="start center" class="mtb-5">
+  <a class="location-back" *ngIf="isBreadcrumbBackBtnRequired()" riFxLayoutAlign="start center"
+    (click)="locationBack()">
+    <span class="icon icon-chevron-left"></span>
+  </a>
+
+  <span class="mat-headline-4" riFxFlex>{{ setTitle(componentName) }}</span>
+</div>
+
+<div class="breadcrumb-container" riFxLayout="row" riFxLayoutAlign="start center">
+  <span class="breadcrumb-inactive"> {{ moduleName }} </span>
+  <ng-container *ngIf="moduleArray?.length > 0">
+    <span class="breadcrumb-inactive" *ngFor="let item of moduleArray">
+      {{ item?.subModuleName }}
+      <span class="arrow-icon icon icon-chevron-right"></span>
+      <span (click)="navigateByBreadcrumb(item?.subComponentName)" class="cursor-ptr">
+        {{ item?.subComponentName?.label | titlecase }}
+      </span>
+    </span>
+  </ng-container>
+  <span class="arrow-icon icon icon-chevron-right"></span>
+  <span class="breadcrumb-active"> {{ componentName?.toString() | titlecase }} </span>
+</div>

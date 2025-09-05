@@ -1,0 +1,34 @@
+.result-lab-container {
+  .ng-scrollbar {
+    .ng-scroll-content {
+      min-height: 100%;
+      overflow: auto;
+    }
+  }
+  .mat-mdc-table {
+    min-height: 100%;
+    .mat-mdc-header-cell {
+      min-width: 200px;
+    }
+
+    .mat-mdc-cell {
+      min-width: 200px;
+    }
+
+    // .mat-column-id {
+    //   min-width: 100px;
+    // }
+
+    .mat-mdc-footer-cell {
+      min-width: 200px;
+    }
+
+    &.test-wise-table {
+      .mat-mdc-header-row,
+      .mat-mdc-row,
+      .mat-mdc-footer-row {
+        min-width: 100%;
+      }
+    }
+  }
+}

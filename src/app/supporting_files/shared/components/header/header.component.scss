@@ -1,0 +1,40 @@
+@import "../../../../../assets/styles/scss/variables";
+
+@import "../../../../../assets/styles/scss/variables";
+
+.application-name {
+  .mat-select-value {
+    color: $white-clr !important;
+  }
+
+  .mat-select-arrow {
+    color: $white-clr !important;
+  }
+
+  .mat-form-field-underline {
+    background-color: $white-clr !important;
+  }
+
+  .mat-form-field-label {
+    color: $white-clr !important;
+  }
+}
+
+.header-font-size {
+  font-size: 20px;
+}
+
+.user-profile-view-dialog .mat-mdc-dialog-container {
+  padding: 0 !important;
+  // overflow: hidden;
+  height: auto;
+  width: 350px;
+}
+
+.apply-back-drop {
+  background-color: rgba(0, 0, 0, 0.288);
+}
+
+.img-button {
+  padding: 0px !important;
+}

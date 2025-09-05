@@ -1,0 +1,77 @@
+<mat-card class="p-20">
+  <mat-card-title class="dashboard-title">Patient Dashboard</mat-card-title>
+  <mat-divider></mat-divider>
+
+  <form [formGroup]="reportForm" (ngSubmit)="fetchReport()" class="report-form">
+    <div class="form-fields">
+      <div class="form-field uhid-display">
+        <label class="readonly-label">UHID:</label>
+        <div class="readonly-value">{{ reportForm.get('uhid')?.value }}</div>
+      </div>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>From Date</mat-label>
+        <input matInput [matDatepicker]="fromPicker" formControlName="fromDate" required>
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>To Date</mat-label>
+        <input matInput [matDatepicker]="toPicker" formControlName="toDate" required>
+        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="submit-btn">
+        Get Report
+      </button>
+    </div>
+  </form>
+
+  <mat-progress-bar mode="indeterminate" *ngIf="loading | async" class="loading-bar"></mat-progress-bar>
+
+  <div class="results-section">
+    <div class="table-container" *ngIf="reportData.length > 0">
+      <table mat-table [dataSource]="reportData" class="mat-elevation-z8 full-width-table">
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let element">{{ element.sample_collection_date | date:'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="labNo">
+          <th mat-header-cell *matHeaderCellDef>Lab Number</th>
+          <td mat-cell *matCellDef="let element">{{ element.lab_number }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <mat-header-cell *matHeaderCellDef class="text-center">Action</mat-header-cell>
+          <mat-cell *matCellDef="let element" class="text-center">
+            <button mat-icon-button type="button"
+                    (click)="printReport(element)"
+                    matTooltip="Print Report"
+                    class="action-btn">
+              <mat-icon fontSet="icon" class="icon icon-print"></mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <p *ngIf="reportData.length === 0 && !(loading | async)" class="no-data-text">
+      No data found for given criteria.
+    </p>
+  </div>
+</mat-card>
+
+
+

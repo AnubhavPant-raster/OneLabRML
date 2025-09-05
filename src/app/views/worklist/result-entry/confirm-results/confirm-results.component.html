@@ -1,0 +1,63 @@
+<form class="full-height" riFxLayout="column" autocomplete="off" cdkTrapFocus>
+    <div mat-dialog-title>
+        <h1 class="mat-headline">Confirm Results</h1>
+    </div>
+    <mat-dialog-content class="dialog-content" riFxFlex>
+        <ng-scrollbar class="ng-scrollbar">
+            <mat-table class="mat-table min-table secondary-table" [dataSource]="dataSource">
+                <ng-container matColumnDef="#">
+                    <mat-header-cell *matHeaderCellDef riFxFlex="10"> <mat-checkbox [checked]="isAllSelected()"
+                            [indeterminate]="isIndeterminate()" (change)="toggleSelectAll($event)">
+                        </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element; let i = index;" riFxFlex="10">
+                        <mat-checkbox (change)="onCheckboxChange($event, element)" 
+                            [checked]="selection.includes(element)">
+                        </mat-checkbox>
+                        {{i + 1}} </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="testname">
+                    <mat-header-cell *matHeaderCellDef> TestName </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">{{element.testName}}</span>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="resultvalue">
+                    <mat-header-cell *matHeaderCellDef>Result Value </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">{{element.result}}</span>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="referencerange">
+                    <mat-header-cell *matHeaderCellDef>Ref. Range</mat-header-cell>
+                    <mat-cell *matCellDef="let element"> <span
+                            class="overflow-ellipsis">{{element.referenceRange}}</span>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="unit">
+                    <mat-header-cell *matHeaderCellDef> Unit</mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        {{element.unit}}
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns; let materialIndex = index;"></mat-row>
+            </mat-table>
+        </ng-scrollbar>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-action">
+        <div class="full-width" riFxLayout="row" riFxLayoutAlign="end center">
+            <button class="mb-20" mat-raised-button (click)="dialogRef.close()">
+                Cancel
+            </button>
+            <button class="mb-20" mat-raised-button color="primary" (click)="updateConfirmResults()"
+                [class.spinner]="formOnSubmit">
+                Save
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>

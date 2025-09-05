@@ -1,0 +1,124 @@
+/*
+ * **************************************************************************
+ *    CONFIDENTIAL AND PROPRIETARY
+ *
+ *    The source code and other information contained herein is the confidential and the exclusive property of
+ *    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+ *    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+ *    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+ *    expressly permitted under such license agreement.
+ *
+ *    Copyright Raster Images Pvt. Ltd.
+ *
+ *    ALL RIGHTS RESERVED
+ *  **************************************************************************
+ */
+
+@import "../../../assets/styles/scss/variables";
+
+.dashboard-content {
+    .margin-t-5 {
+        margin-top: 10px !important;
+    }
+
+    // mat-card {
+    //   &.new-arrival-container { 
+    //     border-radius: 10px !important;
+    //     padding: 0 16px 16px 16px;
+    //   }
+    // }
+    .icon.icon-dashboard-info {
+        height: 13px;
+        width: 20px;
+        color: var(--theme-primary-color-500);
+    }
+
+    .sale-expansion-icon {
+        padding-top: 4px;
+        padding-left: 4px;
+    }
+
+    .sale-tab-min-height {
+        min-height: 520px !important;
+    }
+
+    .purchase-tab-min-height {
+        min-height: 520px !important;
+    }
+
+    .small-icon-button {
+        color: $dark-grey-clr-20-lighter;
+    }
+
+    .db-summary-container {
+        mat-card {
+            padding: 0;
+        }
+
+        .db-summary-content {
+            padding: 8px 15px;
+
+            .mat-display-1 {
+                margin: 0;
+                color: rgba($white-clr, 0.8);
+                font-size: 26px;
+            }
+
+            .mat-subheading-1 {
+                margin: 0;
+                color: rgba($white-clr, 0.8);
+            }
+
+            .mat-body-2 {
+                color: rgba($white-clr, 0.6);
+            }
+
+            .icon {
+                font-size: 34px;
+                color: rgba($white-clr, 0.4);
+            }
+        }
+    }
+
+    .ng-scrollbar {
+        .ng-scroll-content {
+            min-height: 100%;
+        }
+    }
+
+
+    .card-border-radius:hover {
+        opacity: 0.9;
+        cursor: pointer;
+        transform: scale(1.05);
+    }
+
+    .simple-transtion {
+        animation: 3s linear 0s 1 alternate animate;
+    }
+
+    @keyframes animate {
+        from {
+            font-size: 50px;
+            font-weight: bold;
+            // transform: translateX(0%);
+        }
+
+        to {
+            font-size: 14px;
+            // transform: translateX(-100%);
+        }
+    }
+
+    .dashboard-tab-label {
+        padding: 0;
+        font-size: 12px;
+        text-transform: capitalize;
+    }
+
+    .mat-tab-label {
+        height: 32px !important;
+        padding: 18px 24px;
+    }
+
+}

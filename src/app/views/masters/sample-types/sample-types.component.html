@@ -1,0 +1,142 @@
+<div riFxLayout="column" riFxFlexFill cdkTrapFocus>
+    <div class="pms-special-container">
+        <mat-card>
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu"></div>
+            <mat-card-header class="ptb-10">
+                <h1 class="mat-headline">{{(sampleTypes && sampleTypes.id ? 'update' : 'create') }} {{'sampletype' }}
+                </h1>
+            </mat-card-header>
+            <mat-card-content>
+                <form class="form-row" [formGroup]="sampleTypeForm" #sampleTypeNgForm="ngForm" (ngSubmit)="onSubmit()"
+                    cdkTrapFocus cdkTrapFocusAutoCapture>
+                    <div riFxLayout="row" riFxLayoutGap="20px" riFxFlex="100">
+                        <div class="form-column" riFxFlex="40">
+                            <mat-form-field>
+                                <mat-label>Name</mat-label>
+                                <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                    [errorStateMatcher]="matcher" cdkFocusInitial>
+                                <mat-error *ngIf="name.hasError('required')">Sampletype Name
+                                    Required</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column" riFxFlex="30">
+                            <mat-form-field>
+                                <mat-label>code</mat-label>
+                                <input class="custom-input" matInput formControlName="code" lisFocusDirective
+                                    [errorStateMatcher]="matcher">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column mb-10" riFxFlex riFxLayoutAlign="start center" riFxLayoutGap="20px">
+                            <button type="button" *ngIf="sampleTypes?.id" mat-raised-button
+                                (click)="clearForms()">CANCEL</button>
+                            <button type="submit" mat-raised-button class="primary-btn" [class.spinner]="formOnSubmit"
+                                [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{sampleTypes &&
+                                sampleTypes.id?'Update' : 'Add'}}</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div riFxLayout="column" riFxFlex class="pms-content-container">
+        <mat-card riFxLayout="column" riFxFlex>
+            <div class="table-filter">
+                <div riFxLayout="row" riFxLayoutGap="15px">
+                    <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                    </div>
+                </div>
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="30">
+                        <mat-label>Search</mat-label>
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                            [placeholder]="'Name'" #inputRef>
+                    </mat-form-field>
+                    <!-- <mat-paginator [length]="100" [pageSize]="10" [pageSizeOptions]="[5, 10, 25, 100]" #paginator>
+                    </mat-paginator> -->
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar mode="indeterminate" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar #scrollRef class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as sampletypes">
+                        <mat-table [dataSource]="sampletypes" class="mat-table secondary-table">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{pageable.number * pageable.size + i+1}}
+                                    <!-- {{element.id}} -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="name">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Name
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+                            </ng-container>
+
+                            <!-- Active Column -->
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.active' [disabled]="!!sampleTypes.id"
+                                        [hideIcon]="true"
+                                        (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                    <button mat-icon-button type="button" class=" small-icon-button"
+                                        (click)="edit(element)" [disabled]="!!sampleTypes.id">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                    <!-- <button mat-icon-button type="button" class="small-icon-button"
+                                        (click)="delete(element)" [disabled]="!!sampleTypes.id">
+                                        <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                    </button> -->
+                                </mat-cell>
+                            </ng-container>
+
+
+                            <!-- <ng-container matColumnDef="edit">
+                                <th mat-header-cell *matHeaderCellDef> </th>
+                                <td mat-cell *matCellDef="let element" style="border-bottom: none">
+                                    <button mat-icon-button color="primary"
+                                        aria-label="Example icon button with a home icon">
+                                        <mat-icon>border_color</mat-icon>
+                                    </button>
+                                    <button mat-icon-button color="primary"
+                                        aria-label="Example icon button with a home icon">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </td>
+                            </ng-container> -->
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="sampleTypes"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || sampleTypes.id === row.id}">
+                            </mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="sampletypes.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+
+                </ng-scrollbar>
+
+                <!-- <div riFxFlex="row" *ngIf="dataSource.data.length <= 0" riFxFlexAlign="center center ">
+                    <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
+                        <h2>No SampleTypes Available</h2>
+                    </div>
+                </div> -->
+            </div>
+        </mat-card>
+    </div>
+
+</div>

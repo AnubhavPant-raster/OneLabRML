@@ -1,0 +1,111 @@
+<form #addCompanyForm="ngForm" class="dialog-container" [formGroup]="billSequenceForm" autocomplete="off"
+    (ngSubmit)="submitCompanyDetails()" class="add-company" cdkTrapFocus cdkTrapFocusAutoCapture>
+    <div mat-dialog-title>
+        <div riFxLayout="row" riFxLayoutAlign.gt-lg="space-between center">
+            <div riFxFlex riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="start center">
+                <!-- <span class="icon icon-chevron-left"></span> -->
+                <h2 class="mat-headline">{{(billSequence && billSequence.id ? 'Update' : 'Add') }} Bill Sequence </h2>
+            </div>
+            <mat-slide-toggle name="activateOrDeactivateBillSequence" formControlName="active">{{'Active'| translate}}
+            </mat-slide-toggle>
+        </div>
+    </div>
+    <mat-dialog-content class="dialog-content">
+        <div riFxLayout="row wrap">
+            <div riFxFlex="33.33" class="form-column">
+                <mat-form-field>
+                    <mat-label>Choose Bill Type</mat-label>
+                    <mat-select class="custom-select" name="billTypePrefix" id="billTypePrefix" lisFocusDirective
+                        [errorStateMatcher]="matcher" [disabled]="true" cdkFocusInitial formControlName="billTypePrefix"
+                        placeholder="{{'ChooseBillType' | translate}}" required>
+                        <mat-option *ngFor="let billTypePrefix of billTypePrefixValues" [value]="billTypePrefix">
+                            {{billTypePrefix}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="billTypePrefix.hasError('required')"> {{'billTypePrefix' | translate}}
+                        {{'forRequired' | translate}} </mat-error>
+                </mat-form-field>
+            </div>
+            <div riFxFlex class="form-column">
+                <mat-form-field>
+                    <mat-label>Bill Prefix</mat-label>
+                    <input matInput class="custom-input" formControlName="billPrefix" trim="blur" name="billPrefix"
+                        type="text">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="33.33" class="form-column" riFxLayoutAlign="start center">
+                <span class="mat-body-2 input-custom-suffix" matSuffix>
+                    <mat-checkbox formControlName="locationBasedPrefix"
+                        (change)="locationBasedPrefixChange($event.checked)"></mat-checkbox>
+                    <span class="mat-caption">
+                        {{'Location Prefix Is Needed' | translate}}
+                    </span>
+                </span>
+            </div>
+            <div [riFxShow]="locationBasedPrefix.value" riFxFlex="66.5">
+                <div riFxFlex class="form-column">
+                    <mat-form-field>
+                        <mat-label>Department</mat-label>
+                        <input type="text" matInput placeholder="Choose the Department" formControlName="locationId"
+                            [errorStateMatcher]="matcher" class="custom-input" [required]="locationBasedPrefix.value"
+                            lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher" [matAutocomplete]="auto"
+                            name="departmentName">
+                        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
+                            [displayWith]="displayDeparmentFn" appLabSelectOptionScroll (optionsScroll)="onScroll()">
+                            <ng-container *ngIf="filteredDepartment$ | async as filteredDepartments">
+                                <mat-option *ngFor="let department of filteredDepartments " [value]="department">
+                                    {{ department.name}}
+                                </mat-option>
+                            </ng-container>
+                        </mat-autocomplete>
+                    </mat-form-field>
+                </div>
+
+                <div riFxFlex class="form-column">
+                    <mat-form-field>
+                        <mat-label>Location Bill Prefix</mat-label>
+                        <input matInput class="custom-input" formControlName="locationPrefix" trim="blur"
+                            [required]="locationBasedPrefix.value" name="locationPrefix" type="text">
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div riFxFlex="33.33" class="form-column">
+                <mat-form-field>
+                    <mat-label>Year Prefix</mat-label>
+                    <input matInput class="custom-input" formControlName="yearPrefix" trim="blur" name="yearPrefix"
+                        type="text">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="33.33" class="form-column">
+                <mat-form-field>
+                    <mat-label>Width of Sequence</mat-label>
+                    <input matInput class="custom-input" formControlName="width" trim="blur" name="width" type="text"
+                        [errorStateMatcher]="matcher" required>
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="33.33" class="form-column">
+                <mat-form-field>
+                    <mat-label>Current Value</mat-label>
+                    <input matInput class="custom-input" formControlName="currentValue" trim="blur" name="currentValue"
+                        [errorStateMatcher]="matcher" required type="text">
+                </mat-form-field>
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-action">
+        <div riFxLayout="row" riFxFlexFill riFxLayoutAlign="end center">
+            <div riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                <button mat-raised-button mat-dialog-close class="secondary-btn" type="button"
+                    (click)="dialogRef.close(true)">CANCEL</button>
+                <button mat-raised-button type="submit" class="primary-btn"
+                    [class.spinner]="formOnSubmit">SUBMIT</button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+
+</form>

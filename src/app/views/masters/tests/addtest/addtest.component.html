@@ -1,0 +1,476 @@
+<div riFxLayout="column" riFxFlexFill>
+    <div class="pms-special-container">
+        <mat-card>
+            <form class="service-items-header" [formGroup]="testForm" #addTestForm="ngForm" (ngSubmit)="onSubmit()"
+                cdkTrapFocus cdkTrapFocusAutoCapture>
+
+                <div riFxLayout="column">
+                    <div riFxLayout="row" riFxFlexFill riFxLayoutAlign="start center" riFxLayoutGap="25px">
+                        <div riFxFlex riFxLayout="row" riFxLayoutGap="5px">
+                            <!-- <a *ngIf="(router.url == '/preferences/tests/add-test')" (click)="goBack()"
+                                class="location-back pr-10 "><span class="icon icon-chevron-left"></span></a> -->
+                            <h2 class="mat-headline">{{(test && test.id ? 'update' : 'create') }} TEST </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row " riFxLayout="row wrap" riFxLayoutAlign="start center">
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Name</mat-label>
+                            <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                [inputRef]="true" lisHostListener [errorStateMatcher]="matcher" cdkFocusInitial>
+                            <mat-error *ngIf="testName.hasError('required')">Test Name
+                                Required</mat-error>
+                        </mat-form-field>
+
+                    </div>
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Print Text</mat-label>
+                            <input class="custom-input" matInput formControlName="printText" required lisFocusDirective
+                                [inputRef]="true" [errorStateMatcher]="matcher" cdkFocusInitial>
+                            <mat-error *ngIf="printText.hasError('required')">PrintText
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Department</mat-label>
+                            <input type="text" matInput placeholder="Choose the Department" formControlName="department"
+                                class="custom-input" required lisFocusDirective [inputRef]="true"
+                                [errorStateMatcher]="matcher" cdkFocusInitial (mouseup)="$event.preventDefault()"
+                                [matAutocomplete]="auto" required name="departmentName">
+                            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
+                                [displayWith]="displayDepartmentFn" appLabSelectOptionScroll
+                                (optionsScroll)="onScroll('department')">
+                                <ng-container *ngIf="filteredDepartments$ | async as filteredDepartments">
+                                    <mat-option *ngFor="let department of filteredDepartments " [value]="department">
+                                        {{ department.name}}
+                                    </mat-option>
+                                </ng-container>
+                            </mat-autocomplete>
+                            <mat-error *ngIf="departmentName.hasError('required')">Department
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Test Code</mat-label>
+                            <input class="custom-input" matInput formControlName="code" required lisFocusDirective
+                                [inputRef]="true" [errorStateMatcher]="matcher">
+                            <mat-error *ngIf="code.hasError('required')">Code
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Sample Type</mat-label>
+                            <input type="text" matInput placeholder="Choose the Sampletype" formControlName="sampleType"
+                                class="custom-input" required lisFocusDirective [inputRef]="true"
+                                [errorStateMatcher]="matcher" (mouseup)="$event.preventDefault()"
+                                [matAutocomplete]="sampletypeAuto" required name="sampletype">
+                            <mat-autocomplete autoActiveFirstOption #sampletypeAuto="matAutocomplete"
+                                [displayWith]="displaySampleTypeFn"
+                                (optionSelected)="sampleTypeSelectedEvent($event.option.value)" appLabSelectOptionScroll
+                                (optionsScroll)="onScroll('sampleType')">
+                                <ng-container *ngIf="filteredSampleTypes$ | async as filteredSampleTypes">
+                                    <mat-option *ngFor="let sampletype of filteredSampleTypes" [value]="sampletype">
+                                        <span>{{sampletype?.name}} </span>
+                                    </mat-option>
+                                </ng-container>
+                            </mat-autocomplete>
+                            <mat-error *ngIf="sampleType.hasError('required')">SampleType
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Container Type</mat-label>
+                            <input type="text" matInput placeholder="Choose the containetype"
+                                formControlName="containerType" required [inputRef]="true" lisFocusDirective
+                                class="custom-input" [errorStateMatcher]="matcher" [matAutocomplete]="containertypeAuto"
+                                required name="containertype">
+                            <mat-autocomplete autoActiveFirstOption #containertypeAuto="matAutocomplete"
+                                [displayWith]="displayContainerFn"
+                                (optionSelected)="containerTypeSelectedEvent($event.option.value)"
+                                appLabSelectOptionScroll (optionsScroll)="onScroll('containerType')">
+                                <ng-container *ngIf="filteredContainerTypes$ | async as filteredContainerTypes">
+                                    <mat-option *ngFor="let containertype of filteredContainerTypes"
+                                        [value]="containertype">
+                                        <span>{{containertype?.name}} </span>
+                                    </mat-option>
+                                </ng-container>
+                            </mat-autocomplete>
+                            <mat-error *ngIf="containerType.hasError('required')">Container Type
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div riFxFlex="14" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Sample Quantity</mat-label>
+                            <input class="custom-input" matInput formControlName="qty" required lisFocusDirective
+                                [inputRef]="true" [errorStateMatcher]="matcher">
+                            <mat-error *ngIf="sampleQuantity.hasError('required')">Test Name
+                                Required</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div riFxFlex="6" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Unit</mat-label>
+                            <mat-select formControlName="unit" required [inputRef]="true" lisFocusDirective
+                                class="custom-input" [errorStateMatcher]="matcher">
+                                <mat-option *ngFor="let capacity of capacityList" [value]="capacity">
+                                    {{capacity}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div riFxFlex="20" class="form-column" riFxLayout="row">
+
+                        <mat-form-field floatLabel="always" riFxFlex="33.3">
+                            <mat-label>Estimated time</mat-label>
+                            <input matInput class="custom-input text-align" type="number" formControlName="days"
+                                class="custom-input" [min]="0" [inputRef]="true" lisFocusDirective
+                                [errorStateMatcher]="matcher" name="days">
+                            <span matSuffix>Days</span>
+                        </mat-form-field>
+                        <mat-form-field riFxFlex="33.3">
+                            <mat-label></mat-label>
+                            <input matInput class="custom-input text-align" name="hours" id="hours" class="custom-input"
+                                formControlName="hours" [inputRef]="true" lisFocusDirective
+                                [errorStateMatcher]="matcher" type="number">
+                            <span matSuffix>Hrs</span>
+                        </mat-form-field>
+                        <mat-form-field riFxFlex="33.3">
+                            <mat-label></mat-label>
+                            <input matInput class="custom-input text-align" formControlName="minutes" name="minutes"
+                                class="custom-input" [inputRef]="true" lisFocusDirective [errorStateMatcher]="matcher"
+                                type="number">
+                            <span matSuffix>Min</span>
+
+                        </mat-form-field>
+
+                    </div>
+
+                    <div riFxFlex="14" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Sample Temperature</mat-label>
+                            <input class="custom-input" matInput formControlName="temperature" lisFocusDirective
+                                [inputRef]="true" [errorStateMatcher]="matcher">
+                        </mat-form-field>
+                    </div>
+                    <div riFxFlex="6" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Unit</mat-label>
+                            <mat-select formControlName="tempUnit" [inputRef]="true" lisFocusDirective
+                                class="custom-input" [errorStateMatcher]="matcher">
+                                <mat-option *ngFor="let capacity of capacityList" [value]="capacity">
+                                    {{capacity}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column">
+                        <mat-form-field>
+                            <mat-label>Print Order</mat-label>
+                            <input class="custom-input" matInput formControlName="displayOrder" [inputRef]="true"
+                                lisFocusDirective [errorStateMatcher]="matcher">
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxFlex="13" riFxLayoutAlign="start end">
+                        <mat-checkbox name="isMultipleCheck" formControlName="outsourced">Outsourced
+
+                        </mat-checkbox>
+                    </div>
+
+                    <div riFxFlex="13" riFxLayoutAlign="start end">
+                        <mat-checkbox name="isMultipleCheck" formControlName="restrictResult">Restrict
+                            Result
+                        </mat-checkbox>
+                    </div>
+
+                    <div riFxFlex="14" riFxLayoutAlign="start end">
+                        <mat-checkbox name="isMultipleCheck" formControlName="calculatedResult">Calculated
+                            Result
+                        </mat-checkbox>
+                    </div>
+
+                    <div riFxFlex="20" class="form-column" riFxLayout="row" riFxLayoutAlign="center end"
+                        riFxLayoutGap="10px">
+
+                        <mat-form-field>
+                            <mat-label>Formula</mat-label>
+                            <input matInput type="text" class="custom-input" formControlName="formula">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-column " riFxFlex>
+                        <mat-form-field>
+                            <mat-label>Description</mat-label>
+                            <textarea matInput cdkTextareaAutosize #autosize="cdkTextareaAutosize"
+                                cdkAutosizeMinRows="1" [inputRef]="true" lisFocusDirective [errorStateMatcher]="matcher"
+                                class="custom-input" formControlName="remarks" cdkAutosizeMaxRows="5"></textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div riFxLayoutAlign="end center" class="mb-10 form-column" riFxLayoutGap="20px">
+                        <button type="button" *ngIf="test?.id" mat-raised-button (click)="goBack()">CANCEL</button>
+                        <button type="submit" mat-raised-button class="primary-btn" [class.spinner]="formOnSubmit"
+                            [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{test &&
+                            test.id?'Update' : 'Add'}}</button>
+                    </div>
+
+                </div>
+
+
+            </form>
+        </mat-card>
+    </div>
+
+    <div riFxLayout="column" riFxFlex class="pms-content-container" [ngClass]="test.id ? null : 'div-disabled'">
+
+        <div riFxLayout="row" riFxLayoutGap="15px" class="full-height">
+            <mat-card riFxLayout="column" riFxFlex="50" class="full-height mc-curved">
+
+                <div riFxLayout="row">
+                    <div riFxFlex="60" riFxLayoutAlign="start center">
+                        <h2 class="mat-headline pl-10 ">Methodologies</h2>
+                    </div>
+                    <div riFxFlex riFxLayoutAlign="end center">
+                        <!-- <a class="primary-clr subheading-2" (click)="addMethodologiesDialog()"><u>Add</u></a> -->
+                        <div class="form-column">
+                            <button class="custom-icon-button mb-10" mat-raised-button color="primary" type="button"
+                                (click)="updatePriority()" matTooltip="Update Priority">
+                                <mat-icon fontSet="icon" fontIcon="icon-tick-circle">
+                                </mat-icon>
+                            </button>
+                        </div>
+                        <div class="form-column">
+                            <button class="custom-icon-button mb-10" mat-raised-button color="primary" type="button"
+                                matTooltip="Add Test Methodology" lisFocusDirective [inputRef]="true"
+                                (click)="addMethodologiesDialog()">
+                                <mat-icon fontSet="icon" fontIcon="icon-plus">
+                                </mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <ng-scrollbar class="ng-scrollbar test-methodology-table min-table " visibility="hover" riFxFlex>
+                    <mat-progress-bar mode="indeterminate" *ngIf="methodologyLoading"></mat-progress-bar>
+                    <mat-table [dataSource]="labTestMethodologyList" class="mat-table pms-table" cdkDropList #table
+                        [cdkDropListData]="dataSource" (cdkDropListDropped)="dropTable($event)"
+                        [cdkDropListAutoScrollStep]="4">
+
+                        <ng-container matColumnDef="equipment">
+                            <mat-header-cell *matHeaderCellDef> <span class="overflow-ellipsis" hisIsEllipsisActive>
+                                    Equipment / Methodology </span></mat-header-cell>
+                            <mat-cell *matCellDef="let element">
+                                <div riFxLayout="column" riFxLayoutGap="10px">
+                                    <div>
+                                        {{element.equipment?.name}}
+                                    </div>
+                                    <div class="dark-grey-20L overflow-ellipsis" hisIsEllipsisActive>
+                                        <span>{{element.methodology?.name}}</span>
+                                    </div>
+                                </div>
+                            </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="scale">
+                            <mat-header-cell *matHeaderCellDef> Scale / Restrict To </mat-header-cell>
+                            <mat-cell *matCellDef="let element">
+                                <div riFxLayout="column" riFxLayoutGap="10px">
+                                    <div>
+                                        {{resultType(element.resultType) }}
+                                    </div>
+                                    <div class="dark-grey-20L ">
+                                        {{restrictTo( element.restrictTo)}}
+                                    </div>
+                                </div>
+                            </mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="active">
+                            <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center"></mat-header-cell>
+                            <mat-cell *matCellDef="let element" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                                <button mat-icon-button type="button" class=" small-icon-button"
+                                    (click)="updateMethodologiesDialog(element)">
+                                    <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                </button>
+                            </mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns1 ;sticky:true "></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: displayedColumns1;let rackIndex=index;"
+                            cdkDragBoundary=".pms-table" cdkDrag [cdkDragData]="row"
+                            [class.active-record]="selectedRackIndex === rackIndex"
+                            (click)="onMethodologyRowClick(row,rackIndex)"></mat-row>
+                    </mat-table>
+                    <ng-container *ngIf="labTestMethodologyList.length === 0">
+                        <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                    </ng-container>
+
+                </ng-scrollbar>
+            </mat-card>
+            <!-- <mat-divider [vertical]="true"></mat-divider> -->
+            <mat-card riFxLayout="column" class="full-height mc-curved" riFxFlex>
+
+                <div riFxLayout="row">
+                    <div riFxFlex="60" riFxLayoutAlign="start center">
+                        <h2 class="mat-headline  ">Reference Ranges</h2>
+                    </div>
+
+                    <div riFxFlex riFxLayoutAlign="end center">
+                        <button class="custom-icon-button mb-10" mat-raised-button color="primary" type="button"
+                            lisFocusDirective [inputRef]="true" (click)="addReferenceranges()">
+                            <mat-icon fontSet="icon" fontIcon="icon-plus">
+                            </mat-icon>
+                        </button>
+                    </div>
+                </div>
+                <div *ngIf="!this.selectedLabTestMethodology.staticReference"
+                    class="test-methodology-table reference-table full-height" riFxFlex>
+
+                    <ng-scrollbar class="ng-scrollbar min-table " visibility="hover">
+                        <mat-progress-bar mode="indeterminate" *ngIf="referenceRangeLoading"></mat-progress-bar>
+
+                        <mat-table [dataSource]="labTestReferenceRangeList" class="mat-table">
+
+                            <!-- Gender/Age Column -->
+                            <ng-container matColumnDef="gender">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center" riFxFlex="20">
+                                    Gender/Age
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutAlign="start center" riFxFlex="20">
+                                    <ng-container *ngIf="element.restrictTo === 0; else genderOrAge">
+                                        For All
+                                    </ng-container>
+
+                                    <ng-template #genderOrAge>
+                                        <ng-container *ngIf="element.restrictTo === 1">
+
+                                            <span class="status-flag gender-flag" riFxFlex>{{
+                                                getGender(element.gender)
+                                                }}</span>
+
+                                        </ng-container>
+
+                                        <ng-container *ngIf="element.restrictTo === 2">
+                                            <div hisIsEllipsisActive class="overflow-ellipsis dark-grey-20D">
+                                                {{element.ageFrom}} &ensp;{{ageSelector(element.fromAgeType)}} &ensp;
+                                                &#9588; &ensp;{{element.ageTo}} &ensp;{{ageSelector(element.toAgeType)}}
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container *ngIf="element.restrictTo === 3">
+                                            <div riFxLayout="column" riFxLayoutGap="10px" class="overflow-ellipsis">
+                                                <span class="status-flag gender-flag">
+                                                    {{ getGender(element.gender) }}
+                                                </span>
+                                                <span class="overflow-ellipsis dark-grey-20D age-info"
+                                                    hisIsEllipsisActive>
+                                                    {{element.ageFrom}} &ensp;{{ageSelector(element.fromAgeType)}}
+                                                    &ensp; &#9588; &ensp;{{element.ageTo}}
+                                                    &ensp;{{ageSelector(element.toAgeType)}}
+                                                </span>
+                                            </div>
+                                        </ng-container>
+                                    </ng-template>
+                                </mat-cell>
+                            </ng-container>
+
+                            <!-- Reference Range Column -->
+                            <ng-container matColumnDef="referenceRange">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="start center" riFxFlex>
+                                    Reference Range
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutAlign="start center" riFxFlex>
+                                    <div riFxLayout="column" riFxLayoutGap="5px" riFxFlex>
+                                        <div riFxLayout="row" riFxLayoutGap="10px">
+                                            <span class="status-flag normal-flag overflow-ellipsis" riFxFlex="50"
+                                                hisIsEllipsisActive>
+                                                {{ 'Normal Min -' + element.normalMinimumValue }}
+                                            </span>
+                                            <span class="status-flag normal-flag overflow-ellipsis" riFxFlex="50"
+                                                hisIsEllipsisActive>
+                                                {{ 'Normal Max - ' + element.normalMaximumValue }}
+                                            </span>
+                                        </div>
+                                        <div riFxLayout="row" riFxLayoutGap="10px">
+                                            <span class="status-flag critical-flag overflow-ellipsis" riFxFlex="50"
+                                                hisIsEllipsisActive>
+                                                {{ 'Critical Min - ' + element.criticalMinimumValue }}
+                                            </span>
+                                            <span class="status-flag critical-flag overflow-ellipsis" riFxFlex="50"
+                                                hisIsEllipsisActive>
+                                                {{ 'Critical Max - ' + element.criticalMaximumValue }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </mat-cell>
+                            </ng-container>
+
+                            <!-- Actions Column -->
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center"
+                                    riFxFlex="10"></mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutAlign="end center" riFxFlex="10"
+                                    riFxLayoutGap="5px">
+                                    <button mat-icon-button type="button" class="small-icon-button"
+                                        (click)="updateReferenceRangeDialog(element)">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                </mat-cell>
+                            </ng-container>
+
+                            <mat-header-row *matHeaderRowDef="displayedColumns2; sticky: true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns2;"></mat-row>
+                        </mat-table>
+
+                        <ng-container *ngIf="labTestReferenceRangeList.data.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </ng-scrollbar>
+                </div>
+
+
+                <div *ngIf="this.selectedLabTestMethodology.staticReference" class="pms-table-1" riFxLayout="column"
+                    riFxFlex>
+                    <div class="pms-table-header mt-10">
+                        <div class="pms-header-row" riFxLayout="row">
+                            <div class="pms-header-column table-head" riFxLayout="row" riFxLayoutAlign="start center"
+                                riFxFlex="30">
+                                <span>Gender / Age</span>
+                            </div>
+                            <div class="pms-header-column table-head" riFxLayout="row" riFxLayoutAlign="start center"
+                                riFxFlex="50">
+                                <span>Static Reference Range</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pms-table-body" riFxLayout="column" riFxFlex>
+                        <div class="table-body-content ">
+                            <div tabindex="0" class="pms-table-row " riFxLayout="row">
+                                <div class="pms-table-column " riFxLayoutAlign="start center" riFxFlex="30">
+                                    <span class="status-flag gender-flag">{{ restrictTo(
+                                        selectedLabTestMethodology.restrictTo)}}</span>
+                                </div>
+                                <div class="pms-table-column " riFxLayoutAlign="start center" riFxFlex="50">
+                                    {{selectedLabTestMethodology.referenceDescription | uppercase}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </mat-card>
+        </div>
+    </div>
+</div>

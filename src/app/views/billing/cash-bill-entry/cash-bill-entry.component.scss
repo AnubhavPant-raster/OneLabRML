@@ -1,0 +1,23 @@
+.worklist-container {
+  .worklist-header {
+    display: block;
+
+    .worklist-info {
+      padding: 5px 0px;
+    }
+  }
+
+  .min-table {
+    min-height: 250px;
+  }
+
+  .worklist-item {
+    padding: 10px 0px 0px 0px;
+  }
+
+  .mat-mdc-table {
+    .mat-column-symbol {
+      justify-content: end;
+    }
+  }
+}

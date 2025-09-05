@@ -1,0 +1,161 @@
+<form #addReferenceRangeForm="ngForm" [formGroup]="referenceRangesForm" autocomplete="off" (ngSubmit)="onSubmit()"
+    cdkTrapFocus cdkTrapFocusAutoCapture class="add-doctors">
+
+    <div mat-dialog-title>
+        <div riFxLayout="row">
+            <div riFxFlex riFxLayout="row" riFxLayoutAlign="start center">
+                <h1 class="mat-headline">{{(labTestReferenceRange && labTestReferenceRange.id ? 'update' : 'add') }}
+                    Reference Range</h1>
+            </div>
+        </div>
+    </div>
+    <mat-dialog-content>
+
+        <div riFxLayout="column">
+            <div riFxLayout="row">
+                <mat-form-field>
+                    <mat-label>Restrict To</mat-label>
+                    <mat-select class="custom-select" formControlName="restrictTo">
+                        <mat-option *ngFor="let restrictTo of restrictToTypesList"
+                            [value]="restrictTo.key">{{restrictTo.value}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div riFxLayout="row" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex>
+                    <mat-form-field>
+                        <mat-label>Gender</mat-label>
+                        <mat-select class="custom-select" formControlName="gender" lisFocusDirective 
+                            [errorStateMatcher]="matcher" [inputRef]="true">
+                            <mat-option *ngFor="let gender of genderList" [value]="gender.key">{{gender.value}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div riFxLayout="row" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex>
+                    <mat-form-field>
+                        <mat-label>Result Mask</mat-label>
+                        <input matInput type="text" class="custom-input" formControlName="resultMask">
+                        <mat-hint>#.0 (Default Value)</mat-hint>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div riFxLayout="row" riFxLayoutGap="10" riFxFlex="100" riFxLayoutAlign="start center" class="mt-10">
+                <div riFxFlex="25">
+                    <mat-form-field>
+                        <mat-label>From Age</mat-label>
+                        <input class="custom-input" matInput type="number" formControlName="ageFrom" lisFocusDirective
+                            required cdkFocusInitial [errorStateMatcher]="matcher" [inputRef]="true">
+                    </mat-form-field>
+                </div>
+                <div riFxFlex="20">
+                    <mat-form-field>
+                        <mat-label>Type</mat-label>
+                        <mat-select formControlName="fromAgeType" lisFocusDirective [errorStateMatcher]="matcher"
+                            required [inputRef]="true">
+                            <mat-option *ngFor="let ageType of ageTypesList"
+                                [value]="ageType.key">{{ageType.value}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div riFxFlex="25">
+                    <mat-form-field>
+                        <mat-label>To Age</mat-label>
+                        <input class="custom-input" matInput formControlName="ageTo" type="number" lisFocusDirective
+                            required [errorStateMatcher]="matcher" [inputRef]="true">
+                        <mat-error *ngIf="this.ageTo.hasError('invalidValue')">To age is
+                            invalid!</mat-error>
+                    </mat-form-field>
+                </div>
+                <div riFxFlex="20">
+                    <mat-form-field>
+                        <mat-label>Type</mat-label>
+                        <mat-select formControlName="toAgeType" lisFocusDirective [errorStateMatcher]="matcher" required
+                            [inputRef]="true">
+                            <mat-option *ngFor="let ageType of ageTypesList"
+                                [value]="ageType.key">{{ageType.value}}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="this.toAgeType.hasError('invalidValue')">To age type is
+                            invalid!</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex="20">
+                    <p class="mat-body-2 dark-grey-20L">Normal Range</p>
+                </div>
+                <div riFxFlex="35">
+                    <mat-form-field appearance="outline">
+                        <!-- <mat-label>From</mat-label> -->
+                        <input class="custom-input" matInput type="number" formControlName="normalMinimumValue" required
+                            lisFocusDirective [errorStateMatcher]="matcher" [inputRef]="true">
+                        <mat-error *ngIf="this.normalMin.hasError('invalidValue')">Normal Min Value is
+                            invalid!</mat-error>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <!-- <p class="mat-body-2 dark-grey-20L"></p> -->
+                </div>
+                <div riFxFlex="35">
+                    <mat-form-field appearance="outline">
+                        <!-- <mat-label>To</mat-label> -->
+                        <input class="custom-input" matInput type="number" formControlName="normalMaximumValue" required
+                            lisFocusDirective [errorStateMatcher]="matcher" [inputRef]="true">
+                        <mat-error *ngIf="this.normalMax.hasError('invalidValue')">Normal Max Value is
+                            invalid!</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+
+            <div riFxLayout="row" riFxLayoutAlign="start center" riFxLayoutGap="10" riFxFlex="100">
+                <div riFxFlex="20">
+                    <p class="mat-body-2 dark-grey-20L">Critical Range</p>
+                </div>
+                <div riFxFlex="35">
+                    <mat-form-field appearance="outline">
+                        <!-- <mat-label></mat-label> -->
+                        <input class="custom-input " matInput type="number" matInput
+                            formControlName="criticalMinimumValue" required lisFocusDirective
+                            [errorStateMatcher]="matcher" [inputRef]="true">
+                        <mat-error *ngIf="this.criticalMin.hasError('invalidValue')">Critical Min Value is
+                            invalid!</mat-error>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <!-- <p class="mat-body-2 dark-grey-20L">To</p> -->
+                </div>
+                <div riFxFlex="35">
+                    <mat-form-field appearance="outline">
+                        <!-- <mat-label></mat-label> -->
+                        <input class="custom-input " matInput type="number" formControlName="criticalMaximumValue"
+                            required lisFocusDirective [errorStateMatcher]="matcher" [inputRef]="true">
+                        <mat-error *ngIf="this.criticalMax.hasError('invalidValue')">Critical Max Value is
+                            invalid!</mat-error>
+                    </mat-form-field>
+
+                </div>
+            </div>
+        </div>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions>
+        <div riFxLayout="row" riFxFlexFill riFxLayoutAlign="start center">
+            <div riFxFlex>
+
+                <div riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                    <button mat-raised-button mat-dialog-close class="secondary-btn" type="button"
+                        (click)="dialogRef.close(false)">cancel</button>
+                    <button mat-raised-button type="submit" class="primary-btn">submit</button>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</form>

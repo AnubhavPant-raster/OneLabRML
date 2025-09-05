@@ -1,0 +1,149 @@
+<form class="dialog-container" #addMaterialForm="ngForm" [formGroup]="materialForm" cdkTrapFocus>
+  <div mat-dialog-title>
+    <h1 class="mat-headline">Charge Item</h1>
+  </div>
+  <mat-dialog-content class="dialog-content">
+    <div class="form-row " riFxLayout="row wrap" riFxLayoutAlign="start center">
+      <div class="form-column" riFxFlex>
+        <mat-form-field>
+          <input class="custom-input" name="name" formControlName="name" lisFocusDirective [inputRef]="true" required
+            matInput cdkFocusInitial>
+          <mat-label>{{'Name' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex="20">
+        <mat-form-field>
+          <input class="custom-input" name="displayName" formControlName="displayName" lisFocusDirective
+            [inputRef]="true" required matInput>
+          <mat-label>{{'Display Name' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex="20">
+        <mat-form-field>
+          <input class="custom-input" name="code" formControlName="code" lisFocusDirective [inputRef]="true" required
+            matInput>
+          <mat-label>{{'Material Code' | translate}}</mat-label>
+        </mat-form-field>
+      </div>
+      <div class="form-column" riFxFlex="20">
+        <mat-form-field>
+          <mat-label>Type</mat-label>
+          <mat-select class="custom-select" required name="Type" lisFocusDirective [inputRef]="true"
+            formControlName="type" required>
+            <mat-option *ngFor="let type of typeList" [value]="type.key">{{type.value}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <h1 class="mat-headline" *ngIf="this.material?.id">Pricing</h1>
+    <form [formGroup]="materialPriceBookForm" #materialpriceNgForm="ngForm" *ngIf="this.material?.id">
+      <div class="form-row mt-15" riFxLayout="row wrap" riFxLayoutAlign="start center">
+        <div class="form-column" riFxFlex>
+          <mat-form-field>
+            <mat-label>Pricebook</mat-label>
+            <input type="text" matInput placeholder="Choose Pricebook" formControlName="materialPriceBook" required
+              class="custom-select" lisFocusDirective [inputRef]="true" [errorStateMatcher]="matcher"
+              (mouseup)="$event.preventDefault()" [matAutocomplete]="auto" required name="departmentName">
+            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayPricebookFn"
+              appLabSelectOptionScroll (optionsScroll)="onScroll()">
+              <ng-container *ngIf="filteredPricebook$ | async as filteredDepartments">
+                <mat-option *ngFor="let department of filteredDepartments " [value]="department">
+                  {{ department.name}}
+                </mat-option>
+              </ng-container>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex>
+          <mat-form-field>
+            <input class="custom-input" name="price" matInput formControlName="price">
+            <mat-label>{{'Price' | translate}}</mat-label>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="20">
+          <mat-form-field>
+            <mat-label>w.e.f</mat-label>
+            <input class="custom-input" matInput required [matDatepicker]="picker1" lisFocusDirective [inputRef]="true"
+              [errorStateMatcher]="matcher" formControlName="effectiveTime">
+            <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="form-column" riFxFlex="20">
+          <mat-form-field>
+            <mat-label>Expires On</mat-label>
+            <input class="custom-input" matInput [matDatepicker]="picker2" formControlName="expireTime">
+            <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="form-column">
+          <button class="custom-icon-button mb-10" mat-raised-button color="primary" type="submit" [disabled]="formOnSubmit"
+            (click)="materialPriceSubmit()">
+            <mat-icon fontSet="icon" fontIcon="icon-plus">
+            </mat-icon>
+          </button>
+        </div>
+
+      </div>
+    </form>
+    <ng-scrollbar class="ng-scrollbar min-table border-table " riFxLayout="column" *ngIf="this.material?.id">
+      <mat-table [dataSource]="dataSource" class=" secondary-table">
+        <ng-container matColumnDef="priceBook">
+          <mat-header-cell *matHeaderCellDef> Price Book </mat-header-cell>
+          <mat-cell *matCellDef="let element"> <span
+              class="overflow-ellipsis">{{element.materialPriceBook?.name}}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="wef">
+          <mat-header-cell *matHeaderCellDef> w.e.f </mat-header-cell>
+          <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">{{element.effectiveTime |
+              date:'yyyy-MM-dd HH:mm:ss'}}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="expire">
+          <mat-header-cell *matHeaderCellDef> Expire </mat-header-cell>
+          <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">
+              {{element.expireTime |date:'yyyy-MM-dd HH:mm:ss'}}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <mat-header-cell *matHeaderCellDef> Price </mat-header-cell>
+          <mat-cell *matCellDef="let element"> <span class="overflow-ellipsis">{{element.price}}</span> </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="edit">
+          <mat-header-cell *matHeaderCellDef> </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <!-- <button mat-icon-button type="button" class=" small-icon-button" >
+              <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+            </button> -->
+            <button mat-icon-button type="button" class=" small-icon-button" (click)="delete(element)">
+              <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+      <ng-container *ngIf="dataSource?.length === 0">
+        <lis-no-items-found class="no-data-available"></lis-no-items-found>
+      </ng-container>
+    </ng-scrollbar>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-action">
+    <div class="full-width" riFxLayout="row" riFxLayoutAlign="end center">
+      <button type="button" class="mb-20" mat-raised-button (click)="close()">
+        Cancel
+      </button>
+
+      <button type="submit" mat-raised-button class="primary-btn mb-20" [class.spinner]="formOnSubmit"
+        (click)="materialFormSubmit()" [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{material &&
+        material.id?'Update' : 'Add'}}</button>
+    </div>
+  </mat-dialog-actions>
+</form>

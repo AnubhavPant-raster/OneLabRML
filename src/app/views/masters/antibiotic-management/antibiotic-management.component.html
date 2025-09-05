@@ -1,0 +1,126 @@
+<div riFxLayout="column" riFxFlexFill cdkTrapFocus>
+    <div class="pms-special-container">
+        <mat-card>
+            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu"></div>
+            <mat-card-header class="ptb-10">
+                <h1 class="mat-headline">{{(microBiologyDrug && microBiologyDrug.id ? 'update' : 'create') }}
+                    {{'antibiotic' }} </h1>
+            </mat-card-header>
+            <mat-card-content>
+
+                <form class="form-row" #antibioticNgForm="ngForm" [formGroup]="antibioticForm" (ngSubmit)="onSubmit()"
+                    cdkTrapFocus cdkTrapFocusAutoCapture>
+                    <div riFxLayout="row" riFxLayoutGap="20px" riFxFlex="100">
+                        <div class="form-column" riFxFlex="25">
+                            <mat-form-field>
+                                <mat-label>Name</mat-label>
+                                <input class="custom-input" matInput formControlName="name" required lisFocusDirective
+                                    [errorStateMatcher]="matcher" cdkFocusInitial>
+                                <mat-error *ngIf="name.hasError('required')">Antibiotic Name
+                                    Required</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column" riFxFlex="25">
+                            <mat-form-field>
+                                <mat-label>MachineCode</mat-label>
+                                <input class="custom-input" matInput formControlName="machineCode" lisFocusDirective>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-column mb-10" riFxFlex riFxLayoutAlign="start center" riFxLayoutGap="10px">
+                            <button type="button" *ngIf="microBiologyDrug?.id" mat-raised-button
+                                (click)="clearForms()">CANCEL</button>
+                            <button type="submit" mat-raised-button class="primary-btn" [class.spinner]="formOnSubmit"
+                                [disabled]="formOnSubmit" lisFocusDirective [inputRef]="true">{{microBiologyDrug &&
+                                microBiologyDrug.id?'Update' : 'Add'}}</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div riFxLayout="column" riFxFlex class="pms-content-container">
+        <mat-card riFxLayout="column" riFxFlex>
+            <div class="table-filter">
+                <div riFxLayout="row" riFxLayoutGap="15px">
+                    <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
+                    </div>
+                </div>
+                <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+                    <mat-form-field riFxFlex="30">
+                        <mat-label>Search</mat-label>
+                        <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput
+                            [placeholder]="'Name'" #inputRef>
+                    </mat-form-field>
+                    <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                        [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+                    </mat-paginator>
+                </div>
+            </div>
+            <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+                matSortDisableClear matSortDirection="asc">
+                <mat-progress-bar [mode]="'indeterminate'" *ngIf="loading | async"></mat-progress-bar>
+                <ng-scrollbar #scrollRef class="ng-scrollbar" visibility="hover">
+                    <div *ngIf="pagination.dataList$ | async as antibiotics">
+                        <mat-table class="mat-table secondary-table" mat-table [dataSource]="antibiotics">
+
+                            <ng-container matColumnDef="id">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
+                                    riFxLayoutAlign="end center"> {{pageable.number *
+                                    pageable.size + i+1}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="name">
+                                <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Name
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="manuallyCreated">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center"> Manually Created
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="15px" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.manuallyCreated' [disabled]="true"
+                                        [hideIcon]="true">
+                                    </mat-slide-toggle>
+                                </mat-cell>
+                            </ng-container>
+                            <!-- (change)="manuallyCreateClick(element, $event)" -->
+
+                            <ng-container matColumnDef="active">
+                                <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action</mat-header-cell>
+                                <mat-cell *matCellDef="let element" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                                    <mat-slide-toggle [checked]='element.active' [disabled]="!!microBiologyDrug.id"
+                                        [hideIcon]="true"
+                                        (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
+                                    <button mat-icon-button type="button" class=" small-icon-button"
+                                        (click)="edit(element)" [disabled]="!!microBiologyDrug.id">
+                                        <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
+                                    </button>
+                                    <!-- <button mat-icon-button type="button" class="small-icon-button"
+                                        (click)="delete(element)" [disabled]="!!microBiologyDrug.id">
+                                        <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
+                                    </button> -->
+                                </mat-cell>
+                            </ng-container>
+
+                            <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
+                            <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
+                                [scrollBar]="scrollRef" [paginationTriggered]="microBiologyDrug"
+                                [ngClass]="{'active-record': i === 0 && pagination.isHighlight || microBiologyDrug.id === row.id}">
+                            </mat-row>
+                        </mat-table>
+                        <ng-container *ngIf="antibiotics.length === 0">
+                            <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                        </ng-container>
+                    </div>
+                </ng-scrollbar>
+            </div>
+        </mat-card>
+    </div>
+</div>

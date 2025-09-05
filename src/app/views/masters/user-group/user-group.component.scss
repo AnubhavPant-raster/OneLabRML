@@ -1,0 +1,16 @@
+.user-group-container {
+  .ng-scrollbar {
+    
+    .ng-scroll-content {
+      min-height: 100%;
+      // padding-bottom: 5px;
+      .mat-mdc-table {
+        height: 100%;
+        .mat-column-allow {
+          max-width: 100px;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

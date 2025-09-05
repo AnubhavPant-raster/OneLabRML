@@ -1,0 +1,128 @@
+<form class="full-height" riFxLayout="column" autocomplete="off" cdkTrapFocus>
+    <div mat-dialog-title>
+        <h1 class="mat-headline">Resend Results</h1>
+    </div>
+    <mat-dialog-content class="dialog-content" riFxFlex>
+
+        <div riFxLayout="column" riFxFlex cdkTrapFocus cdkTrapFocusAutoCapture>
+            <div riFxLayoutAlign="start center" riFxLayoutGap="20px">
+                <div riFxLayout="row" riFxFlex="30">
+                    <mat-form-field>
+                        <input class="custom-input" name="searchText" matInput [formControl]="sampleNumberControl"
+                            cdkFocusInitial placeholder="{{'Enter EHospital Sample Number' | translate}}" #inputRef>
+                        <mat-label>{{'Search' | translate}}</mat-label>
+                    </mat-form-field>
+                </div>
+                <button class="custom-icon-button mb-10" type="button" mat-raised-button (click)="searchWorkOrder()">
+                    <mat-icon class="txt-dark-20L" fontSet="icon" fontIcon="icon-search">
+                    </mat-icon>
+                </button>
+            </div>
+
+            <ng-scrollbar class="ng-scrollbar" riFxLayout="column" riFxFlex>
+                <mat-table class=" secondary-table" [dataSource]="dataSource">
+
+                    <ng-container matColumnDef="#">
+                        <mat-header-cell *matHeaderCellDef riFxFlex="10"> <mat-checkbox [checked]="isAllSelected()"
+                                [indeterminate]="isIndeterminate()" (change)="toggleSelectAll($event)">
+                            </mat-checkbox>
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let element; let i = index;" riFxFlex="10">
+                            <mat-checkbox (change)="onCheckboxChange($event, element)"
+                                [checked]="selection.includes(element)">
+                            </mat-checkbox>
+                            {{i + 1}} </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="createTime">
+                        <mat-header-cell *matHeaderCellDef> Created Time
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.createdTime |
+                                dateFormatPipe}}</span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="sampleNumber">
+                        <mat-header-cell *matHeaderCellDef> SampleNumber
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.sampleNumber ?? '---'}}
+                            </span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="hisPackage">
+                        <mat-header-cell *matHeaderCellDef>
+                            His Package </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.hisPackageName}}</span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="testName">
+                        <mat-header-cell *matHeaderCellDef>
+                            TestName </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.testName}}</span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="lisTestCode">
+                        <mat-header-cell *matHeaderCellDef>
+                            Lis Test Code </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.lisTestCode}}
+                            </span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="result">
+                        <mat-header-cell *matHeaderCellDef>
+                            Result </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.formattedResult ?? '---'}}
+                            </span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="status">
+                        <mat-header-cell *matHeaderCellDef>
+                            Status </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{ getStatus(element.status)}}
+                            </span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="flag">
+                        <mat-header-cell *matHeaderCellDef>
+                            Flag </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{ getFlag(element.flag)}}
+                            </span>
+                        </mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                </mat-table>
+                <ng-container *ngIf="dataSource.length === 0">
+                    <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                </ng-container>
+            </ng-scrollbar>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-action">
+        <div class="full-width" riFxLayout="row" riFxLayoutAlign="end center">
+            <button class="mb-20" mat-raised-button (click)="dialogRef.close()">
+                Cancel
+            </button>
+            <button class="mb-20" mat-raised-button color="primary" [class.spinner]="formOnSubmit"
+                (click)="resendResults()">
+                ReSend
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>

@@ -1,0 +1,10 @@
+@import "../../../../../assets/styles/scss/variables";
+
+.border-text {
+    width: 100%;
+    border: 1px solid $txt-light-grey-clr-20-darker;
+    border-radius: 5px;
+    &:hover {
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,103 @@
+@import "../../../../assets/styles/scss/variables";
+
+.result-entry-container {
+  .icon-filter {
+    color: $txt-light-grey-clr-20-darker;
+    transform: rotate(180deg);
+  }
+
+  .min-table {
+    min-height: 120px;
+    max-height: 150px;
+  }
+
+  .result-status {
+    // background-color: #32cd33 !important;
+    height: 18px;
+  }
+
+  #focusDiv:focus {
+    background-color: lightblue;
+  }
+  .result-entry-patient-details {
+    background-color: $light-grey-clr-20-lighter;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .border {
+    border: 1px solid $txt-light-grey-clr-20-darker;
+  }
+  .mdc-tab {
+    max-width: 200px;
+  }
+  .panel-header {
+    letter-spacing: 1px;
+    font-size: 12px !important;
+    font-style: italic;
+    // border-bottom: 1px solid black;
+  }
+
+  .mat-accordion {
+    .mat-expansion-panel {
+      // &:not(.mat-expanded) {
+      box-shadow: none;
+      background-color: transparent;
+      // }
+      .mat-expansion-panel-header {
+        padding: 0px 5px;
+        height: 30px;
+      }
+
+      .mat-expansion-panel-content {
+        .mat-expansion-panel-body {
+          padding: 0px 0px 0px !important;
+        }
+      }
+    }
+    .mat-expansion-panel-header-title {
+      flex-grow: 4;
+    }
+  }
+
+  .mat-mdc-tab.mdc-tab {
+    height: 30px !important;
+  }
+}
+
+.border-text:focus {
+  outline: 1px solid rgb(0, 0, 0);
+}
+
+.menu-caret {
+  transition: transform 0.3s ease;
+}
+.menu-caret.rotate {
+  transform: rotate(90deg);
+}
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 10px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.hidden {
+  // opacity: 0; /* Faded text when expanded */
+  font-size: 12px; /* Reduce size when expanded */
+  transition: all 0.3s ease;
+}

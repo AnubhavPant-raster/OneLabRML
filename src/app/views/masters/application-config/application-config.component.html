@@ -1,0 +1,58 @@
+<div class="charges-container" riFxFlexFill>
+    <div class="pms-content-container full-height">
+        <mat-card class="full-height" riFxLayout="column" riFxLayoutGap="10px">
+            <div class="mr-5" riFxLayout="row" riFxLayoutGap="10px" riFxFlexFill riFxFlex>
+                <ng-scrollbar class="ng-scrollbar  config-menu-table" riFxLayout="column" riFxFlex="25">
+                    <mat-table class="" [dataSource]="configMenuList">
+                        <ng-container matColumnDef="name">
+                            <mat-header-cell *matHeaderCellDef> </mat-header-cell>
+                            <mat-cell *matCellDef="let element"><span class="full-width overflow-ellipsis"
+                                    hisIsEllipsisActive>
+                                    {{element.role | uppercase }}
+                                </span></mat-cell>
+                        </ng-container>
+                        <!-- <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row> -->
+                        <mat-row *matRowDef="let row; columns: displayedColumns;let rackIndex=index;"
+                            [class.active-column]="selectedRackIndex == rackIndex"
+                            (click)="onUserGroupRowClick(row,rackIndex)"></mat-row>
+                    </mat-table>
+                </ng-scrollbar>
+
+                <div riFxLayout="column" riFxFlex>
+                    <ng-scrollbar class="ng-scrollbar" #scrollRef riFxLayout="column" riFxFlex>
+                        <mat-progress-bar mode="indeterminate" *ngIf="roleLoading "></mat-progress-bar>
+                        <mat-table class="secondary-table config-table" [dataSource]="configDataList">
+                            <ng-container matColumnDef="#">
+                                <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center">
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element; let i = index;" riFxFlex="5"
+                                    riFxLayoutAlign="end center">
+                                    {{i + 1}}
+                                </mat-cell>
+                            </ng-container>
+
+                            <ng-container matColumnDef="role">
+                                <mat-header-cell *matHeaderCellDef>Value</mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <div class="form-column" riFxFlex='40'>
+                                        <mat-form-field>
+                                            <mat-label>{{ element.key }}</mat-label>
+                                            <input matInput [(ngModel)]="element.value" class="custom-input" />
+                                        </mat-form-field>
+                                    </div>
+                                </mat-cell>
+                            </ng-container>
+                            <!-- <mat-header-row *matHeaderRowDef="displayedColumns1; sticky: true;"></mat-header-row> -->
+                            <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+                        </mat-table>
+                    </ng-scrollbar>
+                    <div riFxLayoutAlign="end center">
+                        <button type="submit" mat-raised-button class="primary-btn" (click)="saveConfigurations()"
+                            [class.spinner]="formOnSubmit" [disabled]="formOnSubmit" lisFocusDirective
+                            [inputRef]="true">Save</button>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

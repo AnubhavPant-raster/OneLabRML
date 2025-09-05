@@ -1,0 +1,43 @@
+.piechart2-container {
+  mat-card {
+    border-radius: 10px !important;
+    padding: 0 16px 16px 16px;
+  }
+  .bubble-chart-height {
+    margin-top: 10px;
+  }
+  .filter-menu-btn {
+    padding: 0px 10px;
+    .mat-body-2 {
+      text-transform: capitalize;
+    }
+    mat-icon {
+      width: auto;
+      height: auto;
+    }
+  }
+
+  .reset-button {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+}
+
+.piechart2-container mat-card {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-container {
+  flex-grow: 1;
+  overflow: auto;
+}
+
+.table-no-data {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

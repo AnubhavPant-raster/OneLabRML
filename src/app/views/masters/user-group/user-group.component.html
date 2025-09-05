@@ -1,0 +1,83 @@
+<div class="user-group-container pms-content-container" riFxLayout="column" riFxFlexFill>
+  <mat-card riFxLayout="column" riFxFlex>
+    <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+      <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="add" aria-label="add" matTooltip="Add"
+          (click)="addUserGroup()">
+          <mat-icon fontSet="icon" fontIcon="icon-plus">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="edit" aria-label="edit" matTooltip="Edit"
+          (click)="editUserGroup()">
+          <mat-icon fontSet="icon" fontIcon="icon-edit">
+          </mat-icon>
+        </button>
+        <button mat-mini-fab class="fab-button white-bg" type="button" name="save" aria-label="save" matTooltip="Save"
+          (click)="saveRoles()">
+          <mat-icon fontSet="icon" fontIcon="icon-save">
+          </mat-icon>
+        </button>
+      </div>
+    </div>
+    <h1 class="mat-headline pb-15">Users Group</h1>
+    <div class="mr-5" riFxLayout="row" riFxLayoutGap="10px" riFxFlexFill riFxFlex>
+      <ng-scrollbar class="ng-scrollbar border-table config-menu-table" riFxLayout="column" riFxFlex>
+        <mat-table class="" [dataSource]="userGroupList">
+          <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef riFxFlex> Name </mat-header-cell>
+            <mat-cell *matCellDef="let element" riFxFlex><span class="full-width overflow-ellipsis" hisIsEllipsisActive>
+                {{element.name | uppercase }}
+              </span></mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;let rackIndex=index;"
+            [class.active-column]="selectedRackIndex == rackIndex"
+            (click)="onUserGroupRowClick(row,rackIndex)"></mat-row>
+        </mat-table>
+      </ng-scrollbar>
+      <ng-scrollbar class="ng-scrollbar border-table" #scrollRef riFxLayout="column" riFxFlex="50">
+        <mat-progress-bar mode="indeterminate" *ngIf="roleLoading "></mat-progress-bar>
+        <mat-table class="secondary-table " [dataSource]="roleList">
+          <ng-container matColumnDef="#">
+            <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="5" riFxLayoutAlign="end center">
+              {{i + 1}}
+            </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <mat-header-cell *matHeaderCellDef> Role </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.roleList.rolename}}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="allow">
+            <mat-header-cell *matHeaderCellDef> Allow </mat-header-cell>
+            <mat-cell *matCellDef="let element"> <mat-checkbox [checked]="element.allow"
+                (change)="onAllowChange(element, $event.checked)"></mat-checkbox> </mat-cell>
+          </ng-container>
+          <mat-header-row *matHeaderRowDef="displayedColumns1; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+        </mat-table>
+      </ng-scrollbar>
+      <ng-scrollbar class="ng-scrollbar border-table" riFxLayout="column" riFxFlex>
+        <mat-table class="secondary-table " [dataSource]="dataSource2">
+
+          <ng-container matColumnDef="#">
+            <mat-header-cell *matHeaderCellDef riFxFlex="8" riFxLayoutAlign="end center"> #
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="8" riFxLayoutAlign="end center">
+              {{i + 1}}
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element}} </mat-cell>
+          </ng-container>
+          <mat-header-row *matHeaderRowDef="displayedColumns2; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns2;"></mat-row>
+        </mat-table>
+      </ng-scrollbar>
+    </div>
+  </mat-card>
+</div>

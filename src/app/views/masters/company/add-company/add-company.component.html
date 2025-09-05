@@ -1,0 +1,176 @@
+<form #addCompanyForm="ngForm" class="dialog-container" [formGroup]="companyForm" autocomplete="off"
+    (ngSubmit)="submitCompanyDetails()" class="add-company" cdkTrapFocus cdkTrapFocusAutoCapture>
+    <div mat-dialog-title>
+        <div riFxLayout="row">
+            <div riFxFlex riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="start center">
+                <!-- <span class="icon icon-chevron-left"></span> -->
+                <h2 class="mat-headline">{{(company && company.id ? 'Update' : 'Add') }} Client </h2>
+            </div>
+        </div>
+    </div>
+    <mat-dialog-content class="dialog-content">
+        <div riFxLayout="row wrap">
+            <div riFxFlex="50" class="form-column">
+                <mat-form-field>
+                    <mat-label>Client Name</mat-label>
+                    <input matInput class="custom-input" required formControlName="name" type="text" autocomplete="off"
+                        lisFocusDirective [errorStateMatcher]="matcher" cdkFocusInitial spellcheck="false" trim="blur">
+                    <mat-error>Client Name Required</mat-error>
+                </mat-form-field>
+            </div>
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>City</mat-label>
+                    <input matInput class="custom-input" formControlName="city" trim="blur" name="city" type="text">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Primary Contact</mat-label>
+                    <input matInput class="custom-input" formControlName="phone" type="number" name="phone" type="text">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Fax</mat-label>
+                    <input matInput class="custom-input" formControlName="fax" trim="blur" name="fax" type="text">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Type</mat-label>
+                    <mat-select name="type" class="custom-select" formControlName="type">
+                        <mat-option>
+                            --None--
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Pricebook</mat-label>
+                    <input type="text" matInput placeholder="Choose Pricebook" formControlName="materialPriceBook" class="custom-input"
+                        required [inputRef]="true" lisFocusDirective [errorStateMatcher]="matcher"
+                        [matAutocomplete]="auto" name="materialPriceBook">
+                    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayPricebookFn"
+                        appLabSelectOptionScroll (optionsScroll)="onScroll()">
+                        <ng-container *ngIf="filteredPricebook$ | async as filteredDepartments">
+                            <mat-option *ngFor="let department of filteredDepartments " [value]="department">
+                                {{ department.name}}
+                            </mat-option>
+                        </ng-container>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Discount</mat-label>
+                    <input class="custom-input" lisDecimalNumberDirective placeholder="0.00" matInput
+                        formControlName="discountPercent">
+                    <span matTextSuffix>%</span>
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="25" class="form-column" riFxLayoutAlign="start center">
+                <span class="mat-body-2 input-custom-suffix" matSuffix>
+                    <mat-checkbox formControlName="allowReferenceNo">Allow Reference No</mat-checkbox>
+                </span>
+            </div>
+
+
+            <div riFxFlex="25" class="form-column" riFxLayoutAlign="start center">
+                <span class="mat-body-2 input-custom-suffix" matSuffix>
+                    <mat-checkbox formControlName="exempted">Exempted</mat-checkbox>
+                </span>
+            </div>
+
+            <div riFxFlex="30" class="form-column" riFxLayoutAlign="start center">
+                <span class="mat-body-2 input-custom-suffix" matSuffix>
+                    <mat-checkbox formControlName="exemptedDoctor">Allow Exempted Doctor</mat-checkbox>
+                </span>
+            </div>
+
+            <div riFxFlex="100" class="mt-20 form-column">
+                <h3 class="mat-subheading-2">
+                    Contact Person
+                </h3>
+            </div>
+
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Contact Name</mat-label>
+                    <input matInput class="custom-input" formControlName="contactPerson" trim="blur"
+                        name="contactPerson" type="text">
+                </mat-form-field>
+            </div>
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Designation</mat-label>
+                    <input matInput class="custom-input" formControlName="designation" trim="blur" name="designation"
+                        type="text">
+                </mat-form-field>
+            </div>
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label> Contact </mat-label>
+                    <!-- <span matPrefix class="mat-body-2">+91 </span> -->
+                    <input matInput class="custom-input" formControlName="contactPersonMobile" type="number"
+                        name="contactPersonMobile" type="text">
+                </mat-form-field>
+            </div>
+            <div riFxFlex="25" class="form-column">
+                <mat-form-field>
+                    <mat-label>Email</mat-label>
+                    <input matInput class="custom-input" formControlName="email" name="email" type="text" trim="blur">
+                </mat-form-field>
+            </div>
+
+            <div riFxFlex="100" class="mt-20 form-column">
+                <h3 class="mat-subheading-2">
+                    Address
+                </h3>
+            </div>
+            <div class="form-column" riFxFlex="25">
+                <mat-form-field>
+                    <mat-label>House / Street</mat-label>
+                    <input matInput name="address1" formControlName="address1" class="custom-input">
+                </mat-form-field>
+            </div>
+            <div class="form-column" riFxFlex="25">
+                <mat-form-field>
+                    <mat-label>District</mat-label>
+                    <input matInput name="address2" formControlName="address2" class="custom-input">
+                </mat-form-field>
+            </div>
+
+            <div class="form-column" riFxFlex="25">
+                <mat-form-field>
+                    <mat-label>State</mat-label>
+                    <input matInput name="address3" formControlName="address3" class="custom-input">
+                </mat-form-field>
+            </div>
+
+            <div class="form-column" riFxFlex="25">
+                <mat-form-field>
+                    <mat-label>Pincode</mat-label>
+                    <input matInput name="pincode" formControlName="pincode" type="number" class="custom-input">
+                </mat-form-field>
+            </div>
+        </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialog-action">
+        <div riFxLayout="row" riFxFlexFill riFxLayoutAlign="end center">
+            <div riFxLayout="row" riFxLayoutGap="5px" riFxLayoutAlign="end center">
+                <button mat-raised-button mat-dialog-close class="secondary-btn" type="button"
+                    (click)="dialogRef.close(true)">CANCEL</button>
+                <button mat-raised-button type="submit" class="primary-btn"
+                    [class.spinner]="formOnSubmit">SUBMIT</button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</form>

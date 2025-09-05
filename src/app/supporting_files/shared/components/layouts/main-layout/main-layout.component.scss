@@ -1,0 +1,9 @@
+.main-layout-parent {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+  .box .custom-mat-spinner, .box div {
+    position: absolute;
+    z-index:100;
+  }

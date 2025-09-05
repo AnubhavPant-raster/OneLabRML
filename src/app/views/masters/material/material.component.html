@@ -1,0 +1,239 @@
+<div class="pms-content-container" riFxLayout="column" riFxFlex cdkTrapFocus>
+    <mat-card riFxLayout="column" riFxFlex>
+        <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+            <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="Create"
+                (click)="createMaterial()">
+                <span class="icon icon-plus"></span>
+            </button>
+            <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="MapTest"
+                (click)="materialMapTest(true)">
+                <span class="icon icon-bill"></span>
+            </button>
+            <button mat-mini-fab class="fab-button white-bg" matTooltip="Export" aria-label="export excel">
+                <span class="icon icon-excel"></span>
+            </button>
+        </div>
+        <!-- <mat-tab-group animationDuration="0ms"> -->
+        <!-- <mat-tab   *ngFor="let tab of tabs; let index = index" [label]="tab"> -->
+        <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
+            <div riFxLayout="row" riFxLayoutGap="20px" riFxFlex>
+
+                <mat-form-field riFxFlex="40">
+                    <mat-label>Name</mat-label>
+                    <input class="custom-input" name="searchText" (keyup)="searchPage($event)" matInput #inputRef>
+                    <!-- <button *ngIf="inputRef.value" class="search-clear-icon" matSuffix mat-icon-button
+                        aria-label="Clear">
+                    </button> -->
+                </mat-form-field>
+
+                <!-- <mat-form-field>
+                    <mat-label>Department</mat-label>
+                    <input type="text" matInput placeholder="Choose a department" [formControl]="departmentControl"
+                        class="custom-input" [matAutocomplete]="auto">
+                    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" appLabSelectOptionScroll
+                        (optionSelected)="onOptionSelected($event.option.value)" [displayWith]="displayDepartmentFn">
+                        <ng-container *ngIf="filteredDepartmentList | async as department">
+                            <ng-container *ngIf="department else noMatOptionFound">
+                                <div class="mat-option mat-option-fixed">
+                                    <div class="full-width" riFxFlex riFxLayoutGap="5px">
+                                        <span riFxFlex="40" class="dark-grey-20L">code</span>
+                                        <span class="border-right"></span>
+                                        <span riFxFlex class="dark-grey-20L">department</span>
+                                    </div>
+                                </div>
+                                <mat-option class="border-bottom" *ngFor="let dept of department" [value]="dept">
+                                    <div>
+                                        <div riFxFlex riFxLayoutGap="5px">
+                                            <span riFxFlex="40" class="overflow-ellipsis">{{dept.code ? dept.code :
+                                                '---'}}</span>
+                                            <span class="border-right"></span>
+                                            <span riFxFlex class="overflow-ellipsis">{{dept?.name}} </span>
+                                        </div>
+                                    </div>
+
+                                </mat-option>
+                            </ng-container>
+                            <ng-template #noMatOptionFound>
+                                <mat-option disabled *ngIf="department.length===0">No Items Found
+                                </mat-option>
+                            </ng-template>
+                        </ng-container>
+                    </mat-autocomplete>
+                </mat-form-field> -->
+            </div>
+            <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
+                [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
+            </mat-paginator>
+        </div>
+        <div class="material-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
+            matSortDisableClear matSortDirection="asc">
+            <ng-scrollbar class="ng-scrollbar" visibility="hover">
+                <mat-progress-bar mode="indeterminate" *ngIf="loading | async"></mat-progress-bar>
+                <div *ngIf="pagination.dataList$ | async as materials">
+                    <table mat-table [dataSource]="materials" class="mat-table " multiTemplateDataRows>
+                        <ng-container matColumnDef="id">
+                            <th mat-header-cell *matHeaderCellDef> #
+                            </th>
+                            <td mat-cell *matCellDef="let element ; let elementIndex = dataIndex">{{pageable.number *
+                                pageable.size + elementIndex+1}}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef>Name </th>
+                            <td *matCellDef="let element"> {{element.name}} </td>
+                        </ng-container>
+
+                        <!-- Name Column -->
+                        <ng-container matColumnDef="code">
+                            <th mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn">Code
+                            </th>
+                            <td mat-cell *matCellDef="let element"> {{element.code}} </td>
+                        </ng-container>
+
+                        <!-- code Column -->
+
+
+                        <!-- Department Column -->
+                        <ng-container matColumnDef="type">
+                            <th mat-header-cell *matHeaderCellDef> Type </th>
+                            <td mat-cell *matCellDef="let element"> {{getTypeList(element.type)}} </td>
+                        </ng-container>
+
+                        <!-- Active Column -->
+                        <ng-container matColumnDef="active">
+                            <th mat-header-cell *matHeaderCellDef>Action</th>
+                            <td mat-cell *matCellDef="let element;let index = dataIndex;" riFxLayoutGap="15px">
+                                <mat-slide-toggle [checked]='element.active' [hideIcon]="true"
+                                    (change)="activeInactiveClick(element, $event)">
+                                </mat-slide-toggle>
+                                <button type="button" class="table-icon icon-button" (click)="edit(element)">
+                                    <span class="icon icon-edit"></span>
+                                </button>
+                                <!-- <button type="button" class="table-icon icon-button" (click)="delete(element)">
+                                    <span class="icon icon-trash"></span>
+                                </button> -->
+                                <button mat-icon-button class="small-icon-button" color="primary" type="button"
+                                    (click)="viewMappedeTestDetails(element,index); $event.stopPropagation()"
+                                    aria-label="expand view" matTooltip="ExpandView">
+                                    <mat-icon fontSet="icon"
+                                        [fontIcon]="expandedMaterial?.id !== element?.id ? 'icon-chevron-circle-right' : 'icon-chevron-circle-down'">
+                                    </mat-icon>
+                                </button>
+                                <button type="button" color="primary" class="table-icon icon-button"
+                                    (click)="constructDialogData(element)" matTooltip="Map Test">
+                                    <span class="icon icon-directions"></span>
+                                </button>
+                                <!-- <span *ngIf="element==expandedMaterial">
+                                   {{mappedTestCount}}
+                                </span> -->
+                                <!-- <h3 *ngIf="element==expandedMaterial">
+                                    test:{{mappedTestCount}}
+                                </h3> -->
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                            <!-- <mat-header-cell *matHeaderCellDef></mat-header-cell> -->
+                            <td mat-cell *matCellDef="let detail" [attr.colspan]="displayedColumns.length">
+
+                                <!-- <div style="max-height: 250px;overflow-y: scroll"> -->
+                                <!-- <h1>Hello...........</h1> -->
+                                <mat-table #table [dataSource]="dataSourceMapped"
+                                    class="active-record-material map-test-table">
+
+                                    <ng-container matColumnDef="position">
+                                        <mat-header-cell *matHeaderCellDef>#
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let element;let i = index;">
+                                            #{{ i + 1 }}
+                                        </mat-cell>
+                                    </ng-container>
+                                    <ng-container matColumnDef="testName">
+                                        <mat-header-cell *matHeaderCellDef> Test Name
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let element">
+                                            {{element.test?.name}}
+                                        </mat-cell>
+                                    </ng-container>
+                                    <ng-container matColumnDef="sampleType">
+                                        <mat-header-cell *matHeaderCellDef> SampleType
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let element">
+                                            {{element.sampleType?.name}}
+                                        </mat-cell>
+                                    </ng-container>
+                                    <ng-container matColumnDef="department">
+                                        <mat-header-cell *matHeaderCellDef> Department
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let element">
+                                            {{element.department?.name}}
+                                        </mat-cell>
+                                    </ng-container>
+
+                                    <mat-header-row *matHeaderRowDef="displayedMapTestColumns; sticky:true">
+                                    </mat-header-row>
+                                    <mat-row
+                                        *matRowDef="let row; columns: displayedMapTestColumns; let materialIndex = index;">
+                                    </mat-row>
+                                </mat-table>
+                                <!-- </div> -->
+
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+                        <tr mat-row *matRowDef="let element; columns: displayedColumns; let materialIndex=dataIndex;"
+                            [class.active-record-material]="selectedMaterialIndex ===materialIndex"
+                            (click)="highlight(element,materialIndex)">
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail'];"
+                            [@detailExpand]="row == expandedMaterial ? 'expanded' : 'collapsed'"
+                            [class.active-record-material]="expandedMaterial?.id === row.id" style="overflow: hidden;">
+                        </tr>
+                    </table>
+
+                    <ng-container *ngIf="materials.length === 0">
+                        <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                    </ng-container>
+
+                </div>
+            </ng-scrollbar>
+
+
+            <!-- <ng-template #mappedTemplate let-element>
+                <mat-table #table [dataSource]="dataSourceMapped" class="mat-table">
+                    <ng-container matColumnDef="id">
+                        <mat-header-cell *matHeaderCellDef>#</mat-header-cell>
+                        <mat-cell *matCellDef="let element;let i = index;">{{ i + 1 }} </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="department">
+                        <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
+                        <mat-cell *matCellDef="let element"> {{element.labDepartment.name}} </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="sampleType">
+                        <mat-header-cell *matHeaderCellDef> SampleType </mat-header-cell>
+                        <mat-cell *matCellDef="let element"> {{element.labSampleType.name}} </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="testName">
+                        <mat-header-cell *matHeaderCellDef> Test Name </mat-header-cell>
+                        <mat-cell *matCellDef="let element"> {{element.labTest.name}}
+                        </mat-cell>
+                    </ng-container>
+                    <mat-header-row *matHeaderRowDef="displayedMapTestColumns; sticky:true">
+                    </mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedMapTestColumns; let materialIndex = index;">
+                    </mat-row>
+                </mat-table>
+            </ng-template> -->
+            <!-- <div riFxFlex="row" *ngIf="dataSource.data.length <= 0" riFxFlexAlign="center center ">
+                <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
+                    <h2>No Materials Available</h2>
+                </div>
+            </div> -->
+        </div>
+        <!-- </mat-tab> -->
+        <!-- </mat-tab-group> -->
+
+    </mat-card>
+</div>
+<!-- <router-outlet #outlet="outlet" (deactivate)="resetPage()"></router-outlet> -->
