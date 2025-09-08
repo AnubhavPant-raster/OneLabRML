@@ -33,5 +33,4 @@ Thumbs.db
 coverage
 
 #file name
-environment.prod.ts
-environment.ts
+src/environments/
