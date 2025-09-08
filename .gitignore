@@ -14,6 +14,9 @@
 *.njsproj
 *.sln
 
+#Angular build cache
+.angular/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
