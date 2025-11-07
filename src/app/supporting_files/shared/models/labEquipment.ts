@@ -60,8 +60,4 @@ export class LabEquipment extends BaseEntity {
         return Object.assign(equipment, this.getBaseEntity());
     }
 
-
-
-
-
 }

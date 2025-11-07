@@ -11,6 +11,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { PaginationService } from 'src/app/supporting_files/shared/services/common/pagination.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PrintTemplateEnum } from 'src/app/supporting_files/shared/enums/print-template-enum.enum';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-patient-dashboard',
@@ -31,6 +32,7 @@ export class PatientDashboardComponent extends AbstractMastersDirective implemen
     coreApiService: HttpCoreApiService,
     matSnackBar: MatSnackBar,
     dialog: MatDialog,
+    private router:Router,
     paginationService: PaginationService,
     translateService: TranslateService,
     sanitizer: DomSanitizer
@@ -47,6 +49,8 @@ export class PatientDashboardComponent extends AbstractMastersDirective implemen
       fromDate: ['', Validators.required],
       toDate: ['', Validators.required]
     });
+
+    this.reportData = [];
   }
 
   printReport(element: any): void {
@@ -109,7 +113,7 @@ export class PatientDashboardComponent extends AbstractMastersDirective implemen
       .post<any[]>(`${lisBaseUrl}patient/findReport?uhid=${uhid}&fromDate=${fromStr}&toDate=${toStr}`, {}, { headers })
       .subscribe({
         next: (res) => {
-          this.reportData = res;
+          this.reportData = Array.isArray(res)?res:[];
           console.log(this.reportData);
           this.loading.next(false);
         },
@@ -119,6 +123,10 @@ export class PatientDashboardComponent extends AbstractMastersDirective implemen
           this.loading.next(false);
         }
       });
+  }
+
+  goToPatientLogin():void{
+    this.router.navigate(['/patient-login']);
   }
 
   private formatDate(date: any): string {

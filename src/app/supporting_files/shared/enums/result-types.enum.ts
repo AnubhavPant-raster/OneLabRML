@@ -4,6 +4,7 @@ export enum ResultTypes {
     listOfvalues = 'LIST_OF_VALUES',
     freeText = 'FREE_TEXT',
     form = 'FORM',
-    template = 'TEMPLATE'
+    template = 'TEMPLATE',
+    cytoTemplate = 'CYTOLOGY_TEST(GENERAL TEMPLATE)'
 }
 

@@ -1,5 +1,8 @@
 <mat-card class="p-20">
   <mat-card-title class="dashboard-title">Patient Dashboard</mat-card-title>
+  <button mat-raised-button color="primary" type="submit" class="submit-btn" (click)="goToPatientLogin()">
+    Logout
+  </button>
   <mat-divider></mat-divider>
 
   <form [formGroup]="reportForm" (ngSubmit)="fetchReport()" class="report-form">
@@ -32,7 +35,7 @@
   <mat-progress-bar mode="indeterminate" *ngIf="loading | async" class="loading-bar"></mat-progress-bar>
 
   <div class="results-section">
-    <div class="table-container" *ngIf="reportData.length > 0">
+    <div class="table-container" *ngIf="reportData && reportData.length > 0">
       <table mat-table [dataSource]="reportData" class="mat-elevation-z8 full-width-table">
 
         <ng-container matColumnDef="id">
@@ -67,7 +70,7 @@
       </table>
     </div>
 
-    <p *ngIf="reportData.length === 0 && !(loading | async)" class="no-data-text">
+    <p *ngIf="reportData && reportData.length === 0 && !(loading | async)" class="no-data-text">
       No data found for given criteria.
     </p>
   </div>

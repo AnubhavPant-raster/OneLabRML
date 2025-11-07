@@ -47,6 +47,7 @@ import { ResultEditorComponent } from './result-entry/result-editor/result-edito
 import { AngularEditorModule } from '@kolkov/angular-editor';
 import { WorkOrderComponent } from './work-order/work-order.component';
 import { ResendDialogueComponent } from './resend-dialogue/resend-dialogue.component';
+import { GeneralTemplateComponent } from './result-entry/general-template/general-template.component';
 
 
 
@@ -67,7 +68,8 @@ import { ResendDialogueComponent } from './resend-dialogue/resend-dialogue.compo
         ChartViewerComponent,
         ResultEditorComponent,
         WorkOrderComponent,
-        ResendDialogueComponent
+        ResendDialogueComponent,
+        GeneralTemplateComponent
     ],
     imports: [
         CommonModule,

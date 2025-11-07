@@ -1,0 +1,84 @@
+<form
+  class="dialog-container full-height"
+  riFxLayout="column"
+  [formGroup]="labReportForm"
+  cdkTrapFocus
+  (ngSubmit)="onSubmit()"
+  cdkTrapFocusAutoCapture
+>
+  <div mat-dialog-title>
+    <div riFxLayoutAlign="space-between center">
+      <h1 class="mat-headline">{{ sampleItem.testName }}</h1>
+      <div>
+        <span class="mat-body-2 white-color">{{ labPatient.patientName }}</span>
+        <span class="status-flag active-flag">{{ sampleItem.sampleNumber }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+  <div class="spinner-container" riFxLayout="column" *ngIf="loading">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </div>
+
+  <div class="tab-content full-height" riFxLayout="column">
+    <div class="form-row" riFxLayout="row wrap" riFxLayoutAlign="start center">
+      
+      <div class="form-column" riFxFlex="50">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Test Name</mat-label>
+          <input matInput formControlName="testName" placeholder="Enter test name" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-column" riFxFlex="50">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Methodology</mat-label>
+          <input matInput formControlName="methodology" placeholder="Enter methodology" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-column" riFxFlex="100">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Clinical Detail</mat-label>
+          <textarea matInput formControlName="clinicalDetail" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-column" riFxFlex="100">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Gross Findings</mat-label>
+          <textarea matInput formControlName="grossFindings" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      
+      <div class="form-column" riFxFlex="100">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Cytology Report</mat-label>
+          <textarea matInput formControlName="cytologyReport" rows="4"></textarea>
+        </mat-form-field>
+      </div>
+
+      
+      <div class="form-column" riFxFlex="100">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Comment</mat-label>
+          <textarea matInput formControlName="comment" rows="4"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+
+  
+  <mat-dialog-actions class="dialog-action full-width">
+    <div class="full-width mb-20 mt-20" riFxLayout="row" riFxLayoutAlign="end center">
+      <button mat-raised-button mat-dialog-close>Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [class.spinner]="formOnSubmit" [disabled]="formOnSubmit">
+        Save
+      </button>
+    </div>
+  </mat-dialog-actions>
+</form>

@@ -76,7 +76,7 @@ export class ResultEditorComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.pathologyResultForm.value);
+    console.log(this.pathologyResultForm.get('observationResult')?.value);
     this.setMicrobiologyReportDetails();
     this.update();
   }
@@ -101,6 +101,30 @@ export class ResultEditorComponent implements OnInit {
     this.labPathologyReport.sampleItem = this.sampleItem.id
     this.formOnSubmit = true;
   }
+
+  handlePaste(event: ClipboardEvent) {
+    const items = event.clipboardData?.items;
+    if (!items) return;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.type.indexOf("image") !== -1) {
+        const file = item.getAsFile();
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e: any) => {
+            const base64Image = e.target.result;
+            
+            const currentValue = this.pathologyResultForm.get('observationResult')?.value || '';
+            const newValue = currentValue + `<img src="${base64Image}" alt="pasted-image"/>`;
+            this.pathologyResultForm.patchValue({ observationResult: newValue });
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+  }
+
 
   editorConfig: AngularEditorConfig = {
     editable: true,
@@ -169,7 +193,7 @@ export class ResultEditorComponent implements OnInit {
     sanitize: true,
     toolbarPosition: 'top',
     toolbarHiddenButtons: [
-      ['insertImage', 'insertVideo'],
+      ['insertImage','insertVideo'],
       ['subscript', 'superscript'],
     ],
 

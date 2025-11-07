@@ -35,7 +35,8 @@ export const ResultTypesList = [
     { key: 2, value: 'LIST_OF_VALUES' },
     { key: 3, value: 'FREE_TEXT' },
     { key: 4, value: 'FORM' },
-    { key: 5, value: 'TEMPLATE' }
+    { key: 5, value: 'TEMPLATE' },
+    {key: 6, value:  'CYTOLOGY_TEST(GENERAL TEMPLATE)'}
 ];
 
 export const MicrobiologyInterpretation = [

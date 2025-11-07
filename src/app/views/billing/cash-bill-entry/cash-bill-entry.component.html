@@ -229,7 +229,13 @@
                             <div class="form-column" riFxFlex>
                                 <mat-form-field>
                                     <mat-label>Phone</mat-label>
-                                    <input matInput class="custom-input" name="contactNumber" formControlName="phone">
+                                    <input matInput class="custom-input" name="contactNumber" formControlName="phone" required>
+                                    <mat-error *ngIf="patientDetailsFormGroup.get('phone')?.hasError('required')">
+                                        Phone Number Required
+                                    </mat-error>
+                                    <mat-error *ngIf="patientDetailsFormGroup.get('phone')?.hasError('pattern')">
+                                        Phone number must be 10 digits
+                                    </mat-error>
                                 </mat-form-field>
                             </div>
                             <div class="form-column" riFxFlex>

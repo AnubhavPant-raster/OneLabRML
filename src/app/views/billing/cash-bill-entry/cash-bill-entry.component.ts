@@ -173,7 +173,7 @@ export class CashBillEntryComponent extends AbstractMastersDirective implements 
       maritalStatus: [''],
       otherDoctor: [''],
       hospitalDoctor: [''],
-      phone: [''],
+      phone: ['',[Validators.required,Validators.pattern(/^[0-9]{10}$/)]],
       email: [''],
       foodStyle: [''],
       lmp: [''],

@@ -26,6 +26,7 @@ import { ChartViewerComponent } from '../chart-viewer/chart-viewer.component';
 import { ResultEditorComponent } from './result-editor/result-editor.component';
 import { RoleService } from 'src/app/supporting_files/shared/services/role.service';
 import { BillItem } from 'src/app/supporting_files/shared/models/bill-item';
+import { GeneralTemplateComponent } from './general-template/general-template.component';
 
 
 @Component({
@@ -181,6 +182,8 @@ export class ResultEntryComponent extends AbstractMastersDirective implements On
       this.openResultEditor(JSON.parse(JSON.stringify(value)), index);
     } else if (type === 4) {
       this.openResultFormDialog(JSON.parse(JSON.stringify(value)), index)
+    } else if(type === 6) {
+      this.openGeneralTemplate(JSON.parse(JSON.stringify(value)),index);
     }
   }
 
@@ -242,6 +245,10 @@ export class ResultEntryComponent extends AbstractMastersDirective implements On
       }
       this.setFocus(index);
     });
+  }
+
+  openGeneralTemplate(value:SampleItemDto,index:number):void{
+    const dialogRef = this.dialog.open(GeneralTemplateComponent);
   }
 
   openResultEditor(value: SampleItemDto, index: number): void {
