@@ -247,9 +247,24 @@ export class ResultEntryComponent extends AbstractMastersDirective implements On
     });
   }
 
-  openGeneralTemplate(value:SampleItemDto,index:number):void{
-    const dialogRef = this.dialog.open(GeneralTemplateComponent);
+  openGeneralTemplate(value: SampleItemDto, index: number): void {
+    const dialogRef = this.dialog.open(GeneralTemplateComponent, {
+      width: '100%',
+      height: '95%',
+      disableClose: true,
+      data: { object: value, patient: this.labPatient }
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadLabPatientSample();
+        this.confirmDisable = true;
+        this.changeDetectorRef.detectChanges();
+      }
+      this.setFocus(index);
+    });
   }
+
 
   openResultEditor(value: SampleItemDto, index: number): void {
     const dialogRef = this.dialog.open(ResultEditorComponent, {

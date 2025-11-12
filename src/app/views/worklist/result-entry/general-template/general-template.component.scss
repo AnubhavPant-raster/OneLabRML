@@ -38,49 +38,46 @@
 // }
 
 
-/* Ensure dialog layout remains stable even during re-render */
+
 
 .dialog-container {
   display: flex;
   flex-direction: column;
-  min-height: 80vh; /* Prevent collapsing */
-  max-height: 90vh; /* Prevent overflow */
+  min-height: 80vh;
+  max-height: 90vh; 
   overflow: hidden;
 }
 
-/* Fix shrinking inside mat-dialog-content */
+
 .mat-dialog-content.dialog-content {
   flex: 1 1 auto;
   overflow-y: auto;
   padding: 1rem;
-  min-height: 60vh; /* Prevent collapse */
+  min-height: 60vh; 
   box-sizing: border-box;
 }
 
-/* Keep header and footer fixed in place */
 .mat-dialog-title,
 .mat-dialog-actions {
   flex: 0 0 auto;
 }
 
-/* Prevent flickering alignment when spinner toggles */
 .spinner-container {
   min-height: 40px;
 }
 
-/* Smooth transition to avoid layout jump when loading changes */
 .dialog-container,
 .mat-dialog-content {
   transition: all 0.2s ease-in-out;
 }
 
-/* Optional: consistent sizing for textareas */
+
 textarea[matInput] {
   resize: vertical;
   min-height: 80px;
 }
 
-/* Fix for layout wrap issues on smaller screens */
+
 @media (max-width: 768px) {
   .form-row[riFxLayout='row wrap'] {
     flex-direction: column !important;

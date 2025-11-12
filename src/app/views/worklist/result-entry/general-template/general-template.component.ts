@@ -59,18 +59,56 @@ export class GeneralTemplateComponent {
     });
   }
 
+//   private loadExistingReport(): void {
+//     if (!this.sampleItem || !this.sampleItem.id) {
+//       console.warn('Skipping cytology report load — sampleItem.id is undefined');
+//       return;
+//     }
+
+//     this.loading = true;
+//     const params = new HttpParams().set('labSampleId', this.sampleItem.id.toString());
+
+//     this.api.getOne(
+//       this.getCytologyReportUrl,
+//       (report: any) => {
+//         if (isPresent(report)) {
+//           this.labReportForm.patchValue(report, { emitEvent: false });
+//         }
+//         this.loading = false;
+//         this.cdr.detectChanges();
+//       },
+//       (error) => {
+//         this.loading = false;
+//         showErrorMessage(this.snackBar, error);
+//         this.cdr.detectChanges();
+//       },
+//       params
+//     );
+// }
+
   private loadExistingReport(): void {
     this.loading = true;
 
-    const params = new HttpParams().set('labSampleId', this.sampleItem.id);
+    const params = new HttpParams().set('sampleItemId', this.sampleItem.id);
+
     this.api.getOne(
       this.getCytologyReportUrl,
       (report: any) => {
-        if (isPresent(report)) {
-          this.labReportForm.patchValue(report, { emitEvent: false });
-        }
         this.loading = false;
-        
+        if (isPresent(report) && report.result) {
+          
+          const parsedResult: any = {};
+          report.result.split(';').forEach((pair: string) => {
+            const [key, value] = pair.split(':').map(s => s.trim());
+            if (key && value !== undefined) {
+              parsedResult[key] = value;
+            }
+          });
+
+          
+          this.labReportForm.patchValue(parsedResult, { emitEvent: false });
+        }
+
         this.cdr.detectChanges();
       },
       (error) => {
@@ -82,40 +120,76 @@ export class GeneralTemplateComponent {
     );
   }
 
+
+
+//   onSubmit(): void {
+//   if (this.labReportForm.valid) {
+//     // Combine all form fields into a single string or JSON
+//     const formValues = this.labReportForm.value;
+
+//     // Option 1 — Save as JSON string
+//     const resultString = JSON.stringify(formValues);
+
+//     // Option 2 (optional) — Save as plain readable text
+//     // const resultString = Object.entries(formValues)
+//     //   .map(([key, value]) => `${key}: ${value}`)
+//     //   .join('\n');
+
+//     const payload = {
+//       sampleItemId: this.sampleItem?.id || 0,
+//       modifiedUser: 1, // you can replace with logged-in user ID
+//       result: resultString
+//     };
+
+//     console.log('Payload Sent to Backend:', payload);
+
+//     this.http.post(this.saveCytologyReportUrl, payload).subscribe({
+//       next: (res) => {
+//         console.log('Backend Response:', res);
+//         alert('Cytology Report saved successfully!');
+//         this.dialogRef.close();
+//       },
+//       error: (err) => {
+//         console.error('Error:', err);
+//         alert('Error saving Cytology Report');
+//       }
+//     });
+//   }
+// }
   onSubmit(): void {
-    // if (this.labReportForm.invalid) {
-    //   showErrorMessage(this.snackBar, 'Please fill required fields.');
-    //   return;
-    // }
-
-    // this.formOnSubmit = true;
-
-    // const payload = {
-    //   ...this.labReportForm.value,
-    //   sampleItemId: this.sampleItem.id
-    // };
-
-    // this.api.save(
-    //   this.saveCytologyReportUrl,
-    //   updateUserDetailsWithoutDate(payload),
-    //   (response: any) => {
-    //     this.formOnSubmit = false;
-    //     this.dialogRef.close(response);
-    //   },
-    //   (error) => {
-    //     this.formOnSubmit = false;
-    //     showErrorMessage(this.snackBar, error);
-    //   }
-    // );
-
     if (this.labReportForm.valid) {
-      console.log('Form Data:', this.labReportForm.value);
-      this.http.post(this.saveCytologyReportUrl, this.labReportForm.value).subscribe({
-        next: (res) => console.log('Backend Response:', res),
-        error: (err) => console.error('Error:', err)
-      });
+      const formValues = this.labReportForm.value;
+
+      const resultString = Object.entries(this.labReportForm.value)
+      .map(([key, value]) => `${key}: ${value}`)
+      .join('; ');
+
+
+      const payload = {
+        sampleItemId: this.sampleItem?.id || 0,
+        modifiedUser: Number(this.api.getUserId()) || 1,
+        result: resultString
+      };
+
+      this.formOnSubmit = true;
+
+      this.api.save(
+        this.saveCytologyReportUrl,
+        payload,
+        (response: any) => {
+          this.formOnSubmit = false;
+          this.snackBar.open('Cytology Report saved successfully!', '', { duration: 2000 });
+          console.log('Backend Response:', response);
+          this.dialogRef.close(response);
+        },
+        (error) => {
+          this.formOnSubmit = false;
+          showErrorMessage(this.snackBar, error);
+        }
+      );
     }
   }
+
 }
 
 
