@@ -53,28 +53,67 @@ export class LicenseComponent implements OnDestroy {
 
   }
 
+  // public downloadMlkFile() {
+  //   this.coreApiService.getResponse(this.mlkDownloadUrl, (response: any) => {
+  //     // this.openBrowserPrintDialog(data);
+  //     const url = window.URL.createObjectURL(response);
+  //     const a = document.createElement('a');
+  //     a.href = url;
+  //     a.download = this.getFileNameFromContentDisposition(response.headers?.get('Content-Disposition'));
+  //     document.body.appendChild(a);
+  //     a.click();
+  //     window.URL.revokeObjectURL(url);
+  //     document.body.removeChild(a);
+  //   }, error => {
+  //     showErrorMessage(this.matSnackBar, error);
+  //   }, undefined, 'blob');
+  // }
+
   public downloadMlkFile() {
-    this.coreApiService.getResponse(this.mlkDownloadUrl, (response: any) => {
-      // this.openBrowserPrintDialog(data);
-      const url = window.URL.createObjectURL(response);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = this.getFileNameFromContentDisposition(response.headers?.get('Content-Disposition'));
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    }, error => {
-      showErrorMessage(this.matSnackBar, error);
-    }, undefined, 'blob');
+
+    this.coreApiService.getBlobResponse(
+      this.mlkDownloadUrl,
+      (response) => {
+
+        const blob = response.body!;
+        const cd = response.headers.get('Content-Disposition');
+        const fileName = this.getFileNameFromContentDisposition(cd);
+
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      },
+      (error) => {
+        showErrorMessage(this.matSnackBar, error);
+      }
+    );
   }
 
 
-  private getFileNameFromContentDisposition(contentDisposition: string | null): string {
-    if (!contentDisposition) return 'Rml_Lis_License.dat';
-    const matches = /filename="([^"]*)"/.exec(contentDisposition);
-    return matches ? matches[1] : 'Rml_Lis_License.dat';
+  // private getFileNameFromContentDisposition(contentDisposition: string | null): string {
+  //   if (!contentDisposition) return 'Rml_Lis_License.dat';
+  //   const matches = /filename="([^"]*)"/.exec(contentDisposition);
+  //   return matches ? matches[1] : 'Rml_Lis_License.dat';
+  // }
+
+  private getFileNameFromContentDisposition(cd: string | null): string {
+    if (!cd) return 'Rml_Lis_License.dat';
+
+    // Works for ANY format: attachment; filename="abc.xyz"
+    // Also works for form-data; name="x"; filename="abc.xyz"
+    const match = cd.match(/filename\*?=(?:UTF-8''|")?([^\";\n]+)/i);
+
+    return match && match[1] ? match[1].replace(/"/g, '') : 'Rml_Lis_License.dat';
   }
+
+
 
 
   public updateLicense() {

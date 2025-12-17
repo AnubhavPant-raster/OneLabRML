@@ -1,5 +1,5 @@
-<div class="header-container" riFxLayout="row" riFxLayoutAlign="center center">
-    <!-- Sidenav toggle button -->
+<!-- <div class="header-container" riFxLayout="row" riFxLayoutAlign="center center">
+    
     <button class="sidenav-toggle-menu toggle-menu primary-btn" riFxHide.gt-md
         *ngIf="layoutConf.sidebarStyle !== 'compact'" mat-mini-fab type="button" color="primary"
         (click)="toggleSidenav()">
@@ -38,4 +38,65 @@
         </button>
 
     </div>
+</div> -->
+
+<div class="header-container" riFxLayout="row" riFxLayoutAlign="center center">
+    <!-- Sidenav toggle button -->
+    <button class="sidenav-toggle-menu toggle-menu primary-btn" riFxHide.gt-md
+        *ngIf="layoutConf.sidebarStyle !== 'compact'" mat-mini-fab type="button" color="primary"
+        (click)="toggleSidenav()">
+        <mat-icon fontSet="icon" fontIcon="icon-menu" riFxLayoutAlign="center center"></mat-icon>
+    </button>
+    <lis-breadcrumb [licenseDays]="licenseDays" riFxFlex></lis-breadcrumb>
+    <span class="license-status ml-10"
+        [ngClass]="{
+            'license-green': licenseDays >= 30,
+            'license-yellow': licenseDays > 0 && licenseDays < 30,
+            'license-red': licenseDays <= 0
+        }"
+        *ngIf="licenseDays !== null">
+        <ng-container *ngIf="licenseDays >= 30">
+        License validity: Active
+        </ng-container>
+        <ng-container *ngIf="licenseDays > 0 && licenseDays < 30">
+        License validity: {{ licenseDays }} days left
+        </ng-container>
+        <ng-container *ngIf="licenseDays <= 0">
+        License validity: Expired
+        </ng-container>
+    </span>
+
+
+    <div riFxLayout="row" riFxLayoutGap="20px">
+        <span riFxLayoutAlign="center center" riFxHide.lt-sm [matMenuTriggerFor]="languageMenu"
+            class="icon icon-language header-font-size cursor-ptr "> </span>
+        <mat-menu #languageMenu="matMenu">
+            <ng-template matMenuContent>
+                <ng-container *ngFor="let language of languageList">
+                    <span class="custom-mat-menu" mat-menu-item>
+                        <div (click)="selectLanguage(language.key)">{{language.value}}</div>
+                    </span>
+                </ng-container>
+            </ng-template>
+        </mat-menu>
+        <span riFxLayoutAlign="center center"
+            [ngClass]="{'icon-sun': !isDarkTheme, 'icon-brightness-contrast': isDarkTheme}"
+            class="icon header-font-size cursor-ptr" riFxHide.lt-sm (click)="toggleTheme()"></span>
+        <span riFxLayoutAlign="center center"
+            [ngClass]="{'icon-fullscreen': !isFullScreen, 'icon-fullscreen-exit': isFullScreen}"
+            class="icon header-font-size cursor-ptr" riFxHide.lt-sm (click)="toggleFullScreen()"></span>
+        <span riFxLayoutAlign="center center" riFxHide.lt-sm
+            class="icon icon-mail-outline header-font-size cursor-ptr "></span>
+        <span riFxLayoutAlign="center center" riFxHide.lt-sm
+            class="icon icon-notification header-font-size cursor-ptr "></span>
+        <span riFxLayoutAlign="center center" riFxHide.lt-sm matTooltip="License" (click)="openLicenseUpdate()"
+            class="icon icon-certificate header-font-size cursor-ptr "></span>
+            
+        <button mat-icon-button (click)="openUserProfilePopup()" class="img-button" aria-label="user profile"
+            matTooltip="User Profile">
+            <img src="assets/images/avatar.png" alt="profile_user">
+        </button>
+
+    </div>
 </div>
+

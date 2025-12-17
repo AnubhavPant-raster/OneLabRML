@@ -1,5 +1,5 @@
 
-import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { isPresent, mapToHttpParams, processError } from '../../util/raster-utils';
 import { Observable, catchError, map, throwError, timeout } from 'rxjs';
@@ -301,6 +301,25 @@ export class HttpCoreApiService implements CrudOperations {
         this.handleHttpError(errorCallback, error);
       });
   }
+
+  public getBlobResponse(
+    url: string,
+    callback: (data: HttpResponse<Blob>) => void,
+    errorCallback: (error: any) => void,
+    params?: HttpParams
+  ) {
+    this.http.get(url, {
+        headers: this.setTokenInHeaders(),
+        params,
+        responseType: 'blob',
+        observe: 'response'
+      })
+      .subscribe(
+        (response) => callback(response),
+        (error) => this.handleHttpError(errorCallback, error)
+      );
+  }
+
 
 
   /**

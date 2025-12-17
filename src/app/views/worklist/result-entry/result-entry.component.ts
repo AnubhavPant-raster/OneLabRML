@@ -183,6 +183,8 @@ export class ResultEntryComponent extends AbstractMastersDirective implements On
     } else if (type === 4) {
       this.openResultFormDialog(JSON.parse(JSON.stringify(value)), index)
     } else if(type === 6) {
+      console.log("inside template 6");
+      
       this.openGeneralTemplate(JSON.parse(JSON.stringify(value)),index);
     }
   }
@@ -384,6 +386,8 @@ export class ResultEntryComponent extends AbstractMastersDirective implements On
   }
 
   handleEnterKey(element: any, index: number): void {
+    console.log(element);
+    
     this.openResultValue(element, index);
   }
 

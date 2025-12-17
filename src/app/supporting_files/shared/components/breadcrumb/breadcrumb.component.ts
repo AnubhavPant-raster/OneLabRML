@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
 import { GettersService } from '../../services/getters.service';
@@ -11,9 +11,12 @@ import { GettersService } from '../../services/getters.service';
 })
 export class BreadcrumbComponent {
 
+
   public componentName: string | any;
   public moduleName: string | any;
   public moduleArray: any = [];
+  @Input() licenseDays: number | null = null;
+
   public isTitleSet = false;
   public refreshUrl: any;
   public patientExplorerUrl: any;
@@ -140,7 +143,6 @@ export class BreadcrumbComponent {
 
 
 }
-
 
 export function isPresent(obj: any): boolean {
   return obj !== undefined && obj !== null && obj !== '';

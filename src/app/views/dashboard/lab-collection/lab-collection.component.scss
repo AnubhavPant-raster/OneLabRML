@@ -76,13 +76,6 @@
         }
     }
 
-    // .transaction-collection-card:hover {
-    //   opacity: 0.5;
-    //   cursor: pointer;
-    //   transform: scale(1.02);
-    //   box-shadow: 20px 20px 20px 20px black;
-    // }
-
     .db-stock-container {
         .mat-body-2 {
             color: $white-clr;
@@ -95,34 +88,47 @@
         }
     }
 
-    // .card-border-radius {}
-
-    // .card-border-radius:hover {
-    //   // opacity: 0.9;
-    //   cursor: pointer;
-    //   // transform: scale(1.05);
-    //   color: currentColor;
-    //   box-shadow: 10px 10px 10px 10px currentColor;
-    // }
-
-    // .simple-transtion {
-    //   animation: 3s linear 0s 1 alternate animate;
-    // }
-
-    // @keyframes animate {
-    //   from {
-    //     font-size: 50px;
-    //     font-weight: bold;
-    //   }
-
-    //   to {
-    //     font-size: 14px;
-    //   }
-    // }
-
     .reset-button {
         font-size: 15px;
         margin-top: 7px;
-      }
+    }
+
+    .dept-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin-bottom: 10px;
+
+    
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+.dept-row::-webkit-scrollbar {
+    display: none;
+}
+
+.dept-item {
+    padding: 6px 14px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease-in-out;
+    border: 1px solid #ddd;
+}
+
+.dept-item:hover {
+    background: #e9e9e9;
+}
+
+.dept-item.active {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
+}
 
 }
+

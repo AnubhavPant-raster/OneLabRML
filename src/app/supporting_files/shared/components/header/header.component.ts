@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, ViewChild, ViewEncapsulation } from '@angular/core';
 import { LayoutService } from '../../services/layout.service';
 import { ThemeService } from '../../services/theme.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,6 +6,8 @@ import { UserProfileViewComponent } from '../user-profile-view/user-profile-view
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { LicenseComponent } from '../license/license.component';
+import { LicenseService } from '../../services/license.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lis-header',
@@ -13,7 +15,7 @@ import { LicenseComponent } from '../license/license.component';
   styleUrls: ['./header.component.scss'],
   encapsulation: ViewEncapsulation.None
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnDestroy {
 
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
 
@@ -27,16 +29,32 @@ export class HeaderComponent {
   public isDarkTheme = false;
   public docElement!: HTMLElement;
 
-  constructor(private layout: LayoutService,
+  public licenseDays: number | null = null;
+  private licenseSub?: Subscription;
+
+  constructor(
+    private layout: LayoutService,
     private changeDetectorRef: ChangeDetectorRef,
     public themeService: ThemeService,
     private matDialog: MatDialog,
-    public translateService: TranslateService) {
-  }
+    public translateService: TranslateService,
+    private licenseService: LicenseService
+  ) { }
 
   ngOnInit() {
     this.layoutConf = this.layout.layoutConf;
     this.docElement = document.documentElement;
+
+    
+    this.licenseSub = this.licenseService.days$.subscribe(days => {
+      this.licenseDays = days;
+      // console.log('HEADER LICENSE DAYS =', this.licenseDays);
+      this.changeDetectorRef.markForCheck();
+    });
+  }
+
+  ngOnDestroy() {
+    this.licenseSub?.unsubscribe();
   }
 
   ngAfterViewInit() {
@@ -59,23 +77,16 @@ export class HeaderComponent {
   }
 
   toggleCollapse() {
-    // compact --> full
     if (this.layoutConf.sidebarStyle === 'compact') {
       return this.layout.publishLayoutChange({
         sidebarStyle: 'full'
       }, { transitionClass: true });
     }
-    // * --> compact
     this.layout.publishLayoutChange({
       sidebarStyle: 'compact'
     }, { transitionClass: true });
   }
 
-
-  /**
-   * @description - Theme color change and update.
-   * @param hexaValue - Hex code.
-   */
   public colorPickerChange(hexaValue: string) {
     if (hexaValue) {
       this.themeService.updateThemeForUser(hexaValue);
@@ -83,17 +94,19 @@ export class HeaderComponent {
   }
 
   public openUserProfilePopup() {
-    this.matDialog.open(UserProfileViewComponent, { panelClass: 'user-profile-view-dialog', backdropClass: 'apply-back-drop' });
-    // .afterClosed().subscribe(() => this.storageService.getUserProfilePhoto());
+    this.matDialog.open(UserProfileViewComponent, {
+      panelClass: 'user-profile-view-dialog',
+      backdropClass: 'apply-back-drop'
+    });
   }
 
   public openLicenseUpdate() {
-    this.matDialog.open(LicenseComponent, { panelClass: 'user-profile-view-dialog', backdropClass: 'apply-back-drop' });
+    this.matDialog.open(LicenseComponent, {
+      panelClass: 'user-profile-view-dialog',
+      backdropClass: 'apply-back-drop'
+    });
   }
 
-  /**
- * @description - To toggle between full screen mode and normal mode.
- */
   public toggleFullScreen() {
     if (!this.isFullScreen) {
       this.docElement.requestFullscreen();
@@ -103,13 +116,8 @@ export class HeaderComponent {
     this.isFullScreen = !this.isFullScreen;
   }
 
-  /**
-   * @description - Toggle Theme.
-   */
   public toggleTheme() {
     this.themeService.applyDarkOrLightTheme(this.isDarkTheme);
     this.isDarkTheme = !this.isDarkTheme;
-    // this.themeService.updateLightOrDarKThemeForUser(this.isDarkTheme);
   }
-
 }

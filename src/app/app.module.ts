@@ -17,6 +17,7 @@ import { AuthHttpInterceptorService } from './supporting_files/shared/services/a
 import { AuthService } from './supporting_files/shared/services/auth/auth.service';
 import { RouterModule } from '@angular/router';
 
+
 registerLocaleData(localeIn);
 
 
@@ -47,7 +48,6 @@ export const httpLoaderFactory = (httpClient: HttpClient): TranslateHttpLoader =
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    RouterModule.forRoot(routes, { useHash: true, preloadingStrategy: PreloadModule }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -59,7 +59,7 @@ export const httpLoaderFactory = (httpClient: HttpClient): TranslateHttpLoader =
     })
   ],
   providers: [
-    APP_PROVIDERS,
+    ...APP_PROVIDERS,
     PreloadModule,
     {
       provide: APP_INITIALIZER,
