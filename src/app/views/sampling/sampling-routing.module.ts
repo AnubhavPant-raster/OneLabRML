@@ -38,7 +38,7 @@ const routes: Routes = [
                       url: '/bill-sampling/sampling'
                     }
                   }]
-                }
+                },
               },
             ]
           }

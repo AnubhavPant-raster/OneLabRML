@@ -61,6 +61,7 @@ import { SessionsModule } from '../sessions/sessions.module';
 import { ExportFileProcessCardComponent } from './components/export-file-process-card/export-file-process-card.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DashboardRefreshedTimePipe } from './pipes/dashboard-refreshed-time.pipe';
+import { LogoutFeedbackDialogComponent } from './components/logout-feedback-dialog/logout-feedback-dialog.component';
 
 
 
@@ -110,7 +111,8 @@ const classesToinclude = [
     ConfirmationDialogComponent,
     AlertPopupComponent,
     ChangePasswordComponent,
-    LicenseComponent
+    LicenseComponent,
+    LogoutFeedbackDialogComponent
   ],
   imports: [
     CommonModule,
@@ -147,6 +149,7 @@ const classesToinclude = [
     ...classesToinclude,
     RiFlexLayoutModule,
     NgScrollbarModule,
+    BreadcrumbComponent,
     TranslateModule,
     FocusDirective,
     SessionsModule,

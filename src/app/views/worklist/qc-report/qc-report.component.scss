@@ -1,0 +1,35 @@
+.status-flag {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
+}
+
+
+.ready-flag {
+  background-color: #fff3cd;
+  color: #856404;
+  border-radius:25px;
+}
+
+
+.pass-flag {
+  background-color: #d4edda;
+  color: #155724;
+  border-radius:25px;
+}
+
+
+.fail-flag {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-radius:25px;
+}
+
+.small-btn {
+  min-width: 32px;
+  padding-right: 0;
+  height: 32px;
+  margin-bottom: 7px;
+}

@@ -13,21 +13,55 @@
  *    ALL RIGHTS RESERVED
  *  **************************************************************************
  */
-import { Injectable } from '@angular/core';
-import { HttpParams } from '@angular/common/http';
-import { isPresent, isPresentString } from '../../util/raster-utils';
-import { CustomHttpParameterCodecDirective } from '../../directives/custom-http-parameter-codec.directive';
-import { BehaviorSubject } from 'rxjs';
-import { Pagination } from '../../models/page';
-
+import { Injectable } from "@angular/core";
+import { HttpParams } from "@angular/common/http";
+import { isPresent, isPresentString } from "../../util/raster-utils";
+import { CustomHttpParameterCodecDirective } from "../../directives/custom-http-parameter-codec.directive";
+import { BehaviorSubject } from "rxjs";
+import { Pagination } from "../../models/page";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class PaginationService {
-
   // Component essential variable.
-  public uniqueIdKey = 'id';
+  public uniqueIdKey = "id";
+
+  private retainedPages = new Map<
+    string,
+    {
+      length: number;
+      pageIndex: number;
+      pageSize: number;
+    }
+  >();
+
+  public savePageState(
+    url: string,
+    page: {
+      length: number;
+      pageIndex: number;
+      pageSize: number;
+    },
+  ): void {
+    this.retainedPages.set(url, {
+      length: page.length,
+      pageIndex: page.pageIndex,
+      pageSize: page.pageSize,
+    });
+  }
+
+  public getPageState(url: string): {
+    length: number;
+    pageIndex: number;
+    pageSize: number;
+  } | null {
+    return this.retainedPages.get(url) ?? null;
+  }
+
+  public clearPageState(url: string): void {
+    this.retainedPages.delete(url);
+  }
 
   /**
    * @description - get and validate unique id from object for object duplication in the list.
@@ -50,7 +84,11 @@ export class PaginationService {
    * @returns
    */
   public isUniqueIdPresent(object: any, uniqueIdKey: any) {
-    return (isPresent(object[uniqueIdKey]) && isPresent(object[uniqueIdKey].id) && object[uniqueIdKey].id > 0);
+    return (
+      isPresent(object[uniqueIdKey]) &&
+      isPresent(object[uniqueIdKey].id) &&
+      object[uniqueIdKey].id > 0
+    );
   }
 
   /**
@@ -60,17 +98,29 @@ export class PaginationService {
    * @param isNeedPagination - Is need pagination.
    * @returns
    */
-  public getParams(pagination: Pagination, filterMap: Map<string, string>, isNeedPagination = true): HttpParams {
-    let httpParams = new HttpParams({ encoder: new CustomHttpParameterCodecDirective() });
+  public getParams(
+    pagination: Pagination,
+    filterMap: Map<string, string>,
+    isNeedPagination = true,
+  ): HttpParams {
+    let httpParams = new HttpParams({
+      encoder: new CustomHttpParameterCodecDirective(),
+    });
     if (isNeedPagination) {
-      httpParams = httpParams.set('page', pagination.page.pageIndex.toString());
-      httpParams = httpParams.set('size', pagination.page.pageSize.toString());
+      httpParams = httpParams.set("page", pagination.page.pageIndex.toString());
+      httpParams = httpParams.set("size", pagination.page.pageSize.toString());
     }
     if (isPresent(pagination.sort) && isPresent(pagination.sort.active)) {
-      httpParams = httpParams.set('sort', `${pagination.sort.active},${pagination.sort.direction}`);
+      httpParams = httpParams.set(
+        "sort",
+        `${pagination.sort.active},${pagination.sort.direction}`,
+      );
     }
     if (pagination.searchColumn && isPresentString(pagination.searchValue)) {
-      httpParams = httpParams.set(pagination.searchColumn, String(pagination.searchValue).trim());
+      httpParams = httpParams.set(
+        pagination.searchColumn,
+        String(pagination.searchValue).trim(),
+      );
     }
     if (filterMap.size > 0) {
       filterMap.forEach((value: string, key: string) => {
@@ -79,5 +129,4 @@ export class PaginationService {
     }
     return httpParams;
   }
-
 }

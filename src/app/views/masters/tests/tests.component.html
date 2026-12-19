@@ -98,6 +98,14 @@
                                 </mat-cell>
                             </ng-container>
 
+                            <ng-container matColumnDef="groupCode">
+                                <mat-header-cell *matHeaderCellDef> Group Code
+                                </mat-header-cell>
+                                <mat-cell *matCellDef="let element">
+                                    <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.groupCode}} </span>
+                                </mat-cell>
+                            </ng-container>
+
                             <ng-container matColumnDef="active">
                                 <mat-header-cell *matHeaderCellDef riFxLayoutAlign="end center">Action
                                 </mat-header-cell>
@@ -135,4 +143,4 @@
         </mat-card>
     </div>
 </div>
-<router-outlet #outlet="outlet" (deactivate)="resetPage()"></router-outlet>
+<router-outlet #outlet="outlet"></router-outlet>

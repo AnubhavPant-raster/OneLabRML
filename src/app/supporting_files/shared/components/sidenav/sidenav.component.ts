@@ -11,6 +11,7 @@ import { LayoutService } from '../../services/layout.service';
 import { refreshUrl } from '../../util/constants';
 import { Observable } from 'rxjs';
 import { ThemeService } from '../../services/theme.service';
+import { RoleService } from '../../services/role.service';
 
 
 
@@ -40,7 +41,8 @@ export class SidenavComponent implements OnInit, OnChanges {
     private gettersService: GettersService,
     private layout: LayoutService,
     private authService: AuthService,
-    private paginationService: PaginationService) {
+    private paginationService: PaginationService,
+    public roleService:RoleService) {
     // this.http.get('./assets/json/menu-dto.json').subscribe((data: any) => {
     //   this.menuDtoList = data;
     //   console.log(data);

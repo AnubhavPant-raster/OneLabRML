@@ -1,5 +1,5 @@
 <div class="company-container" riFxLayout="row" cdkTrapFocus>
-    <!-- <form autocomplete="off" riFxLayout="column" class="filter-container" #companyFilters="ngForm"
+  <!-- <form autocomplete="off" riFxLayout="column" class="filter-container" #companyFilters="ngForm"
         (ngSubmit)="applyFilter()">
         <mat-card riFxLayout="column" riFxFlex>
             <div riFxLayout="row">
@@ -68,11 +68,11 @@
 
         </mat-card>
     </form> -->
-    <div riFxLayout="column" riFxFlex class="pms-content-container">
-        <mat-card riFxLayout="column" riFxFlex>
-            <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
-                <!-- Todo - Unused icon will be used in future -->
-                <!-- <button mat-mini-fab class="fab-button white-bg" type="button">
+  <div riFxLayout="column" riFxFlex class="pms-content-container">
+    <mat-card riFxLayout="column" riFxFlex>
+      <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
+        <!-- Todo - Unused icon will be used in future -->
+        <!-- <button mat-mini-fab class="fab-button white-bg" type="button">
                                         <span class="icon icon-print"></span>
                                     </button>
                                     <button mat-mini-fab class="fab-button white-bg" type="button">
@@ -81,107 +81,192 @@
                                     <button mat-mini-fab class="fab-button white-bg" type="button">
                                         <span class="icon icon-cloud-down"></span>
                                     </button> -->
-                <button mat-mini-fab class="fab-button white-bg" matTooltip="Add Company" type="button"
-                    (click)="addOrEditBlock(true,null)">
-                    <span class="icon icon-plus"></span>
-                </button>
-                <button type="button" matTooltip="filterApplied" mat-mini-fab class="fab-button white-bg"
-                    riFxShow.gt-md="false" riFxShow.lt-lg="true">
-                    <span class="icon icon-filter"></span>
-                </button>
-            </div>
+        <button
+          mat-mini-fab
+          class="fab-button white-bg"
+          matTooltip="Add Company"
+          type="button"
+          (click)="addOrEditBlock(true, null)"
+        >
+          <span class="icon icon-plus"></span>
+        </button>
+        <button
+          type="button"
+          matTooltip="filterApplied"
+          mat-mini-fab
+          class="fab-button white-bg"
+          riFxShow.gt-md="false"
+          riFxShow.lt-lg="true"
+        >
+          <span class="icon icon-filter"></span>
+        </button>
+      </div>
 
-            <div riFxLayout="column" riFxFlex class="pms-content-container">
-
-                <div class="table-filter">
-                    <div riFxLayout="row" riFxLayoutGap="15px">
-                        <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60">
-                        </div>
-                    </div>
-                    <div riFxLayout="row" riFxLayoutGap="40px" riFxLayoutAlign="space-between center">
-                        <mat-form-field riFxFlex="30">
-                            <mat-label>Search</mat-label>
-                            <input class="custom-input" (keyup)="searchPage($event)" matInput #inputRef>
-                        </mat-form-field>
-                        <mat-paginator [length]="pageable.totalElements" [pageSize]="pageable.size"
-                            [pageSizeOptions]="pagination.pageSizeOptions" #paginator>
-                        </mat-paginator>
-                    </div>
-                </div>
-                <div class="pms-table" riFxLayout="column" riFxFlex #sort matSort [matSortActive]="defaultSortColumn"
-                    matSortDisableClear matSortDirection="asc">
-                    <mat-progress-bar mode="indeterminate" *ngIf="loading | async"></mat-progress-bar>
-                    <ng-scrollbar class="ng-scrollbar" visibility="hover">
-                        <div *ngIf="pagination.dataList$ | async as companies">
-                            <mat-table [dataSource]="companies" class="mat-table secondary-table">
-                                <!-- Serial number Column -->
-                                <ng-container matColumnDef="id">
-                                    <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> #
-                                    </mat-header-cell>
-                                    <mat-cell *matCellDef="let element ; let i = index" riFxFlex="5"
-                                        riFxLayoutAlign="end center">
-                                        {{pageable.number * pageable.size + i+1}}
-                                        <!-- {{element.id}} -->
-                                    </mat-cell>
-                                </ng-container>
-                                <!-- Company Column -->
-                                <ng-container matColumnDef="name">
-                                    <mat-header-cell *matHeaderCellDef [mat-sort-header]="defaultSortColumn"> Company
-                                    </mat-header-cell>
-                                    <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
-                                </ng-container>
-                                <!-- Code Column -->
-                                <ng-container matColumnDef="code">
-                                    <mat-header-cell *matHeaderCellDef> Code </mat-header-cell>
-                                    <mat-cell *matCellDef="let element"> {{element.code}} </mat-cell>
-                                </ng-container>
-                                <!-- Branch Column -->
-                                <ng-container matColumnDef="branch">
-                                    <mat-header-cell *matHeaderCellDef> Branch </mat-header-cell>
-                                    <mat-cell *matCellDef="let element"> {{element.city}} </mat-cell>
-                                </ng-container>
-                                <!-- PriceBook Column -->
-                                <ng-container matColumnDef="type">
-                                    <mat-header-cell *matHeaderCellDef> PriceBook </mat-header-cell>
-                                    <mat-cell *matCellDef="let element"> {{element.materialPriceBook?.name}} </mat-cell>
-                                </ng-container>
-                                <!-- Active Column -->
-                                <ng-container matColumnDef="active">
-                                    <mat-header-cell *matHeaderCellDef
-                                        riFxLayoutAlign="end center">Action</mat-header-cell>
-                                    <mat-cell *matCellDef="let element" riFxLayoutGap="5px"
-                                        riFxLayoutAlign="end center">
-                                        <mat-slide-toggle [checked]='element.active' [hideIcon]="true"
-                                            (change)="activeInactiveClick(element, $event)"></mat-slide-toggle>
-                                        <button mat-icon-button type="button" class=" small-icon-button"
-                                            (click)="addOrEditBlock(false,element)">
-                                            <mat-icon fontSet="icon" class="icon icon-edit"></mat-icon>
-                                        </button>
-                                        <!-- <button mat-icon-button type="button" class="small-icon-button"
+      <div riFxLayout="column" riFxFlex class="pms-content-container">
+        <div class="table-filter">
+          <div riFxLayout="row" riFxLayoutGap="15px">
+            <div riFxLayout="row" riFxLayoutGap="15px" riFxFlex="60"></div>
+          </div>
+          <div
+            riFxLayout="row"
+            riFxLayoutGap="40px"
+            riFxLayoutAlign="space-between center"
+          >
+            <mat-form-field riFxFlex="30">
+              <mat-label>Search</mat-label>
+              <input
+                class="custom-input"
+                (keyup)="searchPage($event)"
+                matInput
+                #inputRef
+              />
+            </mat-form-field>
+            <mat-paginator
+              [length]="pageable.totalElements"
+              [pageSize]="pageable.size"
+              [pageSizeOptions]="pagination.pageSizeOptions"
+              #paginator
+            >
+            </mat-paginator>
+          </div>
+        </div>
+        <div
+          class="pms-table"
+          riFxLayout="column"
+          riFxFlex
+          #sort
+          matSort
+          [matSortActive]="defaultSortColumn"
+          matSortDisableClear
+          matSortDirection="asc"
+        >
+          <mat-progress-bar
+            mode="indeterminate"
+            *ngIf="loading | async"
+          ></mat-progress-bar>
+          <ng-scrollbar class="ng-scrollbar" visibility="hover">
+            <div *ngIf="pagination.dataList$ | async as companies">
+              <mat-table
+                [dataSource]="companies"
+                class="mat-table secondary-table"
+              >
+                <!-- Serial number Column -->
+                <ng-container matColumnDef="id">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    riFxFlex="5"
+                    riFxLayoutAlign="end center"
+                  >
+                    #
+                  </mat-header-cell>
+                  <mat-cell
+                    *matCellDef="let element; let i = index"
+                    riFxFlex="5"
+                    riFxLayoutAlign="end center"
+                  >
+                    {{ pageable.number * pageable.size + i + 1 }}
+                    <!-- {{element.id}} -->
+                  </mat-cell>
+                </ng-container>
+                <!-- Company Column -->
+                <ng-container matColumnDef="name">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    [mat-sort-header]="defaultSortColumn"
+                  >
+                    Company
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.name }}
+                  </mat-cell>
+                </ng-container>
+                <!-- Code Column -->
+                <ng-container matColumnDef="code">
+                  <mat-header-cell *matHeaderCellDef> Code </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.code }}
+                  </mat-cell>
+                </ng-container>
+                <!-- Branch Column -->
+                <ng-container matColumnDef="branch">
+                  <mat-header-cell *matHeaderCellDef> Branch </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.city }}
+                  </mat-cell>
+                </ng-container>
+                <!-- PriceBook Column -->
+                <ng-container matColumnDef="type">
+                  <mat-header-cell *matHeaderCellDef>
+                    PriceBook
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.materialPriceBook?.name }}
+                  </mat-cell>
+                </ng-container>
+                <!-- Active Column -->
+                <ng-container matColumnDef="active">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    riFxLayoutAlign="end center"
+                    >Action</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                    riFxLayoutGap="5px"
+                    riFxLayoutAlign="end center"
+                  >
+                    <mat-slide-toggle
+                      [checked]="element.active"
+                      [hideIcon]="true"
+                      (change)="activeInactiveClick(element, $event)"
+                    ></mat-slide-toggle>
+                    <button
+                      mat-icon-button
+                      type="button"
+                      class="small-icon-button"
+                      (click)="addOrEditBlock(false, element)"
+                    >
+                      <mat-icon
+                        fontSet="icon"
+                        class="icon icon-edit"
+                      ></mat-icon>
+                    </button>
+                    <!-- <button mat-icon-button type="button" class="small-icon-button"
                                             (click)="delete(element)">
                                             <mat-icon fontSet="icon" class="icon icon-trash"></mat-icon>
                                         </button> -->
-                                    </mat-cell>
-                                </ng-container>
-                                <mat-header-row *matHeaderRowDef="displayedColumns ; sticky:true"></mat-header-row>
-                                <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;" lisRowHighlight
-                                    [scrollBar]="scrollRef" [paginationTriggered]="company"
-                                    [ngClass]="{'active-record': i === 0 && pagination.isHighlight || company === row}">
-                                </mat-row>
-                            </mat-table>
+                  </mat-cell>
+                </ng-container>
+                <mat-header-row
+                  *matHeaderRowDef="displayedColumns; sticky: true"
+                ></mat-header-row>
+                <mat-row
+                  *matRowDef="let row; columns: displayedColumns; let i = index"
+                  lisRowHighlight
+                  [scrollBar]="scrollRef"
+                  [paginationTriggered]="company"
+                  [ngClass]="{
+                    'active-record':
+                      (i === 0 && pagination.isHighlight) || company === row,
+                  }"
+                >
+                </mat-row>
+              </mat-table>
 
-                            <ng-container *ngIf="companies.length === 0">
-                                <lis-no-items-found class="no-data-available"></lis-no-items-found>
-                            </ng-container>
-                        </div>
-                    </ng-scrollbar>
-                    <!-- <div riFxFlex="row" *ngIf="dataSource.data.length <= 0" riFxFlexAlign="center center ">
+              <ng-container *ngIf="companies.length === 0">
+                <lis-no-items-found
+                  class="no-data-available"
+                ></lis-no-items-found>
+              </ng-container>
+            </div>
+          </ng-scrollbar>
+          <!-- <div riFxFlex="row" *ngIf="dataSource.data.length <= 0" riFxFlexAlign="center center ">
                         <div riFxLayout="column" riFxLayoutAlign="center center" class="table-no-data">
                             <h2>No Companies Available</h2>
                         </div>
                     </div> -->
-                </div>
-            </div>
-        </mat-card>
-    </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
 </div>

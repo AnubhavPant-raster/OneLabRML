@@ -7,6 +7,7 @@
   <span class="mat-headline-4" riFxFlex>{{ setTitle(componentName) }}</span>
 </div>
 
+
 <div class="breadcrumb-container" riFxLayout="row" riFxLayoutAlign="start center">
   <span class="breadcrumb-inactive"> {{ moduleName }} </span>
   <ng-container *ngIf="moduleArray?.length > 0">
@@ -20,4 +21,7 @@
   </ng-container>
   <span class="arrow-icon icon icon-chevron-right"></span>
   <span class="breadcrumb-active"> {{ componentName?.toString() | titlecase }} </span>
+
+  
+
 </div>

@@ -19,7 +19,7 @@
 
     <ul *ngIf="menuDtoList.length > 1" appDropdown class="sidenav-menu-list">
       <li (click)="toggleCollapse()" *ngFor="let item of menuDtoList" appDropdownLink routerLinkActive="open">
-        <ng-container *ngIf="item?.subMenuList?.length > 0">
+        <ng-container *ngIf="item?.subMenuList?.length > 0 && item?.menu?.active === true">
           <a riFxLayout="row" riFxLayoutAlign="center center" appDropdownToggle matRipple>
             <button type="button" class="sidenav-icon-button icon-button">
               <span class="icon {{item.menu?.icon}}"></span>

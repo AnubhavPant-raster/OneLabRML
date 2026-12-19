@@ -39,7 +39,6 @@
   padding: 0px !important;
 }
 
-
 .license-status {
   display: inline-flex;
   align-items: center;
@@ -54,25 +53,25 @@
   white-space: nowrap;
   line-height: 1.2;
   margin-top: 3px;
-  margin-right: 10px; 
+  margin-right: 10px;
 }
 
 .license-green {
-  background-color: rgba(0, 180, 0, 0.12);
-  color: #008000;
-  border: 1px solid rgba(0, 128, 0, 0.3);
+  background-color: rgba(11, 230, 11, 0.664);
+  color: #272727;
+  border: 1px solid rgba(0, 128, 0, 0.808);
 }
 
 .license-yellow {
-  background-color: rgba(255, 200, 0, 0.15);
-  color: #b88600;
-  border: 1px solid rgba(255, 174, 0, 0.4);
+  background-color: rgba(211, 167, 10, 0.801);
+  color: #272727;
+  border: 1px solid rgba(71, 49, 1, 0.116);
 }
 
 .license-red {
-  background-color: rgba(255, 0, 0, 0.15);
-  color: #b30000;
-  border: 1px solid rgba(255, 0, 0, 0.35);
+  background-color: rgba(201, 5, 5, 0.753);
+  color: #272727;
+  border: 1px solid rgba(121, 0, 0, 0.35);
 }
 
 @media (max-width: 1200px) {
@@ -94,7 +93,6 @@
   .license-status {
     font-size: 0.65rem;
     padding: 1px 5px;
-
 
     margin-top: 1px;
   }

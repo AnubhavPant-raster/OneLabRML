@@ -355,5 +355,10 @@ $dark-theme: mat.define-light-theme(
         background-color: rgba($white-clr, 0.1);
       }
     }
+
+    .user-rating {
+      color: $white-clr !important;
+      background-color: $dark-theme-clr !important;
+    }
   }
 }

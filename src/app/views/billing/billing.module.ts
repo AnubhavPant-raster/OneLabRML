@@ -27,6 +27,8 @@ import { BillingRoutingModule } from './billing-routing.module';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { A11yModule } from '@angular/cdk/a11y';
 import { MatMenuModule } from '@angular/material/menu';
+import { BillViewDialogComponent } from './bill-view-dialog/bill-view-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 
@@ -34,7 +36,8 @@ import { MatMenuModule } from '@angular/material/menu';
   declarations: [
     CashBillEntryComponent,
     BillExplorerComponent,
-    ReceiptExplorerComponent
+    ReceiptExplorerComponent,
+    BillViewDialogComponent
   ],
   imports: [
     BillingRoutingModule,
@@ -43,6 +46,7 @@ import { MatMenuModule } from '@angular/material/menu';
     FormsModule,
     ReactiveFormsModule,
     MatInputModule,
+    MatDialogModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatSelectModule,

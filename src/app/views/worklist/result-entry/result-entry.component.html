@@ -1,67 +1,125 @@
-<div class="result-entry-container pms-content-container" riFxLayout="column" riFxFlexFill cdkTrapFocus>
+<div
+  class="result-entry-container pms-content-container"
+  riFxLayout="column"
+  riFxFlexFill
+  cdkTrapFocus
+>
   <mat-card riFxLayout="column" riFxFlex>
     <div riFxLayout="row" riFxLayoutAlign="end center" class="fab-menu">
       <div riFxLayout="row" riFxFlex="20" riFxLayoutAlign="end center">
-
-        <button *appRoleBased="['Result Entry']" mat-mini-fab class="fab-button white-bg" type="button"
-          matTooltip="Save" (click)="save()">
-          <mat-icon fontSet="icon" fontIcon="icon-save">
-          </mat-icon>
+        <button
+          *appRoleBased="['Result Entry']"
+          mat-mini-fab
+          class="fab-button white-bg"
+          type="button"
+          matTooltip="Save"
+          (click)="save()"
+        >
+          <mat-icon fontSet="icon" fontIcon="icon-save"> </mat-icon>
         </button>
 
-        <div *appRoleBased="['Result Confirmed']"
-          matTooltip="{{ confirmDisable ? 'Please save the changes first' : 'Confirm'}}" [matTooltipDisabled]="false">
-          <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="Confirm"
-            [disabled]="confirmDisable" (click)="ConfirmResults()">
-            <mat-icon fontSet="icon" fontIcon="icon-tick-circle">
-            </mat-icon>
+        <div
+          *appRoleBased="['Result Confirmed']"
+          matTooltip="{{
+            confirmDisable ? 'Please save the changes first' : 'Confirm'
+          }}"
+          [matTooltipDisabled]="false"
+        >
+          <button
+            mat-mini-fab
+            class="fab-button white-bg"
+            type="button"
+            matTooltip="Confirm"
+            [disabled]="confirmDisable"
+            (click)="ConfirmResults()"
+          >
+            <mat-icon fontSet="icon" fontIcon="icon-tick-circle"> </mat-icon>
           </button>
         </div>
 
-        <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="Print">
-          <mat-icon fontSet="icon" fontIcon="icon-print">
-          </mat-icon>
+        <button
+          mat-mini-fab
+          class="fab-button white-bg"
+          type="button"
+          matTooltip="Print"
+          (click)="
+            filterUtil.printUtil.printTemplate(
+              printTemplateEnum,
+              undefined,
+              this.labPatient.number
+            )
+          "
+        >
+          <mat-icon fontSet="icon" fontIcon="icon-print"> </mat-icon>
         </button>
-        <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="Comment">
-          <mat-icon fontSet="icon" fontIcon="icon-bubble">
-          </mat-icon>
+        <button
+          mat-mini-fab
+          class="fab-button white-bg"
+          type="button"
+          matTooltip="Comment"
+        >
+          <mat-icon fontSet="icon" fontIcon="icon-bubble"> </mat-icon>
         </button>
-        <button mat-mini-fab class="fab-button white-bg" type="button" matTooltip="Previous History"
-          *appRoleBased="['View Previous Result History']" (click)="viewDeltaCheck()">
-          <mat-icon fontSet="icon" fontIcon="icon-history">
-          </mat-icon>
+        <button
+          mat-mini-fab
+          class="fab-button white-bg"
+          type="button"
+          matTooltip="Previous History"
+          *appRoleBased="['View Previous Result History']"
+          (click)="viewDeltaCheck()"
+        >
+          <mat-icon fontSet="icon" fontIcon="icon-history"> </mat-icon>
         </button>
-        <button mat-mini-fab class="fab-button white-bg" type="button" *appRoleBased="['View Previous Result History']"
-          matTooltip="Previous History Chart" (click)="viewChart()">
+        <button
+          mat-mini-fab
+          class="fab-button white-bg"
+          type="button"
+          *appRoleBased="['View Previous Result History']"
+          matTooltip="Previous History Chart"
+          (click)="viewChart()"
+        >
           <mat-icon> insert_chart</mat-icon>
         </button>
       </div>
     </div>
-    <div riFxLayout="row" class="result-entry-patient-details" riFxLayoutAlign="start start" riFxLayoutGap="30px">
+    <div
+      riFxLayout="row"
+      class="result-entry-patient-details"
+      riFxLayoutAlign="start start"
+      riFxLayoutGap="30px"
+    >
       <!-- <div class="form-column ">
         <button class="custom-icon-button" mat-raised-button>
           <mat-icon fontSet="icon" fontIcon="icon-filter">
           </mat-icon>
         </button>
       </div> -->
-      <div class="form-column ">
-        <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">Lab Number</span>
-        <span class=" dark-text-with-font-weight"
-          riFxLayoutAlign="start center"><span>{{this.labPatient.number}}</span></span>
+      <div class="form-column">
+        <span class="mat-body-2 text-clr" riFxLayoutAlign="start center"
+          >Lab Number</span
+        >
+        <span class="dark-text-with-font-weight" riFxLayoutAlign="start center"
+          ><span>{{ this.labPatient.number }}</span></span
+        >
       </div>
 
-      <div class="form-column ">
-        <span class="mat-body-2 text-clr" riFxLayoutAlign="start center">UHID</span>
-        <span class=" dark-text-with-font-weight"
-          riFxLayoutAlign="start center">{{this.labPatient.patientReferenceNumber}}</span>
+      <div class="form-column">
+        <span class="mat-body-2 text-clr" riFxLayoutAlign="start center"
+          >UHID</span
+        >
+        <span
+          class="dark-text-with-font-weight"
+          riFxLayoutAlign="start center"
+          >{{ this.labPatient.patientReferenceNumber }}</span
+        >
       </div>
 
       <div class="form-column" riFxFlex>
         <div riFxLayout="column" riFxLayoutAlign="start start">
           <span class="mat-body-2 text-clr">Patient Info</span>
           <span class="dark-text-with-font-weight">
-            {{this.labPatient.patientName}}|
-            AGE: {{ labPatient.patientAge }} |
+            {{ this.labPatient.patientName }}| AGE:
+            {{ labPatient.patientAge }} |
             {{ labPatient.patientSex }}
           </span>
         </div>
@@ -72,89 +130,149 @@
       <mat-expansion-panel hideToggle #panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            <span class="mat-body-2 txt-light-20D  panel-header" [class.hidden]="panel.expanded">Sample And
-              Package Details</span>
-            <span class="menu-caret  txt-light-20D  icon icon-chevron-right ml-15" [class.rotate]="panel.expanded"
-              style="font-size: 9px;"></span>
+            <span
+              class="mat-body-2 txt-light-20D panel-header"
+              [class.hidden]="panel.expanded"
+              >Sample And Package Details</span
+            >
+            <span
+              class="menu-caret txt-light-20D icon icon-chevron-right ml-15"
+              [class.rotate]="panel.expanded"
+              style="font-size: 9px"
+            ></span>
           </mat-panel-title>
           <mat-panel-description> </mat-panel-description>
           <!-- <div class="mat-body-2 dark-text panel-header"></div> -->
         </mat-expansion-panel-header>
 
         <mat-tab-group class="custom-tab-group" riFxFlex riFxLayoutGap="20px">
-
           <mat-tab label="Service Items">
-            <ng-scrollbar class="ng-scrollbar  min-table " riFxLayout="column" riFxFlex>
-              <mat-table class="border-table secondary-table" [dataSource]="billItemDataSource">
+            <ng-scrollbar
+              class="ng-scrollbar min-table"
+              riFxLayout="column"
+              riFxFlex
+            >
+              <mat-table
+                class="border-table secondary-table"
+                [dataSource]="billItemDataSource"
+              >
                 <!-- Sample Column -->
                 <ng-container matColumnDef="id">
                   <mat-header-cell *matHeaderCellDef># </mat-header-cell>
-                  <mat-cell *matCellDef="let element ; let i = index;"> {{i + 1}}</mat-cell>
+                  <mat-cell *matCellDef="let element; let i = index">
+                    {{ i + 1 }}</mat-cell
+                  >
                 </ng-container>
 
                 <ng-container matColumnDef="code">
-                  <mat-header-cell *matHeaderCellDef>Material Code</mat-header-cell>
-                  <mat-cell *matCellDef="let element ; let i = index;"> {{element.material.code??'---'}}</mat-cell>
+                  <mat-header-cell *matHeaderCellDef
+                    >Material Code</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element; let i = index">
+                    {{ element.material.code ?? "---" }}</mat-cell
+                  >
                 </ng-container>
 
                 <!-- Type Column -->
                 <ng-container matColumnDef="PackageName">
-                  <mat-header-cell *matHeaderCellDef> Package Name</mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.materialName??'---'}} </mat-cell>
+                  <mat-header-cell *matHeaderCellDef>
+                    Package Name</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    {{ element.materialName ?? "---" }}
+                  </mat-cell>
                 </ng-container>
 
-                <mat-header-row *matHeaderRowDef="displayedColumnsForMaterial; sticky: true;"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedColumnsForMaterial;"></mat-row>
+                <mat-header-row
+                  *matHeaderRowDef="displayedColumnsForMaterial; sticky: true"
+                ></mat-header-row>
+                <mat-row
+                  *matRowDef="let row; columns: displayedColumnsForMaterial"
+                ></mat-row>
               </mat-table>
               <ng-container *ngIf="labPatientSampleDataSource.length === 0">
-                <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                <lis-no-items-found
+                  class="no-data-available"
+                ></lis-no-items-found>
               </ng-container>
             </ng-scrollbar>
           </mat-tab>
 
           <mat-tab label="Sample Numbers">
-            <ng-scrollbar class="ng-scrollbar  min-table " riFxLayout="column" riFxFlex>
-              <mat-table class="border-table secondary-table" [dataSource]="labPatientSampleDataSource">
+            <ng-scrollbar
+              class="ng-scrollbar min-table"
+              riFxLayout="column"
+              riFxFlex
+            >
+              <mat-table
+                class="border-table secondary-table"
+                [dataSource]="labPatientSampleDataSource"
+              >
                 <!-- Sample Column -->
                 <ng-container matColumnDef="sample">
-                  <mat-header-cell *matHeaderCellDef> Sample # </mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.number}} </mat-cell>
+                  <mat-header-cell *matHeaderCellDef>
+                    Sample #
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.number }}
+                  </mat-cell>
                 </ng-container>
 
                 <!-- Type Column -->
                 <ng-container matColumnDef="type">
                   <mat-header-cell *matHeaderCellDef> Type </mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.sampleType.name??'---'}} </mat-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.sampleType.name ?? "---" }}
+                  </mat-cell>
                 </ng-container>
 
                 <!-- Status Column -->
                 <ng-container matColumnDef="status">
                   <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
-                  <mat-cell *matCellDef="let element"><span> {{getsampleStatus(element.status)}}</span>
+                  <mat-cell *matCellDef="let element"
+                    ><span> {{ getsampleStatus(element.status) }}</span>
                   </mat-cell>
                 </ng-container>
 
                 <!-- Received Time Column -->
                 <ng-container matColumnDef="receivedTime">
-                  <mat-header-cell *matHeaderCellDef> Sample Received Time </mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.createdTime | dateFormatPipe}} </mat-cell>
+                  <mat-header-cell *matHeaderCellDef>
+                    Sample Received Time
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.createdTime | dateFormatPipe }}
+                  </mat-cell>
                 </ng-container>
 
                 <ng-container matColumnDef="totaltest">
-                  <mat-header-cell *matHeaderCellDef> Total Tests </mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.totalTests??'---'}} </mat-cell>
+                  <mat-header-cell *matHeaderCellDef>
+                    Total Tests
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.totalTests ?? "---" }}
+                  </mat-cell>
                 </ng-container>
 
                 <ng-container matColumnDef="totalresult">
-                  <mat-header-cell *matHeaderCellDef> Total Results </mat-header-cell>
-                  <mat-cell *matCellDef="let element"> {{element.totalResults??'---'}} </mat-cell>
+                  <mat-header-cell *matHeaderCellDef>
+                    Total Results
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    {{ element.totalResults ?? "---" }}
+                  </mat-cell>
                 </ng-container>
 
-                <mat-header-row *matHeaderRowDef="displayedColumns1; sticky: true;"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+                <mat-header-row
+                  *matHeaderRowDef="displayedColumns1; sticky: true"
+                ></mat-header-row>
+                <mat-row
+                  *matRowDef="let row; columns: displayedColumns1"
+                ></mat-row>
               </mat-table>
               <ng-container *ngIf="labPatientSampleDataSource.length === 0">
-                <lis-no-items-found class="no-data-available"></lis-no-items-found>
+                <lis-no-items-found
+                  class="no-data-available"
+                ></lis-no-items-found>
               </ng-container>
             </ng-scrollbar>
           </mat-tab>
@@ -166,94 +284,192 @@
       <div riFxLayout="row">
         <h3 class="mat-headline form-column">Tests</h3>
       </div>
-      <mat-progress-bar [mode]="'indeterminate'" *ngIf="loadData"></mat-progress-bar>
-      <ng-scrollbar class="ng-scrollbar " riFxLayout="column" riFxFlex>
-        <mat-table class="result-entry-table pms-table  secondary-table" [dataSource]="labPatientSampleItemDataSource">
+      <mat-progress-bar
+        [mode]="'indeterminate'"
+        *ngIf="loadData"
+      ></mat-progress-bar>
+      <ng-scrollbar class="ng-scrollbar" riFxLayout="column" riFxFlex>
+        <mat-table
+          class="result-entry-table pms-table secondary-table"
+          [dataSource]="labPatientSampleItemDataSource"
+        >
           <ng-container matColumnDef="status">
-            <mat-header-cell *matHeaderCellDef riFxFlex="1" riFxLayoutAlign="start center">
+            <mat-header-cell
+              *matHeaderCellDef
+              riFxFlex="1"
+              riFxLayoutAlign="start center"
+            >
             </mat-header-cell>
-            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="1" riFxLayout="row" riFxLayout="start center">
-              <div class="cursor-ptr result-status" riFxFlex="5px" style="width: 10px;" riFxLayoutAlign="center center"
-                [matTooltip]=" element?.status === 4 ?'Confirmed':''"
-                [ngStyle]="{'background-color': getStatusColor(element?.status)}">
-              </div>
+            <mat-cell
+              *matCellDef="let element; let i = index"
+              riFxFlex="1"
+              riFxLayout="row"
+              riFxLayout="start center"
+            >
+              <div
+                class="cursor-ptr result-status"
+                riFxFlex="5px"
+                style="width: 10px"
+                riFxLayoutAlign="center center"
+                [matTooltip]="element?.status === 4 ? 'Confirmed' : ''"
+                [ngStyle]="{
+                  'background-color': getStatusColor(element?.status),
+                }"
+              ></div>
             </mat-cell>
           </ng-container>
 
           <ng-container matColumnDef="#">
-            <mat-header-cell *matHeaderCellDef riFxFlex="3" riFxLayoutAlign="end center"> #
+            <mat-header-cell
+              *matHeaderCellDef
+              riFxFlex="3"
+              riFxLayoutAlign="end center"
+            >
+              #
             </mat-header-cell>
-            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="3" riFxLayoutAlign="end center">
-              {{i + 1}}
+            <mat-cell
+              *matCellDef="let element; let i = index"
+              riFxFlex="3"
+              riFxLayoutAlign="end center"
+            >
+              {{ i + 1 }}
             </mat-cell>
           </ng-container>
 
           <ng-container matColumnDef="sampleNo">
-            <mat-header-cell *matHeaderCellDef riFxFlex="10"><span class="overflow-ellipsis" hisIsEllipsisActive> Sample
-                No. </span>
+            <mat-header-cell *matHeaderCellDef riFxFlex="10"
+              ><span class="overflow-ellipsis" hisIsEllipsisActive>
+                Sample No.
+              </span>
             </mat-header-cell>
-            <mat-cell *matCellDef="let element; let i = index;" riFxFlex="10">
-              <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.sampleNumber ?? '---'}} </span>
+            <mat-cell *matCellDef="let element; let i = index" riFxFlex="10">
+              <span class="overflow-ellipsis" hisIsEllipsisActive
+                >{{ element.sampleNumber ?? "---" }}
+              </span>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="department">
-            <mat-header-cell *matHeaderCellDef riFxFlex="10" riFxLayoutAlign="start center" hisIsEllipsisActive>
+            <mat-header-cell
+              *matHeaderCellDef
+              riFxFlex="10"
+              riFxLayoutAlign="start center"
+              hisIsEllipsisActive
+            >
               Department
             </mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex="10" class="cursor-ptr"><span class="overflow-ellipsis"
-                hisIsEllipsisActive>
-                {{element.department}} </span>
+            <mat-cell *matCellDef="let element" riFxFlex="10" class="cursor-ptr"
+              ><span class="overflow-ellipsis" hisIsEllipsisActive>
+                {{ element.department }}
+              </span>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="test">
             <mat-header-cell *matHeaderCellDef riFxFlex> Test </mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex><span class="overflow-ellipsis" hisIsEllipsisActive>
-                {{element.testName}} </span> </mat-cell>
+            <mat-cell *matCellDef="let element" riFxFlex
+              ><span class="overflow-ellipsis" hisIsEllipsisActive>
+                {{ element.testName }}
+              </span>
+            </mat-cell>
           </ng-container>
           <ng-container matColumnDef="value">
-            <mat-header-cell *matHeaderCellDef riFxFlex="20"> Result Value </mat-header-cell>
-            <mat-cell *matCellDef="let element,let i = index" riFxFlex="20" #focusDiv>
-              <span class="border-text" tabindex="0"
-                (keydown.enter)="handleEnterKey(element, i); $event.preventDefault()"
-                (click)="openResultValue(element,i)">{{element.result}}</span>
+            <mat-header-cell *matHeaderCellDef riFxFlex="20">
+              Result Value
+            </mat-header-cell>
+            <mat-cell
+              *matCellDef="let element; let i = index"
+              riFxFlex="20"
+              #focusDiv
+            >
+              <span
+                class="border-text"
+                tabindex="0"
+                (keydown.enter)="
+                  handleEnterKey(element, i); $event.preventDefault()
+                "
+                (click)="openResultValue(element, i)"
+                >{{ element.result }}</span
+              >
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="range">
-            <mat-header-cell *matHeaderCellDef riFxFlex="10" riFxLayoutAlign="start center"><span
-                class="overflow-ellipsis" hisIsEllipsisActive>Reference Range </span>
+            <mat-header-cell
+              *matHeaderCellDef
+              riFxFlex="10"
+              riFxLayoutAlign="start center"
+              ><span class="overflow-ellipsis" hisIsEllipsisActive
+                >Reference Range
+              </span>
             </mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex="10" riFxLayoutAlign="start center">
-              <span class="overflow-ellipsis" hisIsEllipsisActive> {{element.referenceRange??'---'}} </span></mat-cell>
+            <mat-cell
+              *matCellDef="let element"
+              riFxFlex="10"
+              riFxLayoutAlign="start center"
+            >
+              <span class="overflow-ellipsis" hisIsEllipsisActive>
+                {{ element.referenceRange ?? "---" }}
+              </span></mat-cell
+            >
           </ng-container>
           <ng-container matColumnDef="unit">
-            <mat-header-cell *matHeaderCellDef riFxFlex="5"> <span class="overflow-ellipsis" hisIsEllipsisActive>Unit
-              </span></mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex="5"> <span class="overflow-ellipsis" hisIsEllipsisActive>
-                {{element.unit??'---'}}</span> </mat-cell>
+            <mat-header-cell *matHeaderCellDef riFxFlex="5">
+              <span class="overflow-ellipsis" hisIsEllipsisActive
+                >Unit
+              </span></mat-header-cell
+            >
+            <mat-cell *matCellDef="let element" riFxFlex="5">
+              <span class="overflow-ellipsis" hisIsEllipsisActive>
+                {{ element.unit ?? "---" }}</span
+              >
+            </mat-cell>
           </ng-container>
           <ng-container matColumnDef="equipment">
             <mat-header-cell *matHeaderCellDef riFxFlex="13">
               <span class="overflow-ellipsis">Methodology/Equipment</span>
             </mat-header-cell>
             <mat-cell *matCellDef="let element" riFxFlex="13">
-              <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.methodology}} </span>
+              <span class="overflow-ellipsis" hisIsEllipsisActive
+                >{{ element.methodology }}
+              </span>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="comment">
-            <mat-header-cell *matHeaderCellDef riFxFlex="7"> Comment </mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex="7"> <span class="overflow-ellipsis"
-                hisIsEllipsisActive>{{element.comment ?? '---'}}</span></mat-cell>
+            <mat-header-cell *matHeaderCellDef riFxFlex="7">
+              Comment
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element" riFxFlex="7">
+              <span class="overflow-ellipsis" hisIsEllipsisActive>{{
+                element.comment ?? "---"
+              }}</span></mat-cell
+            >
           </ng-container>
 
           <ng-container matColumnDef="action">
-            <mat-header-cell *matHeaderCellDef riFxFlex="5" riFxLayoutAlign="end center"> Action </mat-header-cell>
-            <mat-cell *matCellDef="let element" riFxFlex="5" riFxLayoutAlign="end center">
-              <button mat-icon-button type="button" class="small-icon-button" [matMenuTriggerFor]="menu"><mat-icon
-                  fontSet="icon" fontIcon="icon-ellipsis-vertical">
+            <mat-header-cell
+              *matHeaderCellDef
+              riFxFlex="5"
+              riFxLayoutAlign="end center"
+            >
+              Action
+            </mat-header-cell>
+            <mat-cell
+              *matCellDef="let element"
+              riFxFlex="5"
+              riFxLayoutAlign="end center"
+            >
+              <button
+                mat-icon-button
+                type="button"
+                class="small-icon-button"
+                [matMenuTriggerFor]="menu"
+              >
+                <mat-icon fontSet="icon" fontIcon="icon-ellipsis-vertical">
                 </mat-icon>
               </button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item (click)="openMethodologyChangeDialog(element)">
+                <button
+                  mat-menu-item
+                  (click)="openMethodologyChangeDialog(element)"
+                >
                   <!-- <span class="icon icon-exchange icon-19 mr-15"></span> -->
                   <span class="mat-body-2">Change Methodology</span>
                 </button>
@@ -261,20 +477,33 @@
                   <mat-icon>close</mat-icon>
                   <span class="mat-body-2">Cancel test</span>
                 </button> -->
-              </mat-menu></mat-cell>
+              </mat-menu></mat-cell
+            >
           </ng-container>
 
-          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
-          <mat-row *matRowDef="let row; columns: displayedColumns;let i = index;"
-            [ngClass]="{'status-completed': row.status === 4}"
-            [ngClass]="{'active-record': i === 0 && pagination.isHighlight || sampleItemDto.id === row.id}"></mat-row>
+          <mat-header-row
+            *matHeaderRowDef="displayedColumns; sticky: true"
+          ></mat-header-row>
+          <mat-row
+            *matRowDef="let row; columns: displayedColumns; let i = index"
+            [ngClass]="{ 'status-completed': row.status === 4 }"
+            [ngClass]="{
+              'active-record':
+                (i === 0 && pagination.isHighlight) ||
+                sampleItemDto.id === row.id,
+            }"
+          ></mat-row>
         </mat-table>
       </ng-scrollbar>
       <div riFxLayout="row" riFxLayoutAlign="start start">
-        <h1 class="mat-body-2">Remarks: </h1>
+        <h1 class="mat-body-2">Remarks:</h1>
         <div class="ml-10" riFxFlex>
-          <textarea class="default-input full-width" rows="2" [formControl]="remarksControl"
-            [defaultValue]="''"></textarea>
+          <textarea
+            class="default-input full-width"
+            rows="2"
+            [formControl]="remarksControl"
+            [defaultValue]="''"
+          ></textarea>
         </div>
       </div>
     </form>
@@ -282,11 +511,15 @@
 
   <div riFxLayoutGap="10px" class="status mt-10" riFxLayoutAlign="start center">
     <div class="status-item" *ngFor="let status of labPatientSampleItemStatus">
-      <span class="status-box" [ngStyle]="{'background-color': getStatusColor(status.key)}"></span>
+      <span
+        class="status-box"
+        [ngStyle]="{ 'background-color': getStatusColor(status.key) }"
+      ></span>
       <span>{{ status.value }}</span>
     </div>
   </div>
 
-  <div class="spinner-container " riFxLayout="column" *ngIf="saveSpinner">
+  <div class="spinner-container" riFxLayout="column" *ngIf="saveSpinner">
     <lis-loading-spinner [loadingText]="'Loading...'"></lis-loading-spinner>
   </div>
+</div>

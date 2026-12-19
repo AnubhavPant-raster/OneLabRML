@@ -40,7 +40,7 @@ export class ResultAndReportComponent extends AbstractMastersDirective implement
   public rasterInit!: RasterInit;
   public matcher = new MyErrorStateMatcher();
   public onChangeFilterApply = true;
-  public displayedColumns: string[] = ['id', 'date', 'labNumber', 'patient', 'test', 'department', 'location', 'status'];
+  public displayedColumns: string[] = ['id', 'date','uhid', 'labNumber', 'patient', 'test', 'department', 'location', 'status'];
   private pendingTestReportUrl = lisBaseUrl + 'getResultAndReport';
   public hideFilters!: boolean;
   public exportTemplateEnum = PrintTemplateEnum.resultAndReport;

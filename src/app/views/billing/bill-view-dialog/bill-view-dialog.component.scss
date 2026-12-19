@@ -1,0 +1,45 @@
+.dialog-content {
+  height: 100%;
+  padding: 10px;
+}
+
+h2{
+  color: #f0f0f0 !important;
+}
+
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.bill-box,
+.bill-items-box {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fafafa;
+}
+
+.bill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bill-table th,
+.bill-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.bill-table th {
+  background: #f0f0f0;
+}

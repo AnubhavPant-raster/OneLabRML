@@ -1,0 +1,52 @@
+<div class="feedback-dialog">
+  <h2 mat-dialog-title>Share Your Feedback</h2>
+
+  <mat-dialog-content>
+    <p class="feedback-message">
+      How would you rate your experience with OneLab?
+    </p>
+
+    <div class="rating-stars">
+      <button
+        type="button"
+        *ngFor="let star of stars"
+        class="star-button"
+        [class.selected]="star <= rating"
+        [disabled]="star < 4"
+        (click)="setRating(star)"
+        [attr.aria-label]="'Rate ' + star + ' out of 5 stars'"
+      >
+        <mat-icon>{{ star <= rating ? "star" : "star_border" }}</mat-icon>
+      </button>
+    </div>
+
+    <p class="rating-label">{{ rating }} out of 5 stars</p>
+
+    <mat-form-field appearance="outline" class="feedback-field">
+      <mat-label>Tell us more (Optional)</mat-label>
+      <textarea
+        matInput
+        [(ngModel)]="description"
+        rows="4"
+        placeholder="Write your feedback here..."
+      >
+      </textarea>
+    </mat-form-field>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="rating < 4 || isSubmitting"
+      (click)="submitFeedback()"
+    >
+      {{ isSubmitting ? "Submitting..." : "Submit & Logout" }}
+    </button>
+
+    <button mat-button class="cancel" (click)="closeDialog()">Cancel</button>
+  </mat-dialog-actions>
+</div>

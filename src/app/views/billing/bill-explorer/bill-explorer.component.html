@@ -254,6 +254,12 @@
                   </mat-icon>
                 </button>
                 <mat-menu #menu="matMenu">
+
+                  <button mat-menu-item type="button" [disabled]="element.canceled" (click)="openBill(element)">
+                    <span class="mat-body-2">Open Bill</span>
+                    <mat-icon fontSet="icon" class="icon icon-new-tab"></mat-icon>
+                  </button>
+
                   <button mat-menu-item *appRoleBased="['Bill Cancel']" type="button" [disabled]="element.canceled"
                     (click)="cancelBill(element)"><span class="mat-body-2">Cancel Bill</span>
                     <mat-icon fontSet="icon" class="icon icon-close"></mat-icon>

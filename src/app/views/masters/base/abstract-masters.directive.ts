@@ -15,7 +15,15 @@
  */
 
 import { FocusKeyManager } from "@angular/cdk/a11y";
-import { AfterViewInit, Directive, HostBinding, OnDestroy, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import {
+  AfterViewInit,
+  Directive,
+  HostBinding,
+  OnDestroy,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from "@angular/core";
 import { AbstractControl, FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { MatPaginator, PageEvent } from "@angular/material/paginator";
@@ -23,15 +31,44 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatSort } from "@angular/material/sort";
 import { TranslateService } from "@ngx-translate/core";
 import { NgScrollbar } from "ngx-scrollbar";
-import { BehaviorSubject, Observable, Subscription, catchError, combineLatest, debounceTime, distinctUntilChanged, exhaustMap, filter, map, of, pairwise, scan, share, startWith, switchMap, takeWhile, tap, timer } from "rxjs";
+import {
+  BehaviorSubject,
+  Observable,
+  Subscription,
+  catchError,
+  combineLatest,
+  debounceTime,
+  distinctUntilChanged,
+  exhaustMap,
+  filter,
+  map,
+  of,
+  pairwise,
+  scan,
+  share,
+  startWith,
+  switchMap,
+  takeWhile,
+  tap,
+  timer,
+} from "rxjs";
 import { isPresentAndHasValue } from "src/app/supporting_files/shared/components/breadcrumb/breadcrumb.component";
 import { FocusDirective } from "src/app/supporting_files/shared/directives/focus-directive.directive";
 import { Page, Pagination } from "src/app/supporting_files/shared/models/page";
 import { HttpCoreApiService } from "src/app/supporting_files/shared/services/common/http-core-api.service";
 import { PaginationService } from "src/app/supporting_files/shared/services/common/pagination.service";
-import { defaultPageSize, minimumOneCharSearch, ten } from "src/app/supporting_files/shared/util/constants";
+import {
+  defaultPageSize,
+  minimumOneCharSearch,
+  ten,
+} from "src/app/supporting_files/shared/util/constants";
 import { RasterInit } from "./raster-init";
-import { isPresentString, isPresentStringType, setDialogConfig, showErrorMessage } from "src/app/supporting_files/shared/util/raster-utils";
+import {
+  isPresentString,
+  isPresentStringType,
+  setDialogConfig,
+  showErrorMessage,
+} from "src/app/supporting_files/shared/util/raster-utils";
 import { isPresent } from "src/app/app.component";
 import { HttpErrorResponse } from "@angular/common/http";
 import { HisUrlType } from "src/app/supporting_files/shared/enums/his-url-type.enum";
@@ -42,26 +79,25 @@ import { ConfirmationDialogComponent } from "src/app/supporting_files/shared/com
 import { DomSanitizer } from "@angular/platform-browser";
 import { LocationService } from "src/app/supporting_files/shared/services/location.service";
 
-
 @Directive()
-export abstract class AbstractMastersDirective implements AfterViewInit, OnDestroy {
-
+export abstract class AbstractMastersDirective
+  implements AfterViewInit, OnDestroy
+{
   // Binding class.full-height to the html component.
-  @HostBinding('class.full-height') fullHeight = true;
+  @HostBinding("class.full-height") fullHeight = true;
 
   // Focus Directive.
-  @ViewChildren(FocusDirective) public focusValidators!: QueryList<FocusDirective>;
+  @ViewChildren(FocusDirective)
+  public focusValidators!: QueryList<FocusDirective>;
 
-
-  @ViewChild('scrollRef') scrollRef!: NgScrollbar;
+  @ViewChild("scrollRef") scrollRef!: NgScrollbar;
 
   // Material data table reference.
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-
   public changeFilterApply = true;
-  public sortedDirection = '';
+  public sortedDirection = "";
 
   public filterUtil!: FilterUtil;
   public keyManager!: FocusKeyManager<FocusDirective>;
@@ -72,7 +108,7 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
   public pagination = new Pagination();
   public defaultPage: PageEvent;
   public matSnackBar: MatSnackBar;
-  public searchInDataTable = new BehaviorSubject<string>('');
+  public searchInDataTable = new BehaviorSubject<string>("");
   public isPresentAndHasValue = isPresentAndHasValue;
   private isRetainInSamePage = true;
   private coreApiServiceAbsMasters: HttpCoreApiService;
@@ -91,28 +127,52 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     translateService?: TranslateService,
     sanitizer?: DomSanitizer,
     // stockLocationService?: LocationService,
-    isPrintUtilNeeded = false) {
-    this.defaultPage = { length: 0, pageIndex: 0, pageSize: defaultPageSize, previousPageIndex: -1 }
-    this.defaultPage = { length: 0, pageIndex: 0, pageSize: defaultPageSize, previousPageIndex: -1 };
+    isPrintUtilNeeded = false,
+  ) {
+    this.defaultPage = {
+      length: 0,
+      pageIndex: 0,
+      pageSize: defaultPageSize,
+      previousPageIndex: -1,
+    };
+    this.defaultPage = {
+      length: 0,
+      pageIndex: 0,
+      pageSize: defaultPageSize,
+      previousPageIndex: -1,
+    };
     if (dialog) {
       this.deleteDialog = dialog;
     }
     if (formBuilder && !isPrintUtilNeeded) {
-      this.filterUtil = new FilterUtil(formBuilder, errorSnackBar, coreApiServiceAbsMasters, true,
-        translateService, paginationServiceAbsMasters,
-        this.pagination);
+      this.filterUtil = new FilterUtil(
+        formBuilder,
+        errorSnackBar,
+        coreApiServiceAbsMasters,
+        true,
+        translateService,
+        paginationServiceAbsMasters,
+        this.pagination,
+      );
     }
     if (formBuilder && isPrintUtilNeeded) {
-      this.filterUtil = new FilterUtil(formBuilder, errorSnackBar, coreApiServiceAbsMasters, true,
-        translateService, paginationServiceAbsMasters,
-        this.pagination, isPrintUtilNeeded, sanitizer, dialog);
+      this.filterUtil = new FilterUtil(
+        formBuilder,
+        errorSnackBar,
+        coreApiServiceAbsMasters,
+        true,
+        translateService,
+        paginationServiceAbsMasters,
+        this.pagination,
+        isPrintUtilNeeded,
+        sanitizer,
+        dialog,
+      );
     }
-
 
     this.coreApiServiceAbsMasters = coreApiServiceAbsMasters;
     this.paginationServiceAbsMasters = paginationServiceAbsMasters;
     this.matSnackBar = errorSnackBar;
-
   }
 
   ngAfterViewInit(): void {
@@ -124,75 +184,118 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     this.subscriptionPage.unsubscribe();
   }
 
-
   /**
-    * @description - Get pageable contents.
-    * @param customDtoAsPageable - Custom dto as pageable.
-    * @param hisUrlType - His url type DESKTOP/WEB based on config settings.
-    */
-  public getPageableContent(customDtoAsPageable?: string, hisUrlType?: HisUrlType) {
-    this.pagination.dataList$ = combineLatest([this.searchTextControl.valueChanges.pipe(startWith([]),
-      debounceTime(300), distinctUntilChanged(), exhaustMap(() => of(this.searchTextControl.value)),
-      map((searchData) => {
-        this.resetPage();
-        return searchData;
-        //  exhaustMap(() => this.searchInDataTable),
-      })), this.filterUtil?.historyFilterFormGroup && this.changeFilterApply ? combineLatest([
-        this.filterUtil.historyFilterFormGroup.valueChanges.pipe(startWith([null]))
-      ]).pipe(debounceTime(200), distinctUntilChanged(), map((filterData) => {
-        this.resetPage();
-        return filterData;
-      })) :
+   * @description - Get pageable contents.
+   * @param customDtoAsPageable - Custom dto as pageable.
+   * @param hisUrlType - His url type DESKTOP/WEB based on config settings.
+   */
+  public getPageableContent(
+    customDtoAsPageable?: string,
+    hisUrlType?: HisUrlType,
+  ) {
+    this.pagination.dataList$ = combineLatest([
+      this.searchTextControl.valueChanges.pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        tap(() => this.resetPage()),
+        startWith(this.searchTextControl.value),
+      ),
+      this.filterUtil?.historyFilterFormGroup && this.changeFilterApply
+        ? combineLatest([
+            this.filterUtil.historyFilterFormGroup.valueChanges.pipe(
+              debounceTime(200),
+              distinctUntilChanged(),
+              tap(() => this.resetPage()),
+              startWith([null]),
+            ),
+          ]).pipe(
+            debounceTime(200),
+            distinctUntilChanged(),
+            map((filterData) => {
+              return filterData;
+            }),
+          )
+        : this.pagination.filterData.pipe(
+            startWith([null]),
+            debounceTime(200),
+            map((filterData) => {
+              this.resetPage();
+              return filterData;
+            }),
+          ),
 
-      this.pagination.filterData.pipe(startWith([null]), debounceTime(200), map((filterData) => {
-        this.resetPage();
-        return filterData;
-      })),
+      this.sort
+        ? this.sort?.sortChange.pipe(
+            debounceTime(200),
+            distinctUntilChanged(),
+            tap(() => {
+              this.sortedDirection = this.sort.direction;
+              this.resetPage();
+            }),
+            startWith({
+              active: this.pagination.activeColumn,
+              direction: this.pagination.direction ?? "asc",
+            }),
+          )
+        : of(null),
 
-    this.sort ? this.sort?.sortChange.pipe(startWith({
-      active: this.pagination.activeColumn,
-      direction: this.pagination.direction ?? 'asc'
-    }), debounceTime(200), distinctUntilChanged(),
-      map((sortData) => {
-        this.sortedDirection = this.sort.direction;
-        this.resetPage();
-        return sortData;
-      })) : of(null),
+      this.paginator
+        ? this.paginator.page.pipe(
+            startWith({
+              length: this.defaultPage.length,
+              pageIndex: this.defaultPage.pageIndex,
+              pageSize: this.defaultPage.pageSize,
+              previousPageIndex: this.defaultPage.previousPageIndex,
+            }),
+            distinctUntilChanged(),
+            tap((pageEvent: PageEvent) => {
+              this.defaultPage = {
+                length: pageEvent.length,
+                pageIndex: pageEvent.pageIndex,
+                pageSize: pageEvent.pageSize,
+                previousPageIndex:
+                  pageEvent.previousPageIndex ?? pageEvent.pageIndex,
+              };
 
-    this.paginator
-      ? this.paginator.page.pipe(
-        startWith({
-          length: 0,
-          pageIndex: 0,
-          pageSize: defaultPageSize,
-          previousPageIndex: -1,
-        }),
-        distinctUntilChanged()
-      )
-      : of(null),
+              if (this.pagination.url) {
+                this.paginationServiceAbsMasters.savePageState(
+                  this.pagination.url,
+                  {
+                    length: pageEvent.length,
+                    pageIndex: pageEvent.pageIndex,
+                    pageSize: pageEvent.pageSize,
+                  },
+                );
+              }
+            }),
+          )
+        : of(null),
     ]).pipe(
       debounceTime(400),
       distinctUntilChanged(),
-      filter(() => (this.filterUtil?.historyFilterFormGroup ? this.filterUtil.historyFilterFormGroup.valid : true)),
-      map((data) => ({ searchText: data[0], filterData: data[1], matSort: data[2], pageEvent: data[3] })),
+      filter(() =>
+        this.filterUtil?.historyFilterFormGroup
+          ? this.filterUtil.historyFilterFormGroup.valid
+          : true,
+      ),
+      map((data) => ({
+        searchText: data[0],
+        filterData: data[1],
+        matSort: data[2],
+        pageEvent: data[3],
+      })),
       switchMap((filterValue) =>
         this.getPageableObservable(
           filterValue as unknown as CombineFilterData,
-          hisUrlType
-        )
+          hisUrlType,
+        ),
       ),
       map((data) => {
         if (data) {
-          this.defaultPage = {
-            length: 0,
-            pageIndex: 0,
-            pageSize: defaultPageSize,
-            previousPageIndex: -1,
-          };
           if (this.scrollRef) {
             this.scrollRef.scrollTo({ top: 0, left: 0 });
           }
-          if ('content' in data) {
+          if ("content" in data) {
             this.pageable = data as Page;
             this.setLastModifiedRecord(this.pagination, data);
             return this.pageable.content as Array<any>;
@@ -205,8 +308,7 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
               this.pagination.nonPageableObj = data;
               this.pageable = data[customDtoAsPageable] as Page;
             }
-            return this.pageable?.content ?? [] as Array<any>;
-
+            return this.pageable?.content ?? ([] as Array<any>);
           }
           // This line is added for RML Lis
           else {
@@ -217,7 +319,7 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
         }
         return [];
       }),
-      share()
+      share(),
     );
 
     // // Subscribe to the observable
@@ -228,34 +330,37 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     // });
   }
 
-
   /**
-  * @description - Filter  list.
-  */
-  public getFilterOptions(filterList: any[], formControl: AbstractControl, departmentObservable: Observable<any[]>) {
+   * @description - Filter  list.
+   */
+  public getFilterOptions(
+    filterList: any[],
+    formControl: AbstractControl,
+    departmentObservable: Observable<any[]>,
+  ) {
     return formControl.valueChanges.pipe(
-      startWith(''),
-      map((inputValue) => this.filterList(filterList, inputValue))
+      startWith(""),
+      map((inputValue) => this.filterList(filterList, inputValue)),
     );
   }
 
   /**
-  * @description - Filter list.
-  * @param filterResult - Array of objects to filter.
-  * @param inputValue - Keyup values used for filtering.
-  */
+   * @description - Filter list.
+   * @param filterResult - Array of objects to filter.
+   * @param inputValue - Keyup values used for filtering.
+   */
   public filterList(filterResult: any[], inputValue: any) {
+    const filterValue =
+      typeof inputValue === "string"
+        ? inputValue.toLowerCase()
+        : typeof inputValue === "object" && inputValue.name
+          ? inputValue.name.toLowerCase()
+          : "";
 
-    const filterValue = typeof inputValue === 'string' ? inputValue.toLowerCase() : (typeof inputValue === 'object' && inputValue.name ? inputValue.name.toLowerCase()
-      : '');
-
-    return filterResult.filter(
-      (item) => item.name.toLowerCase().includes(filterValue)
+    return filterResult.filter((item) =>
+      item.name.toLowerCase().includes(filterValue),
     );
   }
-
-
-
 
   /**
    * @description - Search text for page.
@@ -264,12 +369,12 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
    */
   public searchPage(typedValue: any, inputRef?: HTMLInputElement) {
     if (inputRef) {
-      inputRef.value = '';
+      inputRef.value = "";
     }
-    const searchText = (typedValue.srcElement || typedValue.target)?.value as string;
-    this.searchInDataTable.next(searchText ? searchText.trim() : '');
+    const searchText = (typedValue.srcElement || typedValue.target)
+      ?.value as string;
+    this.searchInDataTable.next(searchText ? searchText.trim() : "");
     this.searchTextControl.patchValue(searchText);
-
   }
 
   /**
@@ -278,12 +383,11 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
    */
   public clearSearchText(inputRef: HTMLInputElement) {
     if (inputRef) {
-      inputRef.value = '';
+      inputRef.value = "";
     }
-    this.searchInDataTable.next('');
+    this.searchInDataTable.next("");
     this.searchTextControl.patchValue(null);
   }
-
 
   /**
    * @description - clear form
@@ -296,7 +400,15 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
    * @description - Assign filter states after page navigation.
    * @param - Paginator / Sort / Search text.
    */
-  public assignPaginatorAndSort({ paginator, sort, searchText }: { paginator: MatPaginator; sort: MatSort; searchText: string }) {
+  public assignPaginatorAndSort({
+    paginator,
+    sort,
+    searchText,
+  }: {
+    paginator: MatPaginator;
+    sort: MatSort;
+    searchText: string;
+  }) {
     if (paginator) {
       if (this.isRetainInSamePage) {
         // this.pageRetained = {length: paginator.length, pageIndex: paginator.pageIndex,
@@ -327,16 +439,35 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     }
   }
 
-
   /**
    * @description - Reset page to first page.
    */
   public resetPage() {
     if (isPresent(this.paginator)) {
-      // Reset to first page / desired page based on page navigation.
-      this.paginator.page.next(this.defaultPage);
-      this.paginator.pageIndex = this.defaultPage.pageIndex;
-      this.paginator.pageSize = this.defaultPage.pageSize;
+      const resetPage: PageEvent = {
+        length: this.paginator.length,
+        pageIndex: 0,
+        pageSize: this.paginator.pageSize || defaultPageSize,
+        previousPageIndex: this.paginator.pageIndex,
+      };
+
+      this.defaultPage = resetPage;
+
+      this.paginator.pageIndex = 0;
+      this.paginator.pageSize = resetPage.pageSize;
+
+      this.paginator.page.next(resetPage);
+
+      // Since filters/search/sort changed, the old retained page
+      // should no longer be restored.
+      if (this.pagination.url) {
+        this.paginationServiceAbsMasters.savePageState(this.pagination.url, {
+          length: resetPage.length,
+          pageIndex: 0,
+          pageSize: resetPage.pageSize,
+        });
+      }
+
       if (this.scrollRef) {
         this.scrollRef.scrollTo({ top: 0 });
       }
@@ -344,46 +475,68 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
   }
 
   /**
-  * @description - Delete dialog.
-  * @param selectedObject - Dialog data.
-  * @param title - Dialog title.
-  * @param deleteUrl - Delete url.
-  * @param rasterInit - Raster init.
-  * @param contentName - Dialog content details.
-  */
-  public showDeleteAlertMessage(selectedObject: any, title: string, deleteUrl: string, rasterInit: RasterInit,
-    contentName: string) {
+   * @description - Delete dialog.
+   * @param selectedObject - Dialog data.
+   * @param title - Dialog title.
+   * @param deleteUrl - Delete url.
+   * @param rasterInit - Raster init.
+   * @param contentName - Dialog content details.
+   */
+  public showDeleteAlertMessage(
+    selectedObject: any,
+    title: string,
+    deleteUrl: string,
+    rasterInit: RasterInit,
+    contentName: string,
+  ) {
     const dialogData = { selectedObject, title, url: deleteUrl, contentName };
-    const dialogRef = this.deleteDialog.open(DeletePopupComponent, setDialogConfig(dialogData, '300px', null, true, true));
+    const dialogRef = this.deleteDialog.open(
+      DeletePopupComponent,
+      setDialogConfig(dialogData, "300px", null, true, true),
+    );
     dialogRef.afterClosed().subscribe(() => {
       this.clearForms(rasterInit);
     });
     return dialogRef;
   }
 
-  public cancelAlertMessage(selectedObject: any, title: string, updateUrl: string, rasterInit: RasterInit,
-    contentName: string) {
+  public cancelAlertMessage(
+    selectedObject: any,
+    title: string,
+    updateUrl: string,
+    rasterInit: RasterInit,
+    contentName: string,
+  ) {
     const dialogData = { selectedObject, title, url: updateUrl, contentName };
-    const dialogRef = this.deleteDialog.open(ConfirmationDialogComponent, setDialogConfig(dialogData, '300px', null, true, true));
+    const dialogRef = this.deleteDialog.open(
+      ConfirmationDialogComponent,
+      setDialogConfig(dialogData, "300px", null, true, true),
+    );
     dialogRef.afterClosed().subscribe(() => {
       // this.clearForms(rasterInit);
     });
     return dialogRef;
   }
 
-
-
   /**
    * @description - Reset to first page / viewed page.
    */
   public resetOrRetainPage() {
-    if (this.isRetainInSamePage) { // Is page retain in the same page
+    if (this.isRetainInSamePage) {
+      // Is page retain in the same page
       this.paginator.page.next({
-        length: this.paginator.length, pageIndex: this.paginator.pageIndex,
-        pageSize: this.paginator.pageSize, previousPageIndex: this.paginator.pageIndex
+        length: this.paginator.length,
+        pageIndex: this.paginator.pageIndex,
+        pageSize: this.paginator.pageSize,
+        previousPageIndex: this.paginator.pageIndex,
       });
     } else {
-      this.paginator.page.next({ length: 0, pageIndex: 0, pageSize: defaultPageSize, previousPageIndex: this.paginator.pageIndex });
+      this.paginator.page.next({
+        length: 0,
+        pageIndex: 0,
+        pageSize: defaultPageSize,
+        previousPageIndex: this.paginator.pageIndex,
+      });
       this.paginator.pageIndex = 0;
       this.paginator.pageSize = defaultPageSize;
     }
@@ -399,13 +552,18 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     //   this.paginator.firstPage(); // Move to the first page if not already there.
     // } else {
     // }
-    if ((this.paginator.pageIndex !== 0) && (this.paginator.length % this.paginator.pageSize === 1)
-      && !isPresentString(this.searchInDataTable.value)) {
+    if (
+      this.paginator.pageIndex !== 0 &&
+      this.paginator.length % this.paginator.pageSize === 1 &&
+      !isPresentString(this.searchInDataTable.value)
+    ) {
       this.paginator.pageIndex -= 1;
     }
     this.paginator.page.next({
-      length: this.paginator.length, pageIndex: this.paginator.pageIndex,
-      pageSize: this.paginator.pageSize, previousPageIndex: this.paginator.pageIndex
+      length: this.paginator.length,
+      pageIndex: this.paginator.pageIndex,
+      pageSize: this.paginator.pageSize,
+      previousPageIndex: this.paginator.pageIndex,
     });
   }
 
@@ -414,9 +572,24 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
    * @param requestUrl - service base url for pagination service
    * @param onChangeFilterApply - On change filter apply.
    */
-  protected constructPaginationUrl(requestUrl: string, onChangeFilterApply = false) {
+  protected constructPaginationUrl(
+    requestUrl: string,
+    onChangeFilterApply = false,
+  ) {
     this.pagination.url = requestUrl;
     this.changeFilterApply = onChangeFilterApply;
+
+    // Restore previously retained page for this URL
+    const savedPage = this.paginationServiceAbsMasters.getPageState(requestUrl);
+
+    if (savedPage) {
+      this.defaultPage = {
+        length: savedPage.length,
+        pageIndex: savedPage.pageIndex,
+        pageSize: savedPage.pageSize,
+        previousPageIndex: savedPage.pageIndex,
+      };
+    }
   }
 
   /**
@@ -428,8 +601,12 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
     if (isPresent(pagination.lastModifiedObject) && page.content.length) {
       let isDataExists = false;
       for (let i = 0; i < page.content.length; i++) {
-        const paginatedContentId = this.paginationServiceAbsMasters.extractUniqueId(page.content[i]);
-        const lastModifiedObjectId = this.paginationServiceAbsMasters.extractUniqueId(pagination.lastModifiedObject);
+        const paginatedContentId =
+          this.paginationServiceAbsMasters.extractUniqueId(page.content[i]);
+        const lastModifiedObjectId =
+          this.paginationServiceAbsMasters.extractUniqueId(
+            pagination.lastModifiedObject,
+          );
         if (paginatedContentId === lastModifiedObjectId) {
           page.content.splice(i, 1);
           page.content.splice(0, 0, pagination.lastModifiedObject);
@@ -457,14 +634,17 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
    */
   public showMessages(matSnackBar: MatSnackBar, message: string) {
     const disMissMsec = 3000;
-    return matSnackBar.open(message, 'close', {
+    return matSnackBar.open(message, "close", {
       duration: disMissMsec,
-      horizontalPosition: 'right', verticalPosition: 'top'
+      horizontalPosition: "right",
+      verticalPosition: "top",
     });
-
   }
 
-  private getPageableObservable(combineFilterData: CombineFilterData, hisUrlType?: HisUrlType): Observable<any> {
+  private getPageableObservable(
+    combineFilterData: CombineFilterData,
+    hisUrlType?: HisUrlType,
+  ): Observable<any> {
     const isHisDesktop = hisUrlType ? hisUrlType === HisUrlType.desktop : false;
     this.pagination.searchValue = combineFilterData.searchText?.trim();
     if (combineFilterData.pageEvent) {
@@ -475,91 +655,116 @@ export abstract class AbstractMastersDirective implements AfterViewInit, OnDestr
       this.pagination.page = this.paginator;
     }
     let filterMap = new Map<string, string>();
-    if (combineFilterData.filterData && (combineFilterData.filterData as Map<string, string>).size > 0) {
+    if (
+      combineFilterData.filterData &&
+      (combineFilterData.filterData as Map<string, string>).size > 0
+    ) {
       filterMap = combineFilterData.filterData as Map<string, string>;
-    } else if (combineFilterData.filterData && !(combineFilterData.filterData instanceof Map)) {
-      filterMap = this.filterUtil.getHistoryFiltersParams(this.filterUtil.historyFilters, isHisDesktop);
+    } else if (
+      combineFilterData.filterData &&
+      !(combineFilterData.filterData instanceof Map)
+    ) {
+      filterMap = this.filterUtil.getHistoryFiltersParams(
+        this.filterUtil.historyFilters,
+        isHisDesktop,
+      );
     }
     this.pagination.sort = this.sort;
     const loading$ = timer(2000, 1000).pipe(
-      map(i => !i),
+      map((i) => !i),
       takeWhile<boolean>(Boolean, true),
       startWith(false),
-      tap(() => this.loading = of(true))
+      tap(() => (this.loading = of(true))),
     );
     return combineLatest([
-      this.coreApiServiceAbsMasters.searchByPageable(this.pagination.url, this.paginationServiceAbsMasters.getParams(this.pagination,
-        filterMap),), loading$,
+      this.coreApiServiceAbsMasters.searchByPageable(
+        this.pagination.url,
+        this.paginationServiceAbsMasters.getParams(this.pagination, filterMap),
+      ),
+      loading$,
     ]).pipe(
       takeWhile(([data, loading]) => !data || loading, true),
-      map(([data, loading]) => loading ? null : data),
+      map(([data, loading]) => (loading ? null : data)),
       distinctUntilChanged(),
-      tap(() => this.loading = of(false)),
+      tap(() => (this.loading = of(false))),
       catchError((error: HttpErrorResponse) => {
-
         this.loading = of(false);
         showErrorMessage(this.matSnackBar, error);
         return of([]);
-      })
+      }),
     );
   }
 
-
   public setValidation(formControl: AbstractControl) {
-    formControl.valueChanges.pipe(startWith(''), debounceTime(200), pairwise()).subscribe(([preValue]) => {
-      if (preValue && typeof preValue === 'object') {
-        formControl.setValue(null, { emitEvent: true });
-      }
-      if (isPresentStringType(formControl.value)) {
-        formControl.setErrors({
-          invalidValue: true
-        });
-      }
-    });
+    formControl.valueChanges
+      .pipe(startWith(""), debounceTime(200), pairwise())
+      .subscribe(([preValue]) => {
+        if (preValue && typeof preValue === "object") {
+          formControl.setValue(null, { emitEvent: true });
+        }
+        if (isPresentStringType(formControl.value)) {
+          formControl.setErrors({
+            invalidValue: true,
+          });
+        }
+      });
   }
-
 
   public loadEntities(
     formControl: AbstractControl,
     nextPageObservable: Observable<any>,
-    getUrl: string
+    getUrl: string,
   ): Observable<any[]> {
     return formControl.valueChanges.pipe(
-      startWith(''),
+      startWith(""),
       debounceTime(300),
       distinctUntilChanged(),
-      switchMap(filterValue => {
-        if (typeof formControl.value !== 'object' || !formControl.value) {
+      switchMap((filterValue) => {
+        if (typeof formControl.value !== "object" || !formControl.value) {
           let currentPage = 1;
           return nextPageObservable.pipe(
             startWith(currentPage),
-            exhaustMap(_ => this.getPageableData(getUrl, currentPage, formControl?.value)),
+            exhaustMap((_) =>
+              this.getPageableData(getUrl, currentPage, formControl?.value),
+            ),
             tap(() => currentPage++),
-            takeWhile(page => !!page?.length, true),
-            scan((allEntities: any[], newEntities) => allEntities.concat(newEntities), []),
+            takeWhile((page) => !!page?.length, true),
+            scan(
+              (allEntities: any[], newEntities) =>
+                allEntities.concat(newEntities),
+              [],
+            ),
           );
         }
         return of([]);
-      })
+      }),
     );
   }
 
-  getPageableData(apiUrl: string, page: number, searchValue: any): Observable<any[]> {
+  getPageableData(
+    apiUrl: string,
+    page: number,
+    searchValue: any,
+  ): Observable<any[]> {
     const mapParam = new Map();
-    mapParam.set('page', page - 1);
-    mapParam.set('size', ten);
-    mapParam.set('sort', 'name,asc');
+    mapParam.set("page", page - 1);
+    mapParam.set("size", ten);
+    mapParam.set("sort", "name,asc");
 
-    const isString = typeof searchValue === 'string' && (searchValue?.length >= minimumOneCharSearch);
+    const isString =
+      typeof searchValue === "string" &&
+      searchValue?.length >= minimumOneCharSearch;
     if (isString) {
-      mapParam.set('searchText', searchValue);
+      mapParam.set("searchText", searchValue);
     }
-    return this.coreApiServiceAbsMasters.searchTypedValue(apiUrl, mapParam).pipe(
-      catchError(error => {
-        showErrorMessage(this.matSnackBar, error, false);
-        return of([]);
-      }),
-      map(response => response.content)
-    );
+    return this.coreApiServiceAbsMasters
+      .searchTypedValue(apiUrl, mapParam)
+      .pipe(
+        catchError((error) => {
+          showErrorMessage(this.matSnackBar, error, false);
+          return of([]);
+        }),
+        map((response) => response.content),
+      );
   }
 }

@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>Bill Details</h2>
+
+<mat-dialog-content class="dialog-content">
+
+  <div class="dialog-container">
+
+    
+    <div class="bill-box">
+      <h3>Bill</h3>
+
+      <div class="bill-grid">
+        <div><strong>Bill No:</strong> {{bill?.number}}</div>
+        <div><strong>Bill Date:</strong> {{bill?.bill_time | date}}</div>
+        <div><strong>Patient Name:</strong> {{bill?.salutation + ". " + bill?.patient_name}}</div>
+        <div><strong>Age:</strong>{{bill?.age + " " + getAgeTypeLabel(bill?.age_type) }}</div>
+        <div><strong>Location:</strong> {{ward?.ward_name}}</div>
+        <div><strong>Birth Date:</strong> {{bill?.birth_date | date}}</div>
+        <div><strong>Phone Number:</strong> {{bill?.phone}}</div>
+        <div><strong>UHID:</strong> {{bill?.uhid}}</div>
+        <div><strong>Bill Value:</strong> {{bill?.bill_value}}</div>
+        <div><strong>Paid Value:</strong> {{bill?.paid_value}}</div>
+        <div><strong>Balance:</strong> {{bill?.balance_value}}</div>
+        <div><strong>Discount:</strong> {{bill?.discount_value}}</div>
+        <div><strong>Cancel Reason:</strong> {{bill?.cancel_reason}}</div>
+        <div><strong>Sample Number:</strong> {{bill?.rpb_number}}</div>
+        <div><strong>Lab Number:</strong> {{lab_patient_details?.lab_number}}</div>
+      </div>
+    </div>
+
+    
+    <div class="bill-items-box">
+      <h3>Bill Items</h3>
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Material</th>
+            <th>Qty</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of billItem; let i = index">
+            <td>{{i + 1}}</td>
+            <td>{{item.material_name}}</td>
+            <td>{{item.quantity}}</td>
+            <td>{{item.Value}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" mat-dialog-close>
+    Close
+  </button>
+</mat-dialog-actions>

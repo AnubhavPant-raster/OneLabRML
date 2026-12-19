@@ -54,7 +54,7 @@
                         </mat-form-field>
                     </div>
                     <div class="form-column" rifxFlex="20">
-                        <mat-form-field>
+                        <mat-form-field *ngIf="searchTypeControl.value==0">
                             <input class="custom-input" name="searchText" matInput [formControl]="searchValueControl"
                                 required lisFocusDirective [inputRef]="true" [readonly]="isClientDisable"
                                 placeholder="{{'Search' | translate}}" #inputRef>
@@ -63,15 +63,27 @@
                             <mat-error *ngIf="searchValueControl.hasError('required')">Sample Number
                                 Required</mat-error>
                         </mat-form-field>
+                        <mat-form-field *ngIf="searchTypeControl.value==1">
+                            <input class="custom-input" name="UHID" matInput [formControl]="searchValueControl"
+                                required lisFocusDirective [inputRef]="true" [readonly]="isClientDisable"
+                                placeholder="{{'Enter UHID' | translate}}" #inputRef>
+                            <mat-label>{{'Enter UHID' | translate}}</mat-label>
+                            <!-- <mat-icon matSuffix fontSet="icon" fontIcon="icon-search"></mat-icon> -->
+                            <mat-error *ngIf="searchValueControl.hasError('required')">Uhid Number
+                                Required</mat-error>
+                        </mat-form-field>
                     </div>
-                    <div class="form-column" rifxFlex="20">
-                        <button class="custom-icon-button mt-5" type="button" mat-raised-button color="primary"
+                    <div class="form-column" rifxFlex="20" *ngIf="searchTypeControl.value==0">
+                        <button class="custom-icon-button mt-2" type="button" mat-raised-button color="primary"
                             [disabled]="isClientDisable" (click)="searchDetails()">
                             <mat-icon class="txt-dark-20L" fontSet="icon" fontIcon="icon-search">
                             </mat-icon>
                         </button>
                     </div>
-                    <div class="form-column" riFxFlex="15">
+
+                    
+                    
+                    <div class="form-column" riFxFlex="15" *ngIf="searchTypeControl.value==0">
                         <span class="mat-body-2 dark-grey-20L" riFxLayoutAlign="end center">UHID</span>
                         <span class="special-value" riFxLayoutAlign="end center">{{bill.uhid ||
                             '---'}}</span>
@@ -83,14 +95,16 @@
                             | currency :
                             'INR'}}</span>
                     </div>
+
+                    
                 </div>
 
                 <div riFxFlex="15" riFxLayout="row" class="mt-10" riFxLayoutGap="10px" riFxLayoutAlign="end center">
-                    <button *ngIf="isClientDisable" type="button" mat-raised-button name="revoke"
+                    <button *ngIf="isClientDisable || searchTypeControl.value==1" type="button" mat-raised-button name="revoke"
                         (click)="resetBillDetails();">
                         {{'Discard' | translate}}
                     </button>
-                    <button *ngIf="isClientDisable" type="submit" mat-raised-button (click)="onSubmit()"
+                    <button *ngIf="isClientDisable || searchTypeControl.value==1" type="submit" mat-raised-button (click)="onSubmit()"
                         [class.spinner]="formOnSubmit" class="success-btn primary-btn">{{'Save'|
                         translate}}</button>
                 </div>
@@ -166,7 +180,7 @@
 
                             <div class="form-column" riFxFlex="20">
                                 <mat-form-field>
-                                    <mat-label>Matital Status</mat-label>
+                                    <mat-label>Marital Status</mat-label>
                                     <mat-select class="custom-select" name="Status" formControlName="maritalStatus">
                                         <mat-option value="Single">Single</mat-option>
                                         <mat-option value="Married">Married</mat-option>
@@ -373,7 +387,7 @@
                                         appLabSelectOptionScroll>
                                         <ng-container *ngIf="filteredMaterials$ | async as filteredMaterials">
                                             <mat-option *ngFor="let material of filteredMaterials " [value]="material">
-                                                {{ material.name}}
+                                                {{material.name}}
                                             </mat-option>
                                         </ng-container>
                                     </mat-autocomplete>
@@ -399,7 +413,7 @@
                             </div>
                             <div class="form-column">
                                 <button class="custom-icon-button mb-20" mat-raised-button color="primary" type="button"
-                                    lisFocusDirective [inputRef]="true" [disabled]="!isClientDisable"
+                                    lisFocusDirective [inputRef]="true" [disabled]="isClientDisable"
                                     (click)="addBillItems()">
                                     <mat-icon fontSet="icon" fontIcon="icon-plus">
                                     </mat-icon>

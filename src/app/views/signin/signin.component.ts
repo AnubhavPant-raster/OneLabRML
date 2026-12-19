@@ -16,16 +16,18 @@ import { MatSelect } from '@angular/material/select';
 import { lisBaseUrl } from 'src/app/supporting_files/shared/util/constants';
 import { ThemeService } from 'src/app/supporting_files/shared/services/theme.service';
 import { RoleService } from 'src/app/supporting_files/shared/services/role.service';
-import { use } from 'echarts';
 import { AuthService } from 'src/app/supporting_files/shared/services/auth/auth.service';
+import { LicenseStatusComponent } from './license-status/license-status.component';
+import { MatDialog } from '@angular/material/dialog';
+import { LicenseService } from 'src/app/supporting_files/shared/services/license.service';
+import { IdleTimeoutService } from 'src/app/supporting_files/shared/services/idle-timeout.service';
 
 @Component({
   selector: 'app-signin',
   templateUrl: './signin.component.html',
   styleUrls: ['./signin.component.scss'],
   animations: [
-    trigger(
-      'loginAnimation', [
+    trigger('loginAnimation', [
       transition(':enter', [
         style({ transform: 'scale(0)', opacity: 0 }),
         animate('300ms ease-in-out', style({ transform: 'scale(1)', opacity: 1 }))
@@ -34,8 +36,7 @@ import { AuthService } from 'src/app/supporting_files/shared/services/auth/auth.
         style({ opacity: 1 }),
         animate('300ms ease-in-out', style({ opacity: 0 }))
       ])
-    ]
-    )
+    ])
   ]
 })
 export class SigninComponent implements AfterViewInit, OnInit {
@@ -59,7 +60,8 @@ export class SigninComponent implements AfterViewInit, OnInit {
   @ViewChildren(MatFormFieldControl) formControlCollections!: QueryList<MatInput | MatSelect>;
   public matcher = new MyErrorStateMatcher();
 
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
     private formBuilder: FormBuilder,
     private snackBar: MatSnackBar,
     private urlService: InitService,
@@ -67,7 +69,11 @@ export class SigninComponent implements AfterViewInit, OnInit {
     private roleService: RoleService,
     private coreApiService: HttpCoreApiService,
     private authService: AuthService,
-    private themeService: ThemeService) {
+    private themeService: ThemeService,
+    private dialog: MatDialog,
+    private idleTimeoutService: IdleTimeoutService,
+    private licenseService: LicenseService
+  ) {
     this.createFromGroup();
 
     if (this.authService.isLoggedIn()) {
@@ -75,20 +81,17 @@ export class SigninComponent implements AfterViewInit, OnInit {
     }
   }
 
-
   ngOnInit(): void {
-
+    this.checkLicenseBeforeSignin();
   }
 
   ngAfterViewInit(): void {
     this.keyManager = new FocusKeyManager(this.focusValidators).withWrap();
-
   }
 
   public createFromGroup() {
     this.loginForm = this.formBuilder.group({
-      username: [null, [Validators.required]
-      ],
+      username: [null, [Validators.required]],
       organizationId: [{ value: null, disabled: true }, [Validators.required]],
       branchId: [{ value: null, disabled: true }, [Validators.required]],
       password: [null, [Validators.required]],
@@ -96,10 +99,6 @@ export class SigninComponent implements AfterViewInit, OnInit {
     });
   }
 
-  /**
-  * @description - find error.
-  * @param error - HttpErrorResponse.
-  */
   private findError(error: HttpErrorResponse) {
     if (isPresent(error.error.detail)) {
       if (error.error.detail.indexOf('Incorrect username or password') !== -1) {
@@ -120,13 +119,6 @@ export class SigninComponent implements AfterViewInit, OnInit {
     }
   }
 
-
-  /**
- * @description - Changing status of Server, Active/ inActive and Login Error.
- * @param serverError - Check whether server error or not.
- * @param inActive - Check whether In active error or not.
- * @param loginError - check whether login error or not.
- */
   private changeStaus(serverError: boolean, inActive: boolean, loginError: boolean) {
     this.isServerError = serverError;
     this.isInactive = inActive;
@@ -141,15 +133,22 @@ export class SigninComponent implements AfterViewInit, OnInit {
     }
   }
 
+  
   login() {
     if (this.loginForm.valid) {
       const credentials = this.loginForm.value;
       this.formOnSubmit = true;
       const url = this.urlService.getBaseUrl() + 'api/token';
+
       this.coreApiService.save(url, credentials, (response: any) => {
         if (isPresent(response)) {
           localStorage.setItem('oauthToken', response.token);
           localStorage.setItem('loggedIn', 'true');
+          this.idleTimeoutService.startWatching();
+          
+          localStorage.removeItem('licensePopupShouldShow');
+          localStorage.removeItem('licensePopupAcknowledged');
+
           this.loadUserDetails();
         } else {
           showErrorMessage(this.snackBar, 'Problem while login');
@@ -163,35 +162,79 @@ export class SigninComponent implements AfterViewInit, OnInit {
     }
   }
 
-  public goToPatientLogin(): void {
-  this.router.navigate(['/patient-login']);
-}
+  checkLicenseBeforeSignin() {
+    console.log("CHECKING LICENSE…");
 
+    const url = lisBaseUrl + 'islicenseAvailable';
+
+    this.isLoginActive = false;
+    this.isLoaderActive = true;
+
+    this.coreApiService.getOne(
+      url,
+      (response: any) => {
+        console.log("LICENSE API RESPONSE =", response);
+
+        if (response.licenseAvailable === true || response.licenseAvailable === "true") {
+
+          console.log("LICENSE AVAILABLE → Showing Login");
+          this.isLoginActive = true;
+          this.isLoaderActive = false;
+
+        } else {
+
+          console.log("LICENSE NOT AVAILABLE → Redirecting");
+          this.isLoaderActive = false;
+          this.isLoginActive = false;
+
+          this.router.navigate(['/login/license-creation']);
+        }
+      },
+      (error: HttpErrorResponse) => {
+        console.error("LICENSE CHECK ERROR =", error);
+
+        this.isLoaderActive = false;
+        this.isLoginActive = false;
+
+        this.router.navigate(['/login/license-creation']);
+      }
+    );
+  }
+
+
+
+  public goToPatientLogin(): void {
+    this.router.navigate(['/patient-login']);
+  }
 
   public loadUserDetails() {
-    const getUrl = lisBaseUrl + "current-user";
+    const getUrl = lisBaseUrl + 'current-user';
     this.coreApiService.setTokenInHeaders();
     this.coreApiService.getOne(getUrl, (user: any) => {
-      // console.log(user);
       let roleList = user.authorities[1].authority;
 
-      // Use a regular expression to extract all the rolenames
       const roleRegex = /rolename=([^,\]]+)/g;
       const roles: string[] = [];
 
       let match;
       while ((match = roleRegex.exec(roleList)) !== null) {
-        roles.push(match[1]); // Push the captured rolename to the roles array
+        roles.push(match[1]);
       }
-      localStorage.setItem("state", JSON.stringify(roles))
-      localStorage.setItem("username", user.username);
-      localStorage.setItem("loggedInUser", user.id);
-      localStorage.setItem("themeColor", user.themeColor);
-      localStorage.setItem('displayName', user.displayname)
-      localStorage.setItem('department', user.department)
+      localStorage.setItem('state', JSON.stringify(roles));
+      localStorage.setItem('username', user.username);
+      localStorage.setItem('loggedInUser', user.id);
+      localStorage.setItem('themeColor', user.themeColor);
+      localStorage.setItem('displayName', user.displayname);
+      localStorage.setItem('department', user.department);
+      localStorage.setItem('feedback', String(user.feedback));
+
       this.isLoginActive = false;
       this.isLoaderActive = true;
-      this.router.navigateByUrl('dashboard/dashboard1');
+
+      this.router.navigateByUrl('dashboard/dashboard1').then(() => {
+        this.triggerLicenseCheck(); 
+      });
+
       this.themeService.initializeThemeColor();
 
     }, (error) => {
@@ -199,9 +242,46 @@ export class SigninComponent implements AfterViewInit, OnInit {
     });
   }
 
-  /**
- * @description - Method to focus invalid field.
- */
+
+  triggerLicenseCheck() {
+    const url = lisBaseUrl + 'license-status';
+    this.coreApiService.setTokenInHeaders();
+
+    this.coreApiService.getOne(
+      url,
+      (days: number) => {
+        
+        console.log("DAYS RECEIVED FROM BACKEND =", days);
+        localStorage.setItem('licenseDays', days.toString());
+        this.licenseService.setLicenseDays(days);
+
+        
+        localStorage.setItem('licensePopupShouldShow', 'true');
+        localStorage.setItem('licensePopupAcknowledged', 'false');
+
+        
+        if (days === 0) {
+          this.dialog.open(LicenseStatusComponent, {
+            width: '400px',
+            disableClose: true,
+            data: { days }
+          });
+        }
+      },
+      (error: HttpErrorResponse) => {
+        console.error('Error checking license status', error);
+      }
+    );
+  }
+
+  // showLicensePopup(message: string) {
+  //   this.dialog.open(LicenseStatusComponent, {
+  //     width: '350px',
+  //     data: { message },
+  //     disableClose: true
+  //   });
+  // }
+
   private focusInvalidField() {
     this.formControlCollections['_results'].forEach((element: any) => {
       if (element.ngControl) {
@@ -213,10 +293,6 @@ export class SigninComponent implements AfterViewInit, OnInit {
     });
   }
 
-
-  /**
-  * @description - Method to reset username, organization,branch on clear username
-  */
   public onClearUserName() {
     this.organizationsList = [];
     this.branchList = [];
@@ -227,18 +303,13 @@ export class SigninComponent implements AfterViewInit, OnInit {
 
   public rememberMe(isChecked: boolean) {
     if (isChecked) {
-      // const userName = CryptoJS.AES.encrypt(JSON.stringify(this.username.value), 'pharma').toString();
-      // const password = CryptoJS.AES.encrypt(JSON.stringify(this.password.value), 'pharma').toString();
       const userName = btoa(this.username.value);
       const password = btoa(this.password.value);
-      // localStorage.setItem('required', password);
-      // localStorage.setItem('user', userName);
+      // store if you want
     } else {
-      // localStorage.setItem('user', '');
-      // localStorage.setItem('required', '');
+      // clear if you want
     }
   }
-
 
   get username(): AbstractControl {
     return this.loginForm.get('username') as AbstractControl;
@@ -259,6 +330,4 @@ export class SigninComponent implements AfterViewInit, OnInit {
   get isRememberMe(): AbstractControl {
     return this.loginForm.get('isRememberMe') as AbstractControl;
   }
-
-
 }

@@ -17,6 +17,7 @@ import { BarCodeUtil } from 'src/app/supporting_files/shared/util/barcode-util';
 import { LocationService } from 'src/app/supporting_files/shared/services/location.service';
 import { WebsocketService } from 'src/app/supporting_files/shared/services/websocket.service';
 import { HttpParams } from '@angular/common/http';
+import { BillViewDialogComponent } from '../bill-view-dialog/bill-view-dialog.component';
 
 @Component({
   selector: 'app-bill-explorer',
@@ -38,6 +39,8 @@ export class BillExplorerComponent extends AbstractMastersDirective implements O
   public billCancelUrl = lisBaseUrl + 'updatebill';
   public receiptCreateUrl = lisBaseUrl + 'add-receipt';
   public barcodeUrl = lisBaseUrl + 'printBarcode';
+  public getBillDetailsUrl = lisBaseUrl + 'getBillDetailsById';
+
 
   filteredLocationList!: Observable<WardLocation[]>;
   public nextPageLocation$ = new Subject<void>();
@@ -97,6 +100,34 @@ export class BillExplorerComponent extends AbstractMastersDirective implements O
       this.nextPageLocation$.next();
     }
   }
+
+  openBill(element: any) {
+    const params = new HttpParams().set('billId', element.id);
+
+    this.coreApiService.getOne(
+      this.getBillDetailsUrl,
+      (response: any) => {
+
+        console.log("Bill Details API Response:", response);
+
+        this.dialog.open(BillViewDialogComponent, {
+          width: '80vw',
+          maxWidth:'80vw',
+          height:'80vh',
+          data: response,
+          panelClass:'bill-view-dialog'
+        });
+
+      },
+      (error: any) => {
+        console.error("Error fetching bill details:", error);
+      },
+      params
+    );
+  }
+
+
+
 
   public cancelBill(cancelBill: Bill) {
     const reloadData = this.cancelAlertMessage(JSON.parse(JSON.stringify(cancelBill)), 'Bill', this.billCancelUrl, this.rasterInit, cancelBill.number);

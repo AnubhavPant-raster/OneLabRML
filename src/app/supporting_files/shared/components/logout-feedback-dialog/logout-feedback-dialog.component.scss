@@ -1,0 +1,68 @@
+.feedback-dialog {
+  width: 100%;
+  box-sizing: border-box;
+
+  h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .feedback-message {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+    margin-left: 100px;
+  }
+
+  .rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+
+    .star-button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px;
+
+      mat-icon {
+        font-size: 36px;
+        width: 36px;
+        height: 36px;
+        color: #bdbdbd;
+      }
+
+      &.selected mat-icon {
+        color: #ffb400;
+      }
+    }
+  }
+
+  .rating-label {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: rgb(233, 227, 152);
+  }
+
+  .feedback-field {
+    width: 100%;
+  }
+
+  .cancel {
+    background-color: red;
+    color: white;
+  }
+
+  .error-message {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  mat-dialog-actions {
+    margin-top: 10px;
+  }
+}

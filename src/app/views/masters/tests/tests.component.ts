@@ -42,7 +42,7 @@ export class TestsComponent extends AbstractMastersDirective implements OnInit, 
 
 
   //Mat Table Variables
-  public displayedColumns: string[] = ['id', 'name', 'code', 'department', 'sampleType', 'displayOrder', 'active'];
+  public displayedColumns: string[] = ['id', 'name', 'code', 'department', 'sampleType', 'displayOrder','groupCode', 'active'];
   public dataSource = new MatTableDataSource<LabTest>;
 
   // Component essential Variables

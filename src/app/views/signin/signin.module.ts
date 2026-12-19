@@ -19,10 +19,15 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { RiFlexLayoutModule } from 'ri-flex-layout';
 import { A11yModule } from '@angular/cdk/a11y';
+import { LicenseCreationComponent } from './license-creation/license-creation.component';
+import { LicenseStatusComponent } from './license-status/license-status.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
-    SigninComponent
+    SigninComponent,
+    LicenseCreationComponent,
+    LicenseStatusComponent
   ],
   imports: [
     CommonModule,
@@ -31,6 +36,7 @@ import { A11yModule } from '@angular/cdk/a11y';
     FormsModule,
     RouterModule.forChild(SIGNINROUTES),
     MatProgressBarModule,
+    MatDialogModule,
     MatButtonModule,
     MatInputModule,
     MatMenuModule,

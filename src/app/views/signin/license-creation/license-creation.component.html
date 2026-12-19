@@ -1,0 +1,65 @@
+<form class="license-container">
+  <mat-card class="license-card">
+
+   
+    <div class="header-row" riFxLayout="row" riFxLayoutAlign="space-between center">
+      <h2 class="mat-headline ptb-10 license-title">Update License</h2>
+    </div>
+
+    
+    <div class="upload-section" riFxLayout="column" riFxLayoutGap="20px">
+
+      <div riFxLayout="row" riFxLayoutAlign="center center">
+        <div class="upload-box">
+
+          
+          <button
+            *ngIf="licenseFile"
+            class="clear-btn small-icon-button"
+            mat-icon-button
+            matTooltip="Clear File"
+            (click)="clearImageField()">
+            <mat-icon>close</mat-icon>
+          </button>
+
+          
+          <input
+            id="file"
+            type="file"
+            accept=".dat"
+            (change)="onFileChange($event)"
+            class="file-input"
+          />
+
+          
+          <div class="file-icon">
+            <mat-icon *ngIf="licenseFile">insert_drive_file</mat-icon>
+            <span *ngIf="!licenseFile" class="icon icon-cloud-up"></span>
+          </div>
+
+          
+          <div class="upload-text" *ngIf="!licenseFile">Upload MRK File</div>
+          <div class="upload-text file-name" *ngIf="licenseFile">{{ licenseFile?.name }}</div>
+
+        </div>
+      </div>
+
+     
+      <div class="button-row" riFxLayout="row" riFxLayoutAlign="center center" riFxLayoutGap="20px">
+        <button mat-raised-button type="button" matTooltip="Generate MLK" (click)="downloadMlkFile()">
+          <span class="icon icon-download white-bg"></span>
+        </button>
+
+        <button
+          mat-raised-button
+          matTooltip="Upload MRK"
+          class="primary-btn"
+          type="button"
+          (click)="updateLicense()">
+          <span class="icon icon-upload white-bg"></span>
+        </button>
+      </div>
+
+    </div>
+  </mat-card>
+</form>

@@ -114,7 +114,7 @@ export class CashBillEntryComponent extends AbstractMastersDirective implements 
 
   public searchTypeList = [
     { key: 0, value: 'SAMPLE NUMBER' },
-    // { key: 1, value: 'UHID' },
+    { key: 1, value: 'UHID' },
   ]
 
   public isClientDisable: boolean = false;
@@ -165,7 +165,7 @@ export class CashBillEntryComponent extends AbstractMastersDirective implements 
       ageType: [''],
       salutation: [''],
       patientName: ['', [Validators.required]],
-      exemptedDoctor: [''],
+      exemptedDoctor: [null],
       location: ['', [Validators.required]],
       birthDate: [''],
       sex: [''],
@@ -367,6 +367,10 @@ export class CashBillEntryComponent extends AbstractMastersDirective implements 
 
   onSubmit() {
 
+    if (this.searchTypeControl.value == 1) {
+      this.patientDetailsFormGroup.get('uhid')?.setValue(this.searchValueControl.value);
+    }
+
     if (this.patientDetailsFormGroup.valid) {
       if (isPresentAndHasValue(this.dataSource1)) {
         if (this.totalItemValue == this.paidValue.value) {
@@ -448,8 +452,12 @@ export class CashBillEntryComponent extends AbstractMastersDirective implements 
     this.formOnSubmit = true;
     Object.entries(this.patientDetailsFormGroup.value).forEach(([key, value]) => {
       const unknownKey = key as keyof Bill;
+      console.log(unknownKey);
+      
       this.bill[unknownKey] = value as never;
     });
+    
+    
     this.bill.company = this.clientControl.value;
     this.bill.billValue = this.totalItemValue;
     this.bill.department = Number(getDepartment());

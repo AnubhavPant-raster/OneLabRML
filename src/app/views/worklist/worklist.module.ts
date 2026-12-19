@@ -48,6 +48,8 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
 import { WorkOrderComponent } from './work-order/work-order.component';
 import { ResendDialogueComponent } from './resend-dialogue/resend-dialogue.component';
 import { GeneralTemplateComponent } from './result-entry/general-template/general-template.component';
+import { QcReportComponent } from './qc-report/qc-report.component';
+import { ColorPickerModule } from 'ngx-color-picker';
 
 
 
@@ -69,44 +71,46 @@ import { GeneralTemplateComponent } from './result-entry/general-template/genera
         ResultEditorComponent,
         WorkOrderComponent,
         ResendDialogueComponent,
-        GeneralTemplateComponent
+        GeneralTemplateComponent,
+        QcReportComponent
     ],
     imports: [
-        CommonModule,
-        WorklistRoutingModule,
-        RiFlexLayoutModule,
-        FormsModule,
-        ReactiveFormsModule,
-        MatInputModule,
-        MatDatepickerModule,
-        MatNativeDateModule,
-        MatDialogModule,
-        MatSelectModule,
-        MatCheckboxModule,
-        MatListModule,
-        MatRadioModule,
-        MatButtonModule,
-        MatPaginatorModule,
-        MatTableModule,
-        NgScrollbarModule,
-        MatFormFieldModule,
-        MatCardModule,
-        MatChipsModule,
-        SharedModule,
-        MatIconModule,
-        MatAutocompleteModule,
-        MatProgressBarModule,
-        MatSortModule,
-        MatTooltipModule,
-        A11yModule,
-        MatProgressSpinnerModule,
-        MatExpansionModule,
-        MatTabsModule,
-        MatMenuModule,
-        NgxEchartsModule.forRoot({
-            echarts: () => import('echarts')
-        }),
-        AngularEditorModule
-    ]
+    CommonModule,
+    WorklistRoutingModule,
+    RiFlexLayoutModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatDialogModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatListModule,
+    MatRadioModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatTableModule,
+    NgScrollbarModule,
+    MatFormFieldModule,
+    MatCardModule,
+    MatChipsModule,
+    SharedModule,
+    MatIconModule,
+    MatAutocompleteModule,
+    MatProgressBarModule,
+    MatSortModule,
+    MatTooltipModule,
+    A11yModule,
+    MatProgressSpinnerModule,
+    MatExpansionModule,
+    MatTabsModule,
+    MatMenuModule,
+    NgxEchartsModule.forRoot({
+        echarts: () => import('echarts')
+    }),
+    AngularEditorModule,
+    ColorPickerModule
+]
 })
 export class WorklistModule { }

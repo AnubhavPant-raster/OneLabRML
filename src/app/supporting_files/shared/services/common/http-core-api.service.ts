@@ -237,6 +237,30 @@ export class HttpCoreApiService implements CrudOperations {
       error => isPresent(errorCallback) ? errorCallback(error) : this.handleError(error));
   }
 
+  public saveAsFormDataPlain(
+    url: string,
+    file: File,
+    callback: (data: any) => void,
+    errorCallback: (error: any) => void,
+    params?: HttpParams
+  ) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(url, formData, {
+        headers: this.setTokenInHeaders(false, true),
+        params,
+        responseType: 'text',
+        observe: 'response'
+      })
+      .subscribe(
+        (response) => callback(response),
+        (error) =>
+          errorCallback ? errorCallback(error) : this.handleError(error)
+      );
+  }
+
+
 
   /**
  * @description - Search any Value.

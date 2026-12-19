@@ -184,6 +184,7 @@ export class AddtestComponent extends AbstractMastersDirective implements OnInit
       displayOrder: [null],
       outsourced: [false],
       restrictResult: [false],
+      groupCode:[null],
       calculatedResult: [false],
       formula: [{ value: null, disabled: true }],
       remarks: [''],

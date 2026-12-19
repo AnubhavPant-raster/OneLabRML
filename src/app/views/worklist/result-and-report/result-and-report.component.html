@@ -188,6 +188,15 @@
                         </mat-cell>
                     </ng-container>
 
+                    <ng-container matColumnDef="uhid">
+                        <mat-header-cell *matHeaderCellDef>
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>UHID</span>
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let element">
+                            <span class="overflow-ellipsis" hisIsEllipsisActive>{{element.patientReferenceNumber??'---'}}</span>
+                        </mat-cell>
+                    </ng-container>
+
                     <ng-container matColumnDef="labNumber">
                         <mat-header-cell *matHeaderCellDef>
                             <span class="overflow-ellipsis" hisIsEllipsisActive>Lab Number</span>

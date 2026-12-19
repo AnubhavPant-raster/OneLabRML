@@ -4,6 +4,7 @@ import { GettersService } from './supporting_files/shared/services/getters.servi
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
+import { IdleTimeoutService } from './supporting_files/shared/services/idle-timeout.service';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,7 @@ export class AppComponent {
     private gettersService: GettersService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
+    private idleTimeoutService: IdleTimeoutService,
     private translate: TranslateService) {
     this.translate.setDefaultLang('en');
     this.translate.use('en');
@@ -28,6 +30,7 @@ export class AppComponent {
 
   ngOnInit() {
     this.loadComponentAndModuleName();
+    this.idleTimeoutService.startWatching();
   }
 
   private loadComponentAndModuleName() {
